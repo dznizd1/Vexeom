@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
   const { error } = await supabase.from('leads').insert({ email, name, source });
   if (error) {
     console.error(error);
-    return res.status(500).json({ error: 'Could not save' });
+    return res.status(500).json({ error: 'Could not save', detail: error.message });
   }
   return res.status(200).json({ ok: true });
 };
