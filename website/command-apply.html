@@ -219,6 +219,7 @@
         "Requirements:\n"+message
       );
 
+      try{fetch("/api/lead",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},body:JSON.stringify({email:email,name:name,source:"command-apply",details:{role:role,org:org,type:type,size:size,message:message}})});}catch(e){}
       window.location.href="mailto:info@vexeom.com?subject="+subject+"&body="+body;
 
       document.getElementById("caForm").style.display="none";
