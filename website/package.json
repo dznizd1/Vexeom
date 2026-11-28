@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
+    "fast-xml-parser": "^5.12.1",
     "stripe": "^16.12.0"
   }
 }
