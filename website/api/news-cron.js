@@ -11,7 +11,7 @@ const FEEDS = [
   { source: 'The Guardian', url: 'https://www.theguardian.com/science/rss', hosts: ['theguardian.com'] },
   { source: 'NASA', url: 'https://www.nasa.gov/feed/', hosts: ['nasa.gov'] },
   { source: 'UK CAA', url: 'https://www.gov.uk/search/news-and-communications.atom?organisations%5B%5D=civil-aviation-authority', hosts: ['gov.uk'] },
-  { source: 'ESA', url: 'https://www.esa.int/rssfeed/Our_Activities/Space_News', hosts: ['esa.int'] }
+
 ];
 
 const MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
@@ -48,6 +48,7 @@ async function readFeed(f) {
   }).filter(i => i.title && okHost(i.url, f.hosts));
 }
 
+let groqFail = 0;
 async function why(item) {
   try {
     const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -60,12 +61,12 @@ async function why(item) {
         messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: JSON.stringify({ headline: item.title, summary: item.summary }) }]
       })
     });
-    if (!r.ok) return null;
+    if (!r.ok) { groqFail++; console.error("Groq HTTP " + r.status); return null; }
     const o = JSON.parse((await r.json()).choices[0].message.content);
     if (!o.relevant) return null;
     const line = clean(o.line, 320);
     return line.length > 20 ? line : null;
-  } catch (e) { return null; }
+  } catch (e) { groqFail++; console.error("Groq error", e.message); return null; }
 }
 
 export default async function handler(req, res) {
@@ -73,6 +74,7 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: 'Unauthorised' });
   }
   const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY);
+  groqFail = 0;
   const results = await Promise.allSettled(FEEDS.map(readFeed));
   const failed = [];
   const byUrl = new Map();
@@ -91,5 +93,5 @@ export default async function handler(req, res) {
     const { error } = await supabase.from('news_items').upsert(fresh, { onConflict: 'url', ignoreDuplicates: true });
     if (error) { console.error(error); return res.status(500).json({ error: 'save failed' }); }
   }
-  return res.status(200).json({ added: fresh.length, withCommentary: fresh.filter(f => f.why).length, failedFeeds: failed });
+  return res.status(200).json({ added: fresh.length, groqFailed: groqFail, withCommentary: fresh.filter(f => f.why).length, failedFeeds: failed });
 }
