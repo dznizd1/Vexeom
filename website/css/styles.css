@@ -1,16 +1,16 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg: #03111F;
-  --bg-surface: #040E1A;
-  --accent: #1B4FD8;
-  --accent-bright: #2D6AFF;
-  --gold: #C8A96E;
-  --gold-dim: #9B7D4A;
+  --bg: #050B14;
+  --bg-surface: #0A1320;
+  --accent: #0F8FB3;
+  --accent-bright: #2BC4E8;
+  --gold: #F26B21;
+  --gold-dim: #B8501A;
   --danger: #CC2936;
-  --border: #0D1F35;
-  --border-light: #162840;
-  --muted: #6B7A8D;
+  --border: #12263A;
+  --border-light: #1C3550;
+  --muted: #8296AB;
   --text: #E8EDF2;
   --mono: "IBM Plex Mono", monospace;
   --sans: "Space Grotesk", sans-serif;
@@ -18,7 +18,7 @@
 
 html { scroll-behavior: smooth; }
 body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.7; min-height: 100vh; }
-body::before { content: ""; position: fixed; inset: 0; background-image: linear-gradient(rgba(27,79,216,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(27,79,216,0.018) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; z-index: 0; }
+body::before { content: ""; position: fixed; inset: 0; background-image: linear-gradient(rgba(43,196,232,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(43,196,232,0.018) 1px, transparent 1px); background-size: 60px 60px; pointer-events: none; z-index: 0; }
 
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -68,7 +68,7 @@ nav { position: sticky; top: 0; z-index: 100; background: rgba(3,17,31,0.95); ba
 .inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
 
 /* FOOTER */
-footer { position: relative; z-index: 1; background: #020C18; border-top: 1px solid var(--border); }
+footer { position: relative; z-index: 1; background: #030812; border-top: 1px solid var(--border); }
 .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; border-bottom: 1px solid var(--border); }
 .footer-col { padding: 48px 40px; border-right: 1px solid var(--border); }
 .footer-col:last-child { border-right: none; }
@@ -102,14 +102,14 @@ footer { position: relative; z-index: 1; background: #020C18; border-top: 1px so
 .overlay-rule { width: 40px; height: 1px; background: var(--gold); margin: 0 auto 32px; }
 .overlay-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 20px; }
 .overlay-title { font-size: clamp(22px,3vw,32px); font-weight: 600; letter-spacing: -0.02em; color: #E8EDF2; margin-bottom: 12px; line-height: 1.2; }
-.overlay-sub { font-family: var(--mono); font-size: 12px; color: #6B7A8D; line-height: 1.7; margin-bottom: 40px; }
-.overlay-close { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: #E8EDF2; cursor: pointer; padding: 14px 36px; border: 1px solid rgba(200,169,110,0.3); transition: all 0.2s; display: inline-block; }
+.overlay-sub { font-family: var(--mono); font-size: 12px; color: #8296AB; line-height: 1.7; margin-bottom: 40px; }
+.overlay-close { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: #E8EDF2; cursor: pointer; padding: 14px 36px; border: 1px solid rgba(242,107,33,0.3); transition: all 0.2s; display: inline-block; }
 .overlay-close:hover { border-color: var(--gold); color: var(--gold); }
 
 /* TIER CARDS */
 .tiers-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
 .tier-card { background: var(--bg-surface); padding: 40px 32px; display: flex; flex-direction: column; }
-.tier-card.featured { background: #060F1E; }
+.tier-card.featured { background: #08111D; }
 .tier-featured-badge { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--accent); margin-bottom: 16px; }
 .tier-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; color: var(--muted); margin-bottom: 8px; }
 .tier-name { font-family: var(--mono); font-size: 20px; font-weight: 500; letter-spacing: 0.1em; color: var(--text); margin-bottom: 20px; }

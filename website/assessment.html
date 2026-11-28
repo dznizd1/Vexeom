@@ -47,14 +47,14 @@
     .q-num { font-family: var(--mono); font-size: 10px; color: var(--accent); letter-spacing: 0.15em; }
     .q-indicator-tag { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.12em; background: var(--border); padding: 3px 10px; }
     .q-text { font-size: 16px; font-weight: 500; color: var(--text); margin-bottom: 10px; line-height: 1.4; }
-    .q-data { font-family: var(--mono); font-size: 11px; color: #6B7A8D; line-height: 1.5; }
+    .q-data { font-family: var(--mono); font-size: 11px; color: #8296AB; line-height: 1.5; }
     .q-options { padding: 0; }
     .q-option { display: flex; align-items: center; gap: 14px; padding: 16px 28px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s; }
     .q-option:last-child { border-bottom: none; }
-    .q-option:hover { background: rgba(27,79,216,0.05); }
+    .q-option:hover { background: rgba(43,196,232,0.05); }
     .q-option input[type="radio"] { accent-color: var(--accent); width: 15px; height: 15px; flex-shrink: 0; cursor: pointer; }
     .q-option span { font-size: 14px; color: var(--muted); line-height: 1.4; cursor: pointer; }
-    .q-option:has(input:checked) { background: rgba(27,79,216,0.06); }
+    .q-option:has(input:checked) { background: rgba(43,196,232,0.06); }
     .q-option:has(input:checked) span { color: var(--text); }
     .q-nav { padding: 20px 28px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; }
     .q-next-btn { font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; padding: 12px 32px; background: var(--accent); color: #fff; border: none; cursor: pointer; transition: opacity 0.2s; }
@@ -74,7 +74,7 @@
     .result-band { font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; padding: 4px 14px; display: inline-block; margin-top: 14px; }
     .band-critical { background: rgba(204,41,54,0.15); color: #FF6B6B; border: 1px solid rgba(204,41,54,0.3); }
     .band-warning { background: rgba(255,140,0,0.1); color: #FFBA6B; border: 1px solid rgba(255,140,0,0.3); }
-    .band-stable { background: rgba(27,79,216,0.1); color: #6B9BFF; border: 1px solid rgba(27,79,216,0.3); }
+    .band-stable { background: rgba(43,196,232,0.1); color: #7FDCF2; border: 1px solid rgba(43,196,232,0.3); }
     .result-flags-section { padding: 24px 40px; border-bottom: 1px solid var(--border); }
     .result-flags-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em; color: var(--muted); margin-bottom: 12px; }
     .result-flag { font-family: var(--mono); font-size: 12px; color: #FF9090; padding: 8px 0; border-bottom: 1px solid var(--border); }
@@ -87,7 +87,7 @@
     .redacted-bar { flex: 1; height: 3px; background: var(--border); position: relative; overflow: hidden; }
     .redacted-bar::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, #1B2A3A 0px, #1B2A3A 8px, transparent 8px, transparent 12px); }
     .redacted-lock { font-family: var(--mono); font-size: 10px; color: #3A4A5A; letter-spacing: 0.1em; }
-    .result-cta-block { padding: 36px 40px; background: rgba(27,79,216,0.04); }
+    .result-cta-block { padding: 36px 40px; background: rgba(43,196,232,0.04); }
     .result-cta-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
     .result-cta-sub { font-size: 13px; color: var(--muted); margin-bottom: 24px; font-family: var(--mono); line-height: 1.6; }
     .result-cta-btn { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; padding: 14px 40px; background: var(--accent); color: #fff; text-decoration: none; transition: opacity 0.2s; }
@@ -113,9 +113,8 @@
     "url": "https://vexeom.com",
     "description": "Aviation career intelligence platform. AI-generated pilot career risk reports scoring 10 human performance indicators including fatigue, financial resilience, cognitive load, and motivation stability.",
     "offers": [
-      {"@type": "Offer", "name": "Altitude", "price": "99", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}},
-      {"@type": "Offer", "name": "Vantage", "price": "299", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}},
-      {"@type": "Offer", "name": "Citadel", "price": "1750", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}}
+      {"@type": "Offer", "name": "Atlas", "price": "49", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}},
+      {"@type": "Offer", "name": "Citadel", "price": "199", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}}
     ],
     "provider": {
       "@type": "Organization",
@@ -309,9 +308,8 @@
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Access</div>
-        <a href="access.html" class="footer-link">Altitude — £99/mo</a>
-        <a href="access.html" class="footer-link">Vantage — £299/mo</a>
-        <a href="access.html" class="footer-link">Citadel — £1,750/mo</a>
+        <a href="access.html" class="footer-link">Atlas — £49/mo</a>
+        <a href="access.html" class="footer-link">Citadel — £199/mo</a>
         <a href="command.html" class="footer-link gold-link">Command™ — White Label</a>
       </div>
       <div class="footer-col">
@@ -370,7 +368,7 @@
       var labels={financial:'FINANCIAL PRESSURE CHAIN DETECTED',fatigue:'FATIGUE & RECOVERY RISK DETECTED',motivation:'MOTIVATION INSTABILITY DETECTED',training:'TRAINING READINESS GAP DETECTED'};
       var seen={},html='';
       flags.forEach(function(f){if(!seen[f]&&labels[f]){html+='<div class="result-flag">⚠ '+labels[f]+'</div>';seen[f]=1;}});
-      if(!html) html='<div class="result-flag" style="color:#6B9BFF;">No critical signals in snapshot indicators.</div>';
+      if(!html) html='<div class="result-flag" style="color:#7FDCF2;">No critical signals in snapshot indicators.</div>';
       document.getElementById('resultFlags').innerHTML=html;
       document.getElementById('assessmentForm').style.display='none';
       document.getElementById('assessmentResult').style.display='block';

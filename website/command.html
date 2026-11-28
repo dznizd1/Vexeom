@@ -10,47 +10,47 @@
   <link rel="stylesheet" href="css/styles.css" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
-    body{background:#020C18}
+    body{background:#030812}
     .cmd-wrap{max-width:960px;margin:0 auto;padding:120px 40px 120px;position:relative;z-index:1}
-    .cmd-header{border:1px solid rgba(200,169,110,.2);padding:56px;margin-bottom:2px;position:relative;overflow:hidden}
+    .cmd-header{border:1px solid rgba(242,107,33,.2);padding:56px;margin-bottom:2px;position:relative;overflow:hidden}
     .cmd-header::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
-    .cmd-header::after{content:"COMMAND";position:absolute;right:40px;top:36px;font-family:var(--mono);font-size:72px;font-weight:700;color:rgba(200,169,110,.04);letter-spacing:.1em;pointer-events:none}
+    .cmd-header::after{content:"COMMAND";position:absolute;right:40px;top:36px;font-family:var(--mono);font-size:72px;font-weight:700;color:rgba(242,107,33,.04);letter-spacing:.1em;pointer-events:none}
     .cmd-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--gold);margin-bottom:24px}
     .cmd-header h1{font-size:clamp(28px,4vw,48px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-bottom:20px}
     .cmd-header h1 em{font-style:normal;color:var(--gold)}
     .cmd-header-sub{font-size:16px;color:var(--muted);line-height:1.8;max-width:580px;margin-bottom:36px}
-    .cmd-meta{display:flex;gap:0;border:1px solid rgba(200,169,110,.15);flex-wrap:wrap}
-    .cmd-meta-cell{padding:14px 24px;border-right:1px solid rgba(200,169,110,.15);flex:1;min-width:120px}
+    .cmd-meta{display:flex;gap:0;border:1px solid rgba(242,107,33,.15);flex-wrap:wrap}
+    .cmd-meta-cell{padding:14px 24px;border-right:1px solid rgba(242,107,33,.15);flex:1;min-width:120px}
     .cmd-meta-cell:last-child{border-right:none}
     .cmd-meta-label{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:#4A5A6A;text-transform:uppercase;margin-bottom:4px}
     .cmd-meta-value{font-family:var(--mono);font-size:12px;color:var(--gold)}
-    .cmd-block{border:1px solid rgba(200,169,110,.12);border-top:none;padding:48px 56px}
-    .cmd-block-alt{background:rgba(200,169,110,.02)}
-    .cmd-block-label{font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:var(--gold);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid rgba(200,169,110,.12)}
+    .cmd-block{border:1px solid rgba(242,107,33,.12);border-top:none;padding:48px 56px}
+    .cmd-block-alt{background:rgba(242,107,33,.02)}
+    .cmd-block-label{font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:var(--gold);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid rgba(242,107,33,.12)}
     .cmd-block h2{font-size:22px;font-weight:600;letter-spacing:-.01em;margin-bottom:16px;color:var(--text)}
     .cmd-block p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:14px}
     .cmd-block p strong{color:#9BA8B5;font-weight:500}
     .cmd-block p:last-child{margin-bottom:0}
-    .cmd-who-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(200,169,110,.1);margin-top:24px}
-    .cmd-who-card{background:#020C18;padding:28px 32px}
+    .cmd-who-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(242,107,33,.1);margin-top:24px}
+    .cmd-who-card{background:#030812;padding:28px 32px}
     .cmd-who-tag{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--gold);margin-bottom:10px}
     .cmd-who-title{font-size:16px;font-weight:600;color:var(--text);margin-bottom:10px}
     .cmd-who-body{font-size:14px;color:var(--muted);line-height:1.7}
     .cmd-delivers{margin-top:24px}
-    .cmd-deliver-row{display:flex;gap:28px;padding:24px 0;border-bottom:1px solid rgba(200,169,110,.1);align-items:flex-start}
+    .cmd-deliver-row{display:flex;gap:28px;padding:24px 0;border-bottom:1px solid rgba(242,107,33,.1);align-items:flex-start}
     .cmd-deliver-row:last-child{border-bottom:none}
     .cmd-deliver-num{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.1em;flex-shrink:0;width:24px;padding-top:2px}
     .cmd-deliver-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px}
     .cmd-deliver-body{font-size:14px;color:var(--muted);line-height:1.7}
     .cmd-process{margin-top:24px}
-    .cmd-step{display:flex;gap:24px;padding:20px 0;border-bottom:1px solid rgba(200,169,110,.1);align-items:flex-start}
+    .cmd-step{display:flex;gap:24px;padding:20px 0;border-bottom:1px solid rgba(242,107,33,.1);align-items:flex-start}
     .cmd-step:last-child{border-bottom:none}
     .cmd-step-num{font-family:var(--mono);font-size:10px;color:var(--gold);letter-spacing:.15em;flex-shrink:0;width:20px;padding-top:2px}
     .cmd-step-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px}
     .cmd-step-body{font-size:13px;color:var(--muted);line-height:1.6}
-    .cmd-notice{background:rgba(200,169,110,.04);border:1px solid rgba(200,169,110,.2);border-left:2px solid var(--gold);padding:20px 24px;margin:24px 0}
-    .cmd-notice p{font-family:var(--mono);font-size:12px;color:#9B7D4A;line-height:1.6;margin:0}
-    .cmd-cta-block{border:1px solid rgba(200,169,110,.2);border-top:none;padding:56px;text-align:center;position:relative;overflow:hidden}
+    .cmd-notice{background:rgba(242,107,33,.04);border:1px solid rgba(242,107,33,.2);border-left:2px solid var(--gold);padding:20px 24px;margin:24px 0}
+    .cmd-notice p{font-family:var(--mono);font-size:12px;color:#B8501A;line-height:1.6;margin:0}
+    .cmd-cta-block{border:1px solid rgba(242,107,33,.2);border-top:none;padding:56px;text-align:center;position:relative;overflow:hidden}
     .cmd-cta-block::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
     .cmd-cta-block h2{font-size:28px;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
     .cmd-cta-block p{font-size:14px;color:var(--muted);margin-bottom:36px;font-family:var(--mono);line-height:1.6;max-width:480px;margin-left:auto;margin-right:auto}
@@ -65,7 +65,7 @@
       .cmd-who-grid{grid-template-columns:1fr}
       .cmd-cta-block{padding:40px 24px}
       .cmd-meta{flex-direction:column}
-      .cmd-meta-cell{border-right:none;border-bottom:1px solid rgba(200,169,110,.15)}
+      .cmd-meta-cell{border-right:none;border-bottom:1px solid rgba(242,107,33,.15)}
     }
   </style>
   <script type="application/ld+json">
@@ -78,9 +78,8 @@
     "url": "https://vexeom.com",
     "description": "Aviation career intelligence platform. AI-generated pilot career risk reports scoring 10 human performance indicators including fatigue, financial resilience, cognitive load, and motivation stability.",
     "offers": [
-      {"@type": "Offer", "name": "Altitude", "price": "99", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}},
-      {"@type": "Offer", "name": "Vantage", "price": "299", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}},
-      {"@type": "Offer", "name": "Citadel", "price": "1750", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}}
+      {"@type": "Offer", "name": "Atlas", "price": "49", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}},
+      {"@type": "Offer", "name": "Citadel", "price": "199", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}}
     ],
     "provider": {
       "@type": "Organization",
@@ -231,7 +230,7 @@
 
     <div class="cmd-block cmd-block-alt">
       <div class="cmd-block-label">BEFORE YOU ENQUIRE</div>
-      <p>Command is not appropriate for individual pilots, students, or small operations. Those use cases are served by Altitude, Vantage, and Citadel.</p>
+      <p>Command is not appropriate for individual pilots, students, or small operations. Those use cases are served by Atlas and Citadel.</p>
       <p>Command is for <strong>organisations</strong> where human performance intelligence at population scale is a strategic or operational requirement. If uncertain whether Command is the right fit, begin with <a href="access.html" style="color:var(--gold);text-decoration:none">Citadel</a> and contact us to discuss scaling.</p>
       <div class="cmd-notice">
         <p>All enquiries are subject to review. Vexeom reserves the right to decline any engagement without explanation. Submission of an enquiry is not an offer or commitment from either party. Commercial terms are disclosed only after qualification and only in writing.</p>
@@ -263,9 +262,8 @@
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Access</div>
-        <a href="access.html" class="footer-link">Altitude &mdash; &pound;99/mo</a>
-        <a href="access.html" class="footer-link">Vantage &mdash; &pound;299/mo</a>
-        <a href="access.html" class="footer-link">Citadel &mdash; &pound;1,750/mo</a>
+        <a href="access.html" class="footer-link">Atlas &mdash; &pound;49/mo</a>
+        <a href="access.html" class="footer-link">Citadel &mdash; &pound;199/mo</a>
         <a href="command.html" class="footer-link gold-link">Command&trade; &mdash; White Label</a>
       </div>
       <div class="footer-col">

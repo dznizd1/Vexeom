@@ -8,9 +8,8 @@ export default async function handler(req, res) {
   const { tier } = req.body;
 
   const priceMap = {
-    altitude: 'price_1TlH44JIAO3tY6L9Eue63hvh',
-    vantage: 'price_1TlH0uJIAO3tY6L9tVJh1hF4',
-    citadel: 'price_1TlH0sJIAO3tY6L9vIsO8HQp'
+    atlas: 'price_REAL_ATLAS_ID',
+    citadel: 'price_REAL_CITADEL_ID'
   };
 
   const priceId = priceMap[tier];
@@ -25,6 +24,9 @@ export default async function handler(req, res) {
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
       metadata: { tier },
+      billing_address_collection: 'auto',
+      allow_promotion_codes: true,
+      custom_text: { submit: { message: 'Billed monthly in GBP. Payments secured by Stripe.' } },
       line_items: [{ price: priceId, quantity: 1 }],
       success_url: `${req.headers.origin}/full-assessment.html?session_id={CHECKOUT_SESSION_ID}&tier=${tier}`,
       cancel_url: `${req.headers.origin}/access.html`,

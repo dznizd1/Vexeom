@@ -6,7 +6,7 @@
   <link rel="shortcut icon" href="favicon.svg"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Access — Vexeom Intelligence Tiers</title>
-  <meta name="description" content="Altitude £99/mo. Vantage £299/mo. Citadel £1,750/mo. Command by private engagement. Choose your intelligence tier." />
+  <meta name="description" content="Atlas £49/mo. Citadel £199/mo. Command by private engagement. Choose your intelligence tier." />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vexeom" />
@@ -28,7 +28,7 @@
     .access-header p{font-size:14px;color:var(--muted);font-family:var(--mono);line-height:1.6;margin:0;max-width:560px}
     .tiers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-top:none;margin-bottom:2px}
     .tier-card{background:var(--bg-surface);padding:40px 32px;position:relative;display:flex;flex-direction:column}
-    .tier-card.featured{background:#060F1E}
+    .tier-card.featured{background:#08111D}
     .tier-featured-badge{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--accent);margin-bottom:16px}
     .tier-tag{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:var(--muted);margin-bottom:8px}
     .tier-name{font-family:var(--mono);font-size:20px;font-weight:500;letter-spacing:.1em;color:var(--text);margin-bottom:20px}
@@ -42,8 +42,8 @@
     .tier-btn{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:var(--text);border:1px solid var(--border-light);padding:14px;text-align:center;text-decoration:none;transition:all .2s;cursor:pointer;background:none;width:100%}
     .tier-btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
     .tier-btn.featured-btn{background:var(--accent);border-color:var(--accent);color:#fff}
-    .tier-btn.featured-btn:hover{background:#2D6AFF;border-color:#2D6AFF;color:#fff}
-    .command-strip{border:1px solid rgba(200,169,110,.25);border-top:none;padding:36px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;background:rgba(200,169,110,.02);margin-bottom:2px}
+    .tier-btn.featured-btn:hover{background:#2BC4E8;border-color:#2BC4E8;color:#fff}
+    .command-strip{border:1px solid rgba(242,107,33,.25);border-top:none;padding:36px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;background:rgba(242,107,33,.02);margin-bottom:2px}
     .cs-tag{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold);margin-bottom:8px}
     .cs-title{font-size:20px;font-weight:600;color:var(--text);margin-bottom:6px}
     .cs-sub{font-size:13px;color:var(--muted);max-width:480px;line-height:1.6}
@@ -62,7 +62,7 @@
     .confirm-label{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--gold);margin-bottom:16px}
     .confirm-title{font-size:clamp(20px,3vw,28px);font-weight:600;color:var(--text);margin-bottom:10px;line-height:1.2;letter-spacing:-.02em}
     .confirm-sub{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:36px}
-    .confirm-close{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--text);cursor:pointer;padding:12px 32px;border:1px solid rgba(200,169,110,.3);transition:all .2s;display:inline-block}
+    .confirm-close{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--text);cursor:pointer;padding:12px 32px;border:1px solid rgba(242,107,33,.3);transition:all .2s;display:inline-block}
     .confirm-close:hover{border-color:var(--gold);color:var(--gold)}
     @media(max-width:768px){.access-wrap{padding:90px 20px 80px}.access-header{padding:28px 24px}.tiers-grid{grid-template-columns:1fr}.command-strip{padding:28px 24px;flex-direction:column}.social-strip-inner{grid-template-columns:1fr}.social-cell{border-right:none;border-bottom:1px solid var(--border)}.social-cell:last-child{border-bottom:none}}
   </style>
@@ -76,9 +76,8 @@
     "url": "https://vexeom.com",
     "description": "Aviation career intelligence platform. AI-generated pilot career risk reports scoring 10 human performance indicators including fatigue, financial resilience, cognitive load, and motivation stability.",
     "offers": [
-      {"@type": "Offer", "name": "Altitude", "price": "99", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}},
-      {"@type": "Offer", "name": "Vantage", "price": "299", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}},
-      {"@type": "Offer", "name": "Citadel", "price": "1750", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}}
+      {"@type": "Offer", "name": "Atlas", "price": "49", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}},
+      {"@type": "Offer", "name": "Citadel", "price": "199", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}}
     ],
     "provider": {
       "@type": "Organization",
@@ -89,6 +88,7 @@
     }
   }
   </script>
+<style>.tiers-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:920px;margin-left:auto;margin-right:auto}@media(max-width:720px){.tiers-grid{grid-template-columns:1fr!important}}</style>
 </head>
 <body class="access-page">
   <nav>
@@ -124,8 +124,8 @@
     <div class="tiers-grid">
       <div class="tier-card">
         <div class="tier-tag">TIER 01</div>
-        <div class="tier-name">ALTITUDE</div>
-        <div class="tier-price">£99<span>/month</span></div>
+        <div class="tier-name">ATLAS</div>
+        <div class="tier-price">£49<span>/month</span></div>
         <div class="tier-who">Student &amp; aspiring pilots entering or progressing through training</div>
         <ul class="tier-features">
           <li>Monthly Pilot Intelligence Report</li>
@@ -135,16 +135,16 @@
           <li>Standard cohort benchmarking</li>
           <li>Instant report delivery</li>
         </ul>
-        <button class="tier-btn" onclick="goCheckout('altitude')">ACCESS ALTITUDE</button>
+        <button class="tier-btn" onclick="goCheckout('atlas')">ACCESS ATLAS</button>
       </div>
       <div class="tier-card featured">
-        <div class="tier-featured-badge">RECOMMENDED</div>
+        <div class="tier-featured-badge">FLAGSHIP</div>
         <div class="tier-tag">TIER 02</div>
-        <div class="tier-name">VANTAGE</div>
-        <div class="tier-price">£299<span>/month</span></div>
+        <div class="tier-name">CITADEL</div>
+        <div class="tier-price">£199<span>/month</span></div>
         <div class="tier-who">Commercial pilots &amp; senior aviation professionals</div>
         <ul class="tier-features">
-          <li>Everything in Altitude</li>
+          <li>Everything in Atlas</li>
           <li>6 &amp; 12-month trajectory modelling</li>
           <li>Full dataset benchmark access</li>
           <li>Quarterly strategy intelligence report</li>
@@ -152,23 +152,7 @@
           <li>Early access to new indicators</li>
           <li>Instant report delivery</li>
         </ul>
-        <button class="tier-btn featured-btn" onclick="goCheckout('vantage')">ACCESS VANTAGE</button>
-      </div>
-      <div class="tier-card">
-        <div class="tier-tag">TIER 03</div>
-        <div class="tier-name">CITADEL</div>
-        <div class="tier-price">£1,750<span>/month</span></div>
-        <div class="tier-who">Flight schools &amp; aerospace organisations — 25 seats included</div>
-        <ul class="tier-features">
-          <li>Everything in Vantage</li>
-          <li>25 individual member seats</li>
-          <li>Cohort risk dashboard</li>
-          <li>Monthly organisation intelligence report</li>
-          <li>Anonymised instructor risk flagging</li>
-          <li>Dedicated account intelligence review</li>
-          <li>Instant report delivery</li>
-        </ul>
-        <button class="tier-btn" onclick="goCheckout('citadel')">DEPLOY CITADEL</button>
+        <button class="tier-btn featured-btn" onclick="goCheckout('citadel')">ACCESS CITADEL</button>
       </div>
     </div>
     <div class="command-strip">
@@ -221,9 +205,8 @@
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Access</div>
-        <a href="access.html" class="footer-link">Altitude — £99/mo</a>
-        <a href="access.html" class="footer-link">Vantage — £299/mo</a>
-        <a href="access.html" class="footer-link">Citadel — £1,750/mo</a>
+        <a href="access.html" class="footer-link">Atlas — £49/mo</a>
+        <a href="access.html" class="footer-link">Citadel — £199/mo</a>
         <a href="command.html" class="footer-link gold-link">Command™ — White Label</a>
       </div>
       <div class="footer-col">
