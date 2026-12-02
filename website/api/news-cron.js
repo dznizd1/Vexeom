@@ -4,6 +4,10 @@ import { createClient } from '@supabase/supabase-js';
 export const config = { maxDuration: 60 };
 
 const FEEDS = [
+  { source: 'Breaking Defense', url: 'https://breakingdefense.com/feed/', hosts: ['breakingdefense.com'] },
+  { source: 'Defense News', url: 'https://www.defensenews.com/arc/outboundfeeds/rss/', hosts: ['defensenews.com'] },
+  { source: 'The Aviationist', url: 'https://theaviationist.com/feed/', hosts: ['theaviationist.com'], all: true },
+  { source: 'FlightGlobal', url: 'https://www.flightglobal.com/feed', hosts: ['flightglobal.com'], all: true },
   { source: 'BBC News', url: 'https://feeds.bbci.co.uk/news/world/rss.xml', hosts: ['bbc.co.uk', 'bbc.com'] },
   { source: 'BBC News', url: 'https://feeds.bbci.co.uk/news/business/rss.xml', hosts: ['bbc.co.uk', 'bbc.com'] },
   { source: 'The Guardian', url: 'https://www.theguardian.com/world/rss', hosts: ['theguardian.com'] },
