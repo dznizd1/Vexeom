@@ -24,7 +24,10 @@ const SYSTEM = "You write a one-sentence \"why it matters\" note for Vexeom, a c
 
 const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_' });
 const text = v => (v == null ? '' : typeof v === 'object' ? String(v['#text'] || '') : String(v));
-const clean = (v, n) => text(v).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', hellip: '…' };
+const cp = n => (n > 0 && n <= 0x10FFFF ? String.fromCodePoint(n) : '');
+const decode = t => t.replace(/&#x([0-9a-f]+);/gi, (m, h) => cp(parseInt(h, 16))).replace(/&#(\d+);/g, (m, d) => cp(+d)).replace(/&([a-z]+);/gi, (m, n) => ENT[n.toLowerCase()] ?? m);
+const clean = (v, n) => decode(text(v).replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim().slice(0, n);
 
 function okHost(u, hosts) {
   try {
