@@ -15,8 +15,8 @@ export default async function handler(req, res) {
   };
 
   const tierPrices = {
-    atlas: '£49/month',
-    citadel: '£199/month'
+    atlas: '£49.99/month',
+    citadel: '£199.99/month'
   };
 
   const tierName = tierNames[tier] || tier;
