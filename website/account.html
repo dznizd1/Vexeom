@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>My Account — Vexeom</title>
+<meta name="robots" content="noindex"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--border:#12263A;--surface:#0A1320;--text:#E8EDF2;--muted:#8296AB;--cyan:#2BC4E8;--orange:#F26B21;--mono:"IBM Plex Mono",monospace;--sans:"Space Grotesk",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;color:var(--text);font-family:var(--sans);line-height:1.6;background:radial-gradient(1100px 560px at 90% -10%,rgba(43,196,232,.16),transparent 60%),radial-gradient(800px 480px at -10% 110%,rgba(242,107,33,.10),transparent 60%),linear-gradient(180deg,#050B14,#07121F)}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 5vw;border-bottom:1px solid var(--border)}
+.brand{font-family:var(--mono);letter-spacing:4px;color:var(--text);text-decoration:none}.brand span{color:var(--cyan)}
+.link{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--muted);text-decoration:none;background:none;border:0;cursor:pointer}.link:hover{color:var(--cyan)}
+main{max-width:920px;margin:0 auto;padding:56px 5vw 96px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--orange);margin-bottom:12px}
+h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.02em;line-height:1.15;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:32px}
+.card{background:rgba(10,19,32,.8);border:1px solid var(--border);border-top:2px solid var(--cyan);padding:28px;margin-bottom:20px}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:baseline}
+.plan{font-size:24px;font-weight:500}
+.pill{font-family:var(--mono);font-size:10px;letter-spacing:2px;padding:4px 10px;border:1px solid var(--cyan);color:var(--cyan)}
+.pill.warn{border-color:var(--orange);color:var(--orange)}
+.meta{font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--muted);margin-top:10px;line-height:1.9}
+input[type=email]{width:100%;max-width:420px;background:#050B14;border:1px solid var(--border);color:var(--text);font:inherit;padding:14px 16px;margin:6px 0 16px}
+input:focus{outline:1px solid var(--cyan)}
+.btn{display:inline-block;background:var(--cyan);color:#021018;font-family:var(--mono);font-size:11px;letter-spacing:3px;padding:15px 30px;border:0;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn.ghost:hover{border-color:var(--cyan)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.msg{margin-top:14px;font-size:14px;color:var(--muted)}
+.msg.ok{color:var(--cyan)}.msg.err{color:var(--orange)}
+h2{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--muted);margin:36px 0 14px;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tile{display:block;padding:20px;border:1px solid var(--border);background:rgba(10,19,32,.6);color:var(--text);text-decoration:none}
+.tile:hover{border-color:var(--cyan)}
+.tile b{display:block;font-weight:500;margin-bottom:4px}.tile span{font-size:13px;color:var(--muted)}
+.hide{display:none}
+</style></head>
+<body>
+<header><a class="brand" href="index.html">VEX<span>E</span>OM</a><button class="link hide" id="out">SIGN OUT</button></header>
+<main>
+  <section id="login">
+    <div class="tag">MEMBER ACCESS</div>
+    <h1>Sign in to your account.</h1>
+    <p class="sub">Enter the email you subscribed with. We will send you a one-time sign-in link. No password needed.</p>
+    <div class="card">
+      <label for="em" class="meta">EMAIL ADDRESS</label><br/>
+      <input type="email" id="em" autocomplete="email" placeholder="name@example.com"/><br/>
+      <button class="btn" id="send">SEND SIGN-IN LINK</button>
+      <div class="msg" id="lmsg"></div>
+    </div>
+  </section>
+  <section id="app" class="hide">
+    <div class="tag">MY ACCOUNT</div>
+    <h1>Your membership.</h1>
+    <p class="sub" id="who"></p>
+    <div id="mem"></div>
+    <div id="manage" class="hide"><button class="btn ghost" id="bill">MANAGE BILLING &amp; CANCELLATION</button><div class="msg" id="bmsg"></div></div>
+    <h2>YOUR DASHBOARD</h2>
+    <div class="grid">
+      <a class="tile" href="full-assessment.html"><b>Full assessment</b><span>Your 10-indicator career risk assessment.</span></a>
+      <a class="tile" href="news.html"><b>Daily brief</b><span>Sector news with career context.</span></a>
+      <a class="tile" href="intelligence.html"><b>Intelligence framework</b><span>How the indicators and failure chains work.</span></a>
+    </div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+(function(){
+  var sb=supabase.createClient("https://dxhxvfthfmxujtmjtslx.supabase.co","sb_publishable_gz-WbwTzjj7wRe5YAYy57g_QPYWEx_u");
+  function $(i){return document.getElementById(i);}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+  function fmt(ms){return ms?new Date(ms).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"—";}
+  var token=null;
+  function show(signedIn){$("login").classList.toggle("hide",signedIn);$("app").classList.toggle("hide",!signedIn);$("out").classList.toggle("hide",!signedIn);}
+  function render(d){
+    $("who").textContent="Signed in as "+d.email;
+    var box=$("mem");box.textContent="";
+    if(!d.memberships.length){
+      var c=el("div","card");c.appendChild(el("div","plan","No active membership"));
+      c.appendChild(el("p","meta","We could not find a membership for this email. If you paid with a different address, sign in with that one."));
+      var a=el("a","btn","VIEW MEMBERSHIPS");a.href="access.html";a.style.marginTop="16px";c.appendChild(a);box.appendChild(c);
+    }
+    d.memberships.forEach(function(m){
+      var c=el("div","card"),r=el("div","row");
+      r.appendChild(el("div","plan",m.plan));
+      var live=(m.status==="active"||m.status==="trialing");
+      var label=m.status.replace(/_/g," ").toUpperCase();
+      if(live&&m.cancelAtPeriodEnd)label="ENDS "+fmt(m.renews).toUpperCase();
+      r.appendChild(el("span","pill"+(live&&!m.cancelAtPeriodEnd?"":" warn"),label));
+      c.appendChild(r);
+      var meta=el("div","meta");
+      if(m.amount!=null)meta.appendChild(el("div",null,"£"+m.amount.toFixed(2)+" per month"));
+      meta.appendChild(el("div",null,"Member since "+fmt(m.started)));
+      if(live)meta.appendChild(el("div",null,(m.cancelAtPeriodEnd?"Access until ":"Next renewal ")+fmt(m.renews)));
+      c.appendChild(meta);box.appendChild(c);
+    });
+    $("manage").classList.toggle("hide",!d.canManage);
+  }
+  function load(){
+    $("who").textContent="Loading…";
+    fetch("/api/account",{headers:{Authorization:"Bearer "+token}}).then(function(r){
+      if(r.status===401){sb.auth.signOut();throw new Error("Session expired. Please sign in again.");}
+      if(!r.ok)throw new Error("Unable to load your account.");return r.json();
+    }).then(render).catch(function(e){$("who").textContent=e.message;});
+  }
+  function setSession(s){if(s&&s.access_token){token=s.access_token;show(true);load();}else{token=null;show(false);}}
+  sb.auth.getSession().then(function(x){setSession(x.data.session);if(location.hash)history.replaceState(null,"",location.pathname);});
+  sb.auth.onAuthStateChange(function(ev,s){if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")setSession(s);});
+  $("send").onclick=function(){
+    var e=$("em").value.trim(),m=$("lmsg");m.className="msg";
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){m.textContent="Enter a valid email address.";m.className="msg err";return;}
+    $("send").disabled=true;
+    sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin+"/account.html"}}).then(function(r){
+      $("send").disabled=false;
+      if(r.error){m.textContent="We could not send the link. Please try again shortly.";m.className="msg err";}
+      else{m.textContent="Check your inbox for your sign-in link.";m.className="msg ok";}
+    });
+  };
+  $("out").onclick=function(){sb.auth.signOut();};
+  $("bill").onclick=function(){
+    var m=$("bmsg");m.className="msg";m.textContent="";$("bill").disabled=true;
+    fetch("/api/portal",{method:"POST",headers:{Authorization:"Bearer "+token}}).then(function(r){return r.json();}).then(function(d){
+      if(d.url){location.href=d.url;}else throw new Error("x");
+    }).catch(function(){$("bill").disabled=false;m.textContent="Billing is temporarily unavailable. Please try again shortly.";m.className="msg err";});
+  };
+})();
+</script>
+</body></html>
