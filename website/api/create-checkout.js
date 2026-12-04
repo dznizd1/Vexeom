@@ -20,6 +20,7 @@ export default async function handler(req, res) {
 
   try {
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+    const base = ['https://vexeom.com', 'https://www.vexeom.com'].includes(req.headers.origin) ? req.headers.origin : 'https://vexeom.com';
 
     const session = await stripe.checkout.sessions.create({
       mode: 'subscription',
@@ -28,8 +29,8 @@ export default async function handler(req, res) {
       allow_promotion_codes: true,
       custom_text: { submit: { message: 'Billed monthly in GBP. Payments secured by Stripe.' } },
       line_items: [{ price: priceId, quantity: 1 }],
-      success_url: `${req.headers.origin}/full-assessment.html?session_id={CHECKOUT_SESSION_ID}&tier=${tier}`,
-      cancel_url: `${req.headers.origin}/access.html`,
+      success_url: `${base}/full-assessment.html?session_id={CHECKOUT_SESSION_ID}&tier=${tier}`,
+      cancel_url: `${base}/access.html`,
     });
 
     return res.status(200).json({ url: session.url });
