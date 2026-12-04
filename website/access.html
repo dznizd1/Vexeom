@@ -224,7 +224,7 @@
   </script>
 
   <script>
-    async function goCheckout(tier){
+    async function goCheckout(tier){window.location.href="checkout.html?tier="+encodeURIComponent(tier);return;
       try{
         var r=await fetch("/api/create-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tier:tier})});
         var d=await r.json();

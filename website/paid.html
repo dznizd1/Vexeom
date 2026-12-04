@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Access Activated — Vexeom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--text:#E8EDF2;--muted:#8296AB;--cyan:#2BC4E8;--orange:#F26B21;--mono:"IBM Plex Mono",monospace;--sans:"Space Grotesk",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{overflow:hidden;color:var(--text);font-family:var(--sans);line-height:1.6;background:radial-gradient(1200px 600px at 85% -10%,rgba(43,196,232,.2),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(242,107,33,.14),transparent 60%),linear-gradient(180deg,#050B14,#07121F)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(43,196,232,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(43,196,232,.05) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 75%)}
+.stage{position:relative;min-height:100%;display:flex;align-items:center;justify-content:center;padding:5vw}
+.craft{position:absolute;top:30%;left:0;display:flex;align-items:center;width:max-content;transform:translate(-110%,40px) rotate(-4deg);animation:fly 3.2s cubic-bezier(.4,.1,.2,1) .3s forwards;filter:drop-shadow(0 0 18px rgba(43,196,232,.45))}
+.trail{width:min(62vw,560px);height:3px;margin-right:-4px;border-radius:3px;background:linear-gradient(90deg,transparent,rgba(43,196,232,.9))}
+.trail::after{content:"";display:block;height:1px;margin:6px 0 0 30%;width:70%;background:linear-gradient(90deg,transparent,rgba(242,107,33,.9))}
+.jet{width:min(30vw,230px);height:auto;display:block}
+@keyframes fly{0%{transform:translate(-110%,40px) rotate(-4deg)}100%{transform:translate(calc(100vw + 10%),-110px) rotate(-4deg)}}
+.msg{position:relative;text-align:center;max-width:560px;opacity:0;transform:translateY(12px);animation:rise .9s ease 2.3s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--orange);margin-bottom:14px}
+h1{font-size:clamp(30px,6vw,48px);letter-spacing:-.02em;line-height:1.1;margin-bottom:14px}
+h1 span{color:var(--cyan)}
+p{color:var(--muted)}
+.btn{display:inline-block;margin-top:28px;background:var(--cyan);color:#021018;font-family:var(--mono);font-size:11px;letter-spacing:3px;padding:16px 36px;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.craft{display:none}.msg{animation:none;opacity:1;transform:none}}
+</style></head>
+<body>
+<div class="stage">
+  <div class="craft" aria-hidden="true">
+    <div class="trail"></div>
+    <svg class="jet" viewBox="0 0 220 64" xmlns="http://www.w3.org/2000/svg">
+      <path d="M30 24 L10 4 L32 4 L56 24Z" fill="#2BC4E8"/>
+      <path d="M100 24 L72 4 L96 4 L134 24Z" fill="#0F8FB3" opacity=".75"/>
+      <path d="M10 32 Q10 24 32 24 L172 24 Q206 26 216 32 Q206 38 172 40 L32 40 Q10 40 10 32Z" fill="#E8EDF2"/>
+      <path d="M100 40 L68 62 L96 62 L138 40Z" fill="#0F8FB3"/>
+      <path d="M186 27 L206 31 L186 31Z" fill="#050B14"/>
+      <rect x="40" y="30" width="110" height="3" rx="1.5" fill="#2BC4E8" opacity=".7"/>
+    </svg>
+  </div>
+  <div class="msg">
+    <div class="tag">PAYMENT CONFIRMED</div>
+    <h1><span id="tier">ATLAS</span> access activated.</h1>
+    <p>Your <span id="name">Atlas</span> subscription is now active. A confirmation has been sent to your email.</p>
+    <a class="btn" id="go" href="full-assessment.html">BEGIN YOUR ASSESSMENT →</a>
+  </div>
+</div>
+<script>
+(function(){
+  var p=new URLSearchParams(location.search),t=p.get("tier"),s=p.get("session_id");
+  var names={atlas:"Atlas",citadel:"Citadel"};
+  if(!names[t])t="atlas";
+  document.getElementById("tier").textContent=names[t].toUpperCase();
+  document.getElementById("name").textContent=names[t];
+  var q="tier="+t;
+  if(s&&/^cs_[A-Za-z0-9_]+$/.test(s))q="session_id="+s+"&"+q;
+  document.getElementById("go").href="full-assessment.html?"+q;
+})();
+</script>
+</body></html>
