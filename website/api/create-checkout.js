@@ -8,8 +8,8 @@ export default async function handler(req, res) {
   const { tier } = req.body;
 
   const priceMap = {
-    atlas: 'price_REAL_ATLAS_ID',
-    citadel: 'price_REAL_CITADEL_ID'
+    atlas: 'price_1UiKxzJIAO3tY6L9zOoGmWyu',
+    citadel: 'price_1UiKzFJIAO3tY6L92JAA8WeI'
   };
 
   const priceId = priceMap[tier];
