@@ -1,0 +1,14 @@
+{
+  "name": "vexeom-daily-brief",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "brief": "node src/run.js",
+    "check-feeds": "node src/check-feeds.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.60.0",
+    "rss-parser": "^3.13.0"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -4,5 +4,15 @@
       "path": "/api/news-cron",
       "schedule": "0 6 * * *"
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/unsubscribe",
+      "destination": "/api/subscribe"
+    },
+    {
+      "source": "/api/save-assessment",
+      "destination": "/api/assessments"
+    }
   ]
 }

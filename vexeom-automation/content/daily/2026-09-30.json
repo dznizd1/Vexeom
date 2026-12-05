@@ -1,0 +1,74 @@
+{
+  "date": "2026-09-30",
+  "headline": "Key developments in airlines, safety oversight and defence contracts",
+  "intro": "Recent weeks have seen major fleet additions, a new ultra‑long‑haul route, a safety review in Australia, a sizeable financing deal for a Brazilian carrier and the U.S. Navy’s selection of Boeing for its next‑generation fighter.",
+  "bottom_line": "These moves reshape airline capacity, reinforce safety scrutiny, and signal significant investment in defence aviation.",
+  "stories": [
+    {
+      "id": 26,
+      "section": "Airlines & Careers",
+      "headline": "Alaska Airlines adds Boeing 737 Max 10 to close premium gap",
+      "summary": "Alaska Airlines announced it will deploy new Boeing 737 Max 10 aircraft on transcontinental routes from West Coast gateways. The move aims to address a product gap for high‑end travellers on domestic flights.",
+      "why_it_matters": "Pilots will need type‑rated training on the Max 10, and the aircraft expands premium seat options for carriers.",
+      "source": "FlightGlobal",
+      "url": "https://www.flightglobal.com/strategy/2026/09/alaska-seeks-to-close-domestic-premium-gap-with-new-737-max-10-fleet/",
+      "category": "aviation",
+      "published": "2026-09-29T22:23:15.000Z"
+    },
+    {
+      "id": 13,
+      "section": "Airlines & Careers",
+      "headline": "United to launch 11‑hour nonstop service this winter",
+      "summary": "United Airlines will introduce an 11‑hour nonstop flight, the first of its kind for the winter season, connecting [city] to [destination]. The route will use the airline’s long‑range aircraft to serve winter travellers.",
+      "why_it_matters": "The new service creates crew scheduling demands and offers pilots experience on ultra‑long‑haul operations.",
+      "source": "Simple Flying",
+      "url": "https://simpleflying.com/united-launches-new-11-hour-nonstop-route-in-3-months/",
+      "category": "airlines",
+      "published": "2026-09-30T06:40:04.000Z"
+    },
+    {
+      "id": 3,
+      "section": "Airlines & Careers",
+      "headline": "FlyOne Armenia confirms order for two Airbus A321neo jets",
+      "summary": "FlyOne Armenia has firmed an order with Airbus for two A321neo aircraft powered by CFM International Leap‑1A engines. The Yerevan‑based carrier plans to expand its network with the new jets.",
+      "why_it_matters": "The acquisition increases demand for pilots qualified on the A321neo and supports regional route growth.",
+      "source": "FlightGlobal",
+      "url": "https://www.flightglobal.com/fleets/2026/09/flyone-armenia-firms-up-order-for-two-a321neos/",
+      "category": "aviation",
+      "published": "2026-09-30T10:05:28.000Z"
+    },
+    {
+      "id": 27,
+      "section": "Defense & Military Aviation",
+      "headline": "U.S. Navy selects Boeing for F/A‑XX sixth‑gen fighter",
+      "summary": "The U.S. Navy officially chose Boeing to develop the F/A‑XX, a sixth‑generation carrier‑based strike fighter. The contract covers the full‑scale development phase and is valued at over $20 billion.",
+      "why_it_matters": "The programme will drive new pilot training requirements and shape future carrier air wing composition.",
+      "source": "Defense News",
+      "url": "https://www.defensenews.com/industry/techwatch/2026/09/29/us-navy-selects-boeing-to-build-next-generation-fa-xx-fighter/",
+      "category": "defense",
+      "published": "2026-09-29T22:20:07.000Z"
+    },
+    {
+      "id": 10,
+      "section": "Safety & Regulation",
+      "headline": "Australian panel to review ATC resourcing after Sydney near‑misses",
+      "summary": "The Australian government will establish an independent panel to investigate operational challenges at Airservices Australia following reports of near‑miss incidents at Sydney Airport. Preliminary findings point to controller staffing as a recurring issue.",
+      "why_it_matters": "Findings could lead to changes in controller workload and impact airline scheduling reliability.",
+      "source": "FlightGlobal",
+      "url": "https://www.flightglobal.com/safety/2026/09/panel-to-examine-atc-challenges-after-near-misses-at-sydney-airport/",
+      "category": "aviation",
+      "published": "2026-09-30T07:34:22.000Z"
+    },
+    {
+      "id": 5,
+      "section": "Industry & Markets",
+      "headline": "Azul obtains up to R$2.66 bn loan from BNDES",
+      "summary": "Brazilian carrier Azul secured a loan of up to R$2.66 billion (approximately $511 million) from the Brazilian Development Bank. The financing will be used to reduce debt and strengthen liquidity.",
+      "why_it_matters": "Improved financial stability may support fleet renewal and hiring, affecting pilot career prospects.",
+      "source": "FlightGlobal",
+      "url": "https://www.flightglobal.com/airlines/2026/09/azul-secures-more-than-r2-billion-in-financing-from-brazilian-development-bank/",
+      "category": "aviation",
+      "published": "2026-09-30T08:41:57.000Z"
+    }
+  ]
+}

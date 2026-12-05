@@ -1,0 +1,26 @@
+name: Daily Vexeom brief
+on:
+  schedule:
+    - cron: "0 6 * * *"   # 7am London during BST
+    - cron: "0 7 * * *"   # 7am London during GMT
+  workflow_dispatch:       # run manually from the Actions tab
+permissions:
+  contents: write
+jobs:
+  brief:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run brief
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - name: Commit new brief
+        run: |
+          git config user.name "vexeom-bot"
+          git config user.email "bot@vexeom.com"
+          git add content
+          git diff --staged --quiet || (git commit -m "Daily brief $(date -u +%F)" && git push)
