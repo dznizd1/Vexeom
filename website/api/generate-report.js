@@ -3,7 +3,15 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { prompt } = req.body;
+  const hits = (globalThis.__vxRate = globalThis.__vxRate || new Map());
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter(t => now - t < 3600000);
+  if (recent.length >= 15) return res.status(429).json({ error: 'Too many requests' });
+  hits.set(ip, recent.concat(now));
+  if (!['https://vexeom.com', 'https://www.vexeom.com'].includes(req.headers.origin || '')) return res.status(403).json({ error: 'Forbidden' });
+  const { prompt } = req.body || {};
+  if (typeof prompt !== 'string' || prompt.length > 12000) return res.status(400).json({ error: 'Invalid prompt' });
 
   if (!prompt) {
     return res.status(400).json({ error: 'Missing prompt' });
