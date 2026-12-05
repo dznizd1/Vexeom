@@ -43,7 +43,7 @@
     .tier-btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
     .tier-btn.featured-btn{background:var(--accent);border-color:var(--accent);color:#fff}
     .tier-btn.featured-btn:hover{background:#2BC4E8;border-color:#2BC4E8;color:#fff}
-    .command-strip{border:1px solid rgba(242,107,33,.25);border-top:none;padding:36px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;background:rgba(242,107,33,.02);margin-bottom:2px}
+    .command-strip{border:1px solid rgba(43,196,232,.25);border-top:none;padding:36px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;background:rgba(43,196,232,.02);margin-bottom:2px}
     .cs-tag{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--gold);margin-bottom:8px}
     .cs-title{font-size:20px;font-weight:600;color:var(--text);margin-bottom:6px}
     .cs-sub{font-size:13px;color:var(--muted);max-width:480px;line-height:1.6}
@@ -62,7 +62,7 @@
     .confirm-label{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--gold);margin-bottom:16px}
     .confirm-title{font-size:clamp(20px,3vw,28px);font-weight:600;color:var(--text);margin-bottom:10px;line-height:1.2;letter-spacing:-.02em}
     .confirm-sub{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:36px}
-    .confirm-close{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--text);cursor:pointer;padding:12px 32px;border:1px solid rgba(242,107,33,.3);transition:all .2s;display:inline-block}
+    .confirm-close{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--text);cursor:pointer;padding:12px 32px;border:1px solid rgba(43,196,232,.3);transition:all .2s;display:inline-block}
     .confirm-close:hover{border-color:var(--gold);color:var(--gold)}
     @media(max-width:768px){.access-wrap{padding:90px 20px 80px}.access-header{padding:28px 24px}.tiers-grid{grid-template-columns:1fr}.command-strip{padding:28px 24px;flex-direction:column}.social-strip-inner{grid-template-columns:1fr}.social-cell{border-right:none;border-bottom:1px solid var(--border)}.social-cell:last-child{border-bottom:none}}
   </style>
@@ -89,7 +89,7 @@
   }
   </script>
 <style>.tiers-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:920px;margin-left:auto;margin-right:auto}@media(max-width:720px){.tiers-grid{grid-template-columns:1fr!important}}</style>
-</head>
+<link rel="stylesheet" href="site.css"/></head>
 <body class="access-page">
   <nav>
     <div class="nav-inner">
@@ -233,5 +233,5 @@
       }catch(e){console.error(e);alert("Unable to start checkout. Please try again.");}
     }
   </script>
-</body>
+<script src="site.js" defer></script></body>
 </html>

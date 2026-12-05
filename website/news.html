@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
-:root{--bg:#050B14;--surface:#0A1320;--border:#12263A;--text:#E8EDF2;--muted:#8296AB;--cyan:#2BC4E8;--orange:#F26B21;--mono:"IBM Plex Mono",monospace;--sans:"Space Grotesk",sans-serif}
+:root{--bg:#050B14;--surface:#0A1320;--border:#12263A;--text:#E8EDF2;--muted:#8296AB;--cyan:#2BC4E8;--orange:#2BC4E8;--mono:"IBM Plex Mono",monospace;--sans:"Space Grotesk",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7}
 a{color:inherit;text-decoration:none}
@@ -32,7 +32,7 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.02em;margin-
 .note{margin-top:48px;font-family:var(--mono);font-size:10px;line-height:1.8;color:var(--muted);border-top:1px solid var(--border);padding-top:20px}
 .cta{display:inline-block;margin-top:32px;background:var(--cyan);color:#021018;font-family:var(--mono);font-size:11px;letter-spacing:3px;padding:16px 36px}
 </style>
-</head>
+<link rel="stylesheet" href="site.css"/></head>
 <body>
 <div class="nav"><a class="brand" href="index.html">VEX<span>E</span>OM</a><div><a class="l" href="platform.html">PLATFORM</a> <a class="l" href="account.html">ACCOUNT</a><a class="l" href="intelligence.html">INTELLIGENCE</a><a class="l" href="access.html">ACCESS</a></div></div>
 <div class="wrap">
@@ -67,5 +67,5 @@ h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.02em;margin-
   }).catch(function(){feed.textContent="";feed.appendChild(el("p","sub","The brief is temporarily unavailable."));});
 })();
 </script>
-</body>
+<script src="site.js" defer></script></body>
 </html>

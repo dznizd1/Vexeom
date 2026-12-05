@@ -47,6 +47,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ email: who.email, memberships, canManage: customers.length > 0 });
   } catch (e) {
     console.error('account error:', e.message);
-    return res.status(500).json({ error: 'Unable to load your account' });
+    return res.status(500).json({ error: 'Unable to load your account', detail: e.message });
   }
 }

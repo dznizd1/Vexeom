@@ -4,9 +4,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
-:root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8;--o:#F26B21;--mono:"IBM Plex Mono",monospace;--sans:"Space Grotesk",sans-serif}
+:root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8;--o:#2BC4E8;--mono:"IBM Plex Mono",monospace;--sans:"Space Grotesk",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;color:var(--t);font-family:var(--sans);line-height:1.6;background:radial-gradient(1100px 560px at 90% -10%,rgba(43,196,232,.16),transparent 60%),radial-gradient(800px 480px at -10% 110%,rgba(242,107,33,.10),transparent 60%),linear-gradient(180deg,#050B14,#07121F)}
+body{min-height:100vh;color:var(--t);font-family:var(--sans);line-height:1.6;background:radial-gradient(1100px 560px at 90% -10%,rgba(43,196,232,.16),transparent 60%),radial-gradient(800px 480px at -10% 110%,rgba(43,196,232,.10),transparent 60%),linear-gradient(180deg,#050B14,#07121F)}
 header{display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;border-bottom:1px solid var(--b)}
 .brand{font-family:var(--mono);letter-spacing:4px;color:var(--t);text-decoration:none}.brand span{color:var(--c)}
 .lk{font-family:var(--mono);font-size:11px;letter-spacing:2px;color:var(--m);text-decoration:none;background:0;border:0;cursor:pointer}.lk:hover{color:var(--c)}
@@ -33,7 +33,7 @@ h2{font-family:var(--mono);font-size:11px;letter-spacing:3px;color:var(--m);marg
 ul.f{list-style:none;margin-top:12px}ul.f li{font-size:14px;padding:5px 0 5px 18px;position:relative;color:var(--m)}ul.f li:before{content:"";position:absolute;left:0;top:13px;width:6px;height:6px;border:1px solid var(--c);transform:rotate(45deg)}
 .rep{white-space:pre-wrap;font-size:14px;color:var(--t);margin-top:14px;padding-top:14px;border-top:1px solid var(--b)}
 .hide{display:none}
-</style></head>
+</style><link rel="stylesheet" href="site.css"/></head>
 <body>
 <header><a class="brand" href="index.html">VEX<span>E</span>OM</a><button class="lk hide" id="out">SIGN OUT</button></header>
 <main>
@@ -91,7 +91,7 @@ if(!d.items.length){var c=el("div","card");c.appendChild(el("div","big","No asse
 d.items.forEach(function(i){var c=el("div","card"),r=el("div","row");r.appendChild(el("div","big",i.title||"Assessment"));r.appendChild(el("span","meta",fmt(Date.parse(i.created_at))));c.appendChild(r);
 var v=el("button","btn g","VIEW REPORT"),box=el("div","rep hide");v.style.marginTop="14px";v.onclick=function(){if(!box.dataset.l){fetch("/api/assessments?id="+i.id,{headers:{Authorization:"Bearer "+token}}).then(function(r){return r.json();}).then(function(x){box.textContent=x.report||"";box.dataset.l=1;box.classList.remove("hide");});}else box.classList.toggle("hide");};c.appendChild(v);c.appendChild(box);b.appendChild(c);});
 }).catch(function(){b.textContent="Unable to load your assessments right now.";});}
-function load(){fetch("/api/account",{headers:{Authorization:"Bearer "+token}}).then(function(r){if(r.status===401){sb.auth.signOut();throw 0;}if(!r.ok)throw 0;return r.json();}).then(render).catch(function(){$("who").textContent="Unable to load your account. Please sign in again.";});}
+function load(){fetch("/api/account",{headers:{Authorization:"Bearer "+token}}).then(function(r){if(r.status===401){sb.auth.signOut();throw 0;}if(!r.ok)return r.json().then(function(j){throw new Error(j.detail||j.error||"Error");});return r.json();}).then(render).catch(function(e){$("who").textContent="Unable to load your account: "+((e&&e.message)||"please sign in again");});}
 function setS(s){if(s&&s.access_token){token=s.access_token;show(true);load();}else{token=null;show(false);}}
 sb.auth.getSession().then(function(x){setS(x.data.session);if(location.hash)history.replaceState(null,"",location.pathname+location.search);});
 sb.auth.onAuthStateChange(function(ev,s){if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")setS(s);});
@@ -104,4 +104,4 @@ $("out").onclick=$("out2").onclick=function(){sb.auth.signOut();};
 $("bill").onclick=function(){post("manage",$("bill"),$("bmsg"));};
 })();
 </script>
-</body></html>
+<script src="site.js" defer></script></body></html>

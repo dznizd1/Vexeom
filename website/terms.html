@@ -29,14 +29,14 @@
     .meta-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; }
     .meta-value { font-family: var(--mono); font-size: 12px; color: var(--text); }
     .banner { padding: 16px 20px; margin: 20px 0; }
-    .banner-red { background: rgba(204,41,54,0.06); border: 1px solid rgba(204,41,54,0.3); border-left: 3px solid #CC2936; }
-    .banner-orange { background: rgba(255,140,0,0.05); border: 1px solid rgba(255,140,0,0.25); border-left: 3px solid #FF8C00; }
+    .banner-red { background: rgba(43,196,232,0.06); border: 1px solid rgba(43,196,232,0.3); border-left: 3px solid #2BC4E8; }
+    .banner-orange { background: rgba(255,140,0,0.05); border: 1px solid rgba(255,140,0,0.25); border-left: 3px solid #2BC4E8; }
     .banner-label { font-family: var(--mono); font-size: 9px; letter-spacing: 0.2em; margin-bottom: 6px; }
-    .banner-red .banner-label { color: #CC2936; }
-    .banner-orange .banner-label { color: #FF8C00; }
+    .banner-red .banner-label { color: #2BC4E8; }
+    .banner-orange .banner-label { color: #2BC4E8; }
     .banner p { font-family: var(--mono); font-size: 12px; line-height: 1.6; margin: 0; }
-    .banner-red p { color: #FF9090; }
-    .banner-orange p { color: #FFBA6B; }
+    .banner-red p { color: #2BC4E8; }
+    .banner-orange p { color: #2BC4E8; }
     .t-section { margin-bottom: 44px; padding-bottom: 44px; border-bottom: 1px solid var(--border); }
     .t-section:last-of-type { border-bottom: none; }
     .t-num { font-family: var(--mono); font-size: 10px; color: var(--accent); letter-spacing: 0.2em; margin-bottom: 6px; }
@@ -55,14 +55,14 @@
     .ack-block p { font-size: 13px; margin: 0; }
     @media(max-width:768px) { .terms-wrap { padding: 80px 20px 80px; } .terms-meta { flex-direction: column; } .meta-cell { border-right: none; border-bottom: 1px solid var(--border); } }
   </style>
-</head>
+<link rel="stylesheet" href="site.css"/></head>
 <body>
 
   <div id="cookie-banner" style="position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#040F1E;border-top:1px solid #1C3550;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
-    <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9BA8B5;margin:0;max-width:680px;">Vexeom uses essential cookies for Platform operation and analytics cookies with your consent. See Section 06 for full details. Withdraw consent anytime: <a href="mailto:info@vexeom.com" style="color:var(--accent,#0F8FB3);">info@vexeom.com</a></p>
+    <p style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9BA8B5;margin:0;max-width:680px;">Vexeom uses essential cookies for Platform operation and analytics cookies with your consent. See Section 06 for full details. Withdraw consent anytime: <a href="mailto:info@vexeom.com" style="color:var(--accent,#2BC4E8);">info@vexeom.com</a></p>
     <div style="display:flex;gap:10px;flex-shrink:0;">
       <button onclick="document.getElementById('cookie-banner').style.display='none';localStorage.setItem('vx_c','e');" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;padding:8px 18px;border:1px solid #1C3550;background:transparent;color:#8296AB;cursor:pointer;">ESSENTIAL ONLY</button>
-      <button onclick="document.getElementById('cookie-banner').style.display='none';localStorage.setItem('vx_c','a');" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;padding:8px 18px;background:#0F8FB3;color:#fff;border:none;cursor:pointer;font-weight:500;">ACCEPT ALL</button>
+      <button onclick="document.getElementById('cookie-banner').style.display='none';localStorage.setItem('vx_c','a');" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;padding:8px 18px;background:#2BC4E8;color:#fff;border:none;cursor:pointer;font-weight:500;">ACCEPT ALL</button>
     </div>
   </div>
 
@@ -266,5 +266,5 @@
     })();
   </script>
 
-</body>
+<script src="site.js" defer></script></body>
 </html>

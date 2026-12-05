@@ -34,7 +34,7 @@
 .hero-divider{width:40px;height:1px;background:var(--border-light);margin-bottom:28px}
 .hero-chain-label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--muted);margin-bottom:12px}
 .hero-chain-text{font-family:var(--mono);font-size:12px;color:#3A5A7A;line-height:2.2;max-width:640px}
-.hero-chain-text .r{color:#CC2936}
+.hero-chain-text .r{color:#2BC4E8}
 .trust-strip{position:relative;z-index:1;border-bottom:1px solid var(--border);background:var(--bg-surface)}
 .trust-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
 .trust-cell{padding:28px 40px;border-right:1px solid var(--border)}
@@ -49,9 +49,9 @@
 .pos-right{border:1px solid var(--border)}
 .pos-row{display:flex;align-items:flex-start;gap:16px;padding:18px 22px;border-bottom:1px solid var(--border)}
 .pos-row:last-child{border-bottom:none}
-.pos-row.gap-row{background:rgba(204,41,54,.04);border-left:2px solid #CC2936}
+.pos-row.gap-row{background:rgba(43,196,232,.04);border-left:2px solid #2BC4E8}
 .pos-num{font-family:var(--mono);font-size:10px;color:var(--accent);flex-shrink:0;padding-top:2px;width:20px}
-.pos-num.danger{color:#CC2936}
+.pos-num.danger{color:#2BC4E8}
 .pos-text{font-size:13px;color:var(--muted);line-height:1.6}
 .pos-text strong{color:var(--text);font-weight:500;display:block;margin-bottom:2px;font-size:13px}
 .chain-section{position:relative;z-index:1;padding:100px 48px;border-bottom:1px solid var(--border);background:var(--bg-surface)}
@@ -60,11 +60,11 @@
 .chain-header h2{font-size:clamp(20px,2.8vw,30px);font-weight:600;letter-spacing:-.02em;margin-top:14px}
 .chain-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
 .chain-card{background:var(--bg-surface);padding:28px 32px}
-.chain-card-num{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:#CC2936;margin-bottom:8px}
+.chain-card-num{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:#2BC4E8;margin-bottom:8px}
 .chain-card-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:14px}
 .chain-flow{font-family:var(--mono);font-size:11px;color:#3A5A7A;line-height:2.2}
-.chain-flow .r{color:#CC2936}
-.chain-flow .o{color:#FF8C00}
+.chain-flow .r{color:#2BC4E8}
+.chain-flow .o{color:#2BC4E8}
 .chain-cta{margin-top:36px}
 .ind-section{position:relative;z-index:1;padding:100px 48px;border-bottom:1px solid var(--border)}
 .ind-inner{max-width:1100px;margin:0 auto}
@@ -120,7 +120,7 @@
     }
   }
   </script>
-</head>
+<link rel="stylesheet" href="site.css"/></head>
 <body>
   <nav>
     <div class="nav-inner">
@@ -185,7 +185,7 @@
         <div class="pos-row"><div class="pos-num">02</div><div class="pos-text"><strong>Air Traffic Management</strong>SESAR, NextGen, AI conflict detection &mdash; solved.</div></div>
         <div class="pos-row"><div class="pos-num">03</div><div class="pos-text"><strong>Safety Management</strong>SMS platforms, ASRS, predictive risk models &mdash; solved.</div></div>
         <div class="pos-row"><div class="pos-num">04</div><div class="pos-text"><strong>Psychometric Screening</strong>AI selection tools at 82% of airlines &mdash; solved at selection only.</div></div>
-        <div class="pos-row gap-row"><div class="pos-num danger">&mdash;</div><div class="pos-text" style="color:var(--text)"><strong style="color:#CC2936">Human Performance Sustainability</strong>Fatigue, cognitive load, financial resilience, career chain mapping &mdash; the gap. Vexeom.</div></div>
+        <div class="pos-row gap-row"><div class="pos-num danger">&mdash;</div><div class="pos-text" style="color:var(--text)"><strong style="color:#2BC4E8">Human Performance Sustainability</strong>Fatigue, cognitive load, financial resilience, career chain mapping &mdash; the gap. Vexeom.</div></div>
       </div>
     </div>
   </section>
@@ -265,5 +265,5 @@
     </div>
   </footer>
   <script>function toggleMenu(){var m=document.getElementById("mobileMenu");var h=document.querySelector(".hamburger");m.classList.toggle("open");h.classList.toggle("open");}</script>
-</body>
+<script src="site.js" defer></script></body>
 </html>

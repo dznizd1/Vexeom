@@ -67,10 +67,10 @@
     @keyframes dp{0%,80%,100%{opacity:.2}40%{opacity:1}}
     .ro{display:none}
     .rd{border:1px solid var(--border)}
-    .rd{border:1px solid var(--gold);box-shadow:0 0 0 1px rgba(242,107,33,.15),0 20px 60px rgba(0,0,0,.4)}
-    .rdh{padding:36px 40px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(242,107,33,.04),transparent)}
+    .rd{border:1px solid var(--gold);box-shadow:0 0 0 1px rgba(43,196,232,.15),0 20px 60px rgba(0,0,0,.4)}
+    .rdh{padding:36px 40px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(43,196,232,.04),transparent)}
     .rdh::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--accent),transparent)}
-    .unlock-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--gold);background:rgba(242,107,33,.08);border:1px solid rgba(242,107,33,.3);padding:5px 12px;margin-bottom:16px}
+    .unlock-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--gold);background:rgba(43,196,232,.08);border:1px solid rgba(43,196,232,.3);padding:5px 12px;margin-bottom:16px}
     .unlock-badge::before{content:"\2713"}
     .rde{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--accent);margin-bottom:10px}
     .rdt{font-size:22px;font-weight:600;margin-bottom:4px}
@@ -83,9 +83,9 @@
     .rsb{font-family:var(--mono);font-size:72px;font-weight:500;color:var(--text);line-height:1}
     .rsd{font-family:var(--mono);font-size:24px;color:var(--muted)}
     .rband{font-family:var(--mono);font-size:11px;letter-spacing:.2em;padding:4px 14px;display:inline-block;margin-top:12px}
-    .bc{background:rgba(204,41,54,.15);color:#FF6B6B;border:1px solid rgba(204,41,54,.3)}
-    .bw{background:rgba(255,140,0,.1);color:#FFBA6B;border:1px solid rgba(255,140,0,.3)}
-    .bs{background:rgba(43,196,232,.1);color:#7FDCF2;border:1px solid rgba(43,196,232,.3)}
+    .bc{background:rgba(43,196,232,.15);color:#2BC4E8;border:1px solid rgba(43,196,232,.3)}
+    .bw{background:rgba(255,140,0,.1);color:#2BC4E8;border:1px solid rgba(255,140,0,.3)}
+    .bs{background:rgba(43,196,232,.1);color:#2BC4E8;border:1px solid rgba(43,196,232,.3)}
     .rsec{padding:28px 40px;border-bottom:1px solid var(--border)}
     .rsec:last-child{border-bottom:none}
     .rsel{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--accent);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
@@ -99,10 +99,10 @@
     .isnum{font-family:var(--mono);font-size:11px;color:var(--text)}
     .pdf-btn{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:#fff;background:var(--accent);padding:16px;text-align:center;cursor:pointer;border:none;width:100%;transition:opacity .2s;margin-top:2px}
     .pdf-btn:hover{opacity:.85}
-    .rdoc-classified{font-family:var(--mono);font-size:9px;letter-spacing:.25em;color:#CC2936;margin-bottom:8px}
+    .rdoc-classified{font-family:var(--mono);font-size:9px;letter-spacing:.25em;color:#2BC4E8;margin-bottom:8px}
     .chain-card2{border:1px solid var(--border);background:var(--bg-surface);padding:24px 28px;margin-bottom:1px}
     .chain-card2:last-child{margin-bottom:0}
-    .chain-card2-label{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:#CC2936;margin-bottom:8px}
+    .chain-card2-label{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:#2BC4E8;margin-bottom:8px}
     .chain-card2-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:14px}
     .chain-card2-body{font-size:13px;color:var(--muted);line-height:1.75}
     .rec-row{display:flex;gap:20px;padding:16px 0;border-bottom:1px solid var(--border);align-items:flex-start}
@@ -136,7 +136,7 @@
       .aw{padding:0;max-width:100%}
       body{background:#050B14 !important;color:var(--text) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
       .rd{border:1px solid var(--gold) !important;box-shadow:none !important;page-break-inside:avoid}
-      .rdh{background:linear-gradient(180deg,rgba(242,107,33,.06),transparent) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .rdh{background:linear-gradient(180deg,rgba(43,196,232,.06),transparent) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
       .rsec{page-break-inside:avoid}
       .chain-card2{page-break-inside:avoid}
       .unlock-badge{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -144,7 +144,7 @@
       .rband{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     }
   </style>
-</head>
+<link rel="stylesheet" href="site.css"/></head>
 <body>
   <nav>
     <div class="nav-inner">
@@ -180,7 +180,7 @@
       </div>
     </div>
 
-    <div class="if" id="paymentConfirm" style="display:none;border-left:2px solid var(--gold);background:rgba(242,107,33,.04)">
+    <div class="if" id="paymentConfirm" style="display:none;border-left:2px solid var(--gold);background:rgba(43,196,232,.04)">
       <div class="ifl" style="color:var(--gold)">PAYMENT CONFIRMED &mdash; SUBSCRIPTION ACTIVE</div>
       <p style="font-size:14px;color:var(--text);line-height:1.7;margin-bottom:16px">Your subscription is active. Complete the assessment below to generate your first intelligence report &mdash; delivered instantly.</p>
       <p style="font-family:var(--mono);font-size:11px;color:var(--muted);margin:0">A confirmation has been sent to the email address used at checkout. Contact <a href="mailto:info@vexeom.com" style="color:var(--gold)">info@vexeom.com</a> for any subscription queries.</p>
@@ -512,7 +512,7 @@
     </div>
 
     <div class="gen" id="retryBlock" style="display:none">
-      <div class="gen-l" style="color:#FF8C00">GENERATION INTERRUPTED</div>
+      <div class="gen-l" style="color:#2BC4E8">GENERATION INTERRUPTED</div>
       <div class="gen-t">Your report could not be generated.</div>
       <div class="gen-s">Your answers have been saved. No need to retake the assessment.<br/>This is usually temporary &mdash; try again now.</div>
       <button class="qnb" onclick="retryGeneration()" style="margin-top:24px">RETRY REPORT GENERATION &rarr;</button>
@@ -585,10 +585,10 @@
       var input = document.getElementById(id);
       var existing = input.parentElement.querySelector(".field-error");
       if(existing) existing.remove();
-      input.style.borderColor = "#CC2936";
+      input.style.borderColor = "#2BC4E8";
       var err = document.createElement("div");
       err.className = "field-error";
-      err.style.cssText = "font-family:var(--mono);font-size:11px;color:#FF6B6B;margin-top:6px;letter-spacing:.02em";
+      err.style.cssText = "font-family:var(--mono);font-size:11px;color:#2BC4E8;margin-top:6px;letter-spacing:.02em";
       err.textContent = msg;
       input.parentElement.appendChild(err);
     }
@@ -686,7 +686,7 @@
       document.getElementById("rband").textContent=band;document.getElementById("rband").className="rband "+cls;
       document.getElementById("rband2").textContent=band;
       var g=document.getElementById("ig");g.innerHTML="";
-      Object.keys(sc).forEach(function(k){var v=sc[k];var col=v<40?"#CC2936":v<65?"#FF8C00":"#0F8FB3";var d=document.createElement("div");d.className="isc";d.innerHTML="<div class=\"isn\">"+inames[k]+"</div><div class=\"isb\"><div class=\"isf\" style=\"width:"+v+"%;background:"+col+"\"></div></div><div class=\"isnum\">"+v+"/100</div>";g.appendChild(d);});
+      Object.keys(sc).forEach(function(k){var v=sc[k];var col=v<40?"#2BC4E8":v<65?"#2BC4E8":"#2BC4E8";var d=document.createElement("div");d.className="isc";d.innerHTML="<div class=\"isn\">"+inames[k]+"</div><div class=\"isb\"><div class=\"isf\" style=\"width:"+v+"%;background:"+col+"\"></div></div><div class=\"isnum\">"+v+"/100</div>";g.appendChild(d);});
       function st(id,tx){var el=document.getElementById(id);el.innerHTML=tx.split("\n").filter(Boolean).map(function(p){return "<p>"+p+"</p>";}).join("");}
       function stChains(tx){
         var el=document.getElementById("rchains");
@@ -710,5 +710,5 @@
       window.scrollTo({top:0,behavior:"smooth"});
     }
   </script>
-</body>
+<script src="site.js" defer></script></body>
 </html>
