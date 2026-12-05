@@ -25,6 +25,7 @@ export default async function handler(req, res) {
     if (embedded) {
       const emb = await stripe.checkout.sessions.create({
         ui_mode: 'embedded',
+        custom_text: { submit: { message: 'Monthly subscription billed in GBP and renewing until you cancel. By subscribing you ask us to start your membership immediately and acknowledge that your 14-day right to cancel ends once the service has been fully provided. See our terms and privacy policy at vexeom.com.' } },
         mode: 'subscription',
         metadata: { tier },
         billing_address_collection: 'auto',

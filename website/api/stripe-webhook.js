@@ -70,5 +70,15 @@ export default async function handler(req, res) {
     }
   }
 
+  if (['customer.subscription.updated', 'customer.subscription.deleted', 'invoice.payment_failed'].includes(event.type)) {
+    try {
+      const o = event.data.object;
+      const failed = event.type === 'invoice.payment_failed';
+      const subId = failed ? (o.subscription || (o.parent && o.parent.subscription_details && o.parent.subscription_details.subscription)) : o.id;
+      const status = failed ? 'past_due' : (event.type === 'customer.subscription.deleted' ? 'cancelled' : o.status);
+      if (subId) await createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY).from('orders').update({ status }).eq('stripe_subscription_id', subId);
+    } catch (e) { console.error('lifecycle error:', e.message); }
+  }
+
   return res.status(200).json({ received: true });
 }

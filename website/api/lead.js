@@ -7,6 +7,7 @@ const supabase = createClient(
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  const ip0 = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x'; const hh = (globalThis.__vxL = globalThis.__vxL || new Map()); const rr = (hh.get(ip0) || []).filter(t => Date.now() - t < 3600000); if (rr.length >= 10) return res.status(429).json({ error: 'Too many requests' }); hh.set(ip0, rr.concat(Date.now()));
   const { email, name, source, details } = req.body || {};
   if (!email || !/^\S+@\S+\.\S+$/.test(email)) {
     return res.status(400).json({ error: 'Valid email required' });

@@ -1,7 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
+const lim = (k, n) => { const h = (globalThis.__vxS = globalThis.__vxS || new Map()); const now = Date.now(); const r = (h.get(k) || []).filter(t => now - t < 3600000); if (r.length >= n) return false; h.set(k, r.concat(now)); return true; };
 const clip = (v, n) => String(v || '').trim().slice(0, n) || null;
 async function subscribe(req, res) {
   if (req.method !== 'POST') return res.status(405).end();
+  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
+  if (!lim(ip, 5)) return res.status(429).json({ error: 'Too many requests. Please try again later.' });
   const b = req.body || {};
   if (b.website) return res.status(200).json({ ok: true });
   const email = String(b.email || '').trim().toLowerCase();
@@ -36,4 +39,4 @@ async function unsub(req, res) {
   res.status(200).send('<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;background:#050B14;color:#E8EDF2;font-family:Helvetica,Arial,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center;padding:24px"><div><div style="font-family:monospace;letter-spacing:5px;margin-bottom:18px">VEX<span style="color:#2BC4E8">E</span>OM</div><p>' + msg + '</p><p style="margin-top:20px"><a href="https://vexeom.com" style="color:#2BC4E8">Back to vexeom.com</a></p></div></body>');
 }
 
-export default function handler(req, res) { return req.method === 'GET' ? unsub(req, res) : subscribe(req, res); }
+export default function handler(req, res) { return (req.method === 'GET' || (req.query && req.query.t)) ? unsub(req, res) : subscribe(req, res); }
