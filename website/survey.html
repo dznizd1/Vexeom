@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Aviation Workforce Survey — Vexeom</title><link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,#050B14,#07121F);color:var(--t);font:16px/1.7 "Space Grotesk",sans-serif;min-height:100vh}
+main{max-width:780px;margin:0 auto;padding:40px 5vw 96px}
+.tag{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);margin-bottom:12px}
+h1{font-weight:300;font-size:clamp(34px,6vw,56px);line-height:1.1;letter-spacing:-.02em;margin-bottom:14px}
+p.sub{color:var(--m);margin-bottom:28px}
+.opt{display:block;width:100%;text-align:left;background:var(--s);border:1px solid var(--b);color:var(--t);font:inherit;padding:20px;margin-bottom:12px;cursor:pointer}.opt:hover{border-color:var(--c)}
+.q{padding:20px 0;border-bottom:1px solid var(--b)}.q p{margin-bottom:10px}
+.sc{display:flex;gap:6px;flex-wrap:wrap}.sc label{flex:1;min-width:70px;text-align:center;border:1px solid var(--b);padding:10px 4px;cursor:pointer;font-size:13px;color:var(--m)}
+.sc input{position:absolute;opacity:0}.sc label:has(input:checked){border-color:var(--c);color:var(--t);background:var(--s)}
+.btn{background:var(--c);color:#021018;border:0;font:12px "IBM Plex Mono",monospace;letter-spacing:3px;padding:16px 34px;cursor:pointer;margin-top:24px}.btn:disabled{opacity:.6}
+.bar{height:6px;background:var(--b);margin:8px 0 2px}.bar i{display:block;height:100%;background:var(--c)}
+.row{padding:14px 0;border-bottom:1px solid var(--b)}.row small{color:var(--m)}
+.box{background:var(--s);border:1px solid var(--b);padding:18px;margin-top:22px;font-size:14px;color:var(--m)}
+input[type=text]{background:#050B14;border:1px solid var(--b);color:var(--t);font:inherit;padding:10px 12px;margin:8px 0}
+.msg{color:var(--c);margin-top:12px;font-size:14px}.hide{display:none}
+</style></head><body><main>
+<div class="tag">AVIATION WORKFORCE SURVEY</div>
+<section id="s1"><h1>How is the pressure on you?</h1><p class="sub">A private 3-minute check across fatigue, workload, money, security, morale and safety culture. Your answers are not stored, and nobody sees your individual result.</p><div id="roles"></div></section>
+<section id="s2" class="hide"><h1 id="rt"></h1><p class="sub">Rate each statement from 1 (never or not at all) to 5 (always or extremely).</p><div id="qs"></div><div class="msg" id="e"></div><button class="btn" id="go">SEE MY RESULT</button></section>
+<section id="s3" class="hide"><h1>Your result.</h1><p class="sub" id="ov"></p><div id="res"></div>
+<div class="box"><b style="color:var(--t)">Optional: help your organisation.</b><br/>If your employer gave you a code, you can add your anonymous scores to your group's results. Nobody sees individuals, and results only appear once at least 10 colleagues in the same role have taken part.<br/><input type="text" id="oc" placeholder="Organisation code" maxlength="12"/><br/><label><input type="checkbox" id="sh"/> Share my anonymous scores with my group results.</label><br/><button class="btn" id="sv" style="margin-top:12px">SUBMIT</button><div class="msg" id="sm"></div></div>
+<div class="box">This is an informational indicator, not a clinical, psychological or medical assessment. If you are struggling, please speak to your GP or an employer support service. In the UK, Samaritans are available any time on 116 123.</div></section>
+</main>
+<link rel="stylesheet" href="site.css"/><script src="site.js" defer></script>
+<script>
+(function(){
+function $(i){return document.getElementById(i);}function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+var role=null,Q=[],L={},ans={};
+fetch("/api/survey").then(function(r){return r.json();}).then(function(d){d.roles.forEach(function(r){var b=el("button","opt",r.label);b.onclick=function(){pick(r);};$("roles").appendChild(b);});});
+function pick(r){role=r.id;$("rt").textContent=r.label;fetch("/api/survey?role="+r.id).then(function(x){return x.json();}).then(function(d){Q=d.questions;L=d.labels;var c=$("qs");c.textContent="";Q.forEach(function(q,i){var w=el("div","q");w.appendChild(el("p",null,(i+1)+". "+q.text));var s=el("div","sc");[1,2,3,4,5].forEach(function(n){var l=el("label");var i2=el("input");i2.type="radio";i2.name=q.id;i2.value=n;i2.onchange=function(){ans[q.id]=n;};l.appendChild(i2);l.appendChild(document.createTextNode(n));s.appendChild(l);});w.appendChild(s);c.appendChild(w);});$("s1").classList.add("hide");$("s2").classList.remove("hide");window.scrollTo(0,0);});}
+var scores=null;
+function call(extra){var b={role:role,answers:ans};for(var k in extra)b[k]=extra[k];return fetch("/api/survey",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){return[r.ok,j];});});}
+$("go").onclick=function(){if(Object.keys(ans).length<Q.length){$("e").textContent="Please answer every question.";return;}$("go").disabled=true;
+call({}).then(function(a){$("go").disabled=false;if(!a[0]){$("e").textContent=a[1].error||"Something went wrong.";return;}scores=a[1].scores;
+var band=function(n){return n<35?"Low":n<65?"Moderate":"High";};$("ov").textContent="Overall pressure: "+scores.overall+"/100 ("+band(scores.overall).toLowerCase()+"). Higher means more pressure.";
+var c=$("res");c.textContent="";Object.keys(scores).filter(function(k){return k!=="overall";}).sort(function(a,b){return scores[b]-scores[a];}).forEach(function(k){var r=el("div","row");r.appendChild(el("div",null,L[k]+" — "+band(scores[k])+" ("+scores[k]+")"));var bar=el("div","bar"),i=el("i");i.style.width=scores[k]+"%";bar.appendChild(i);r.appendChild(bar);c.appendChild(r);});
+$("s2").classList.add("hide");$("s3").classList.remove("hide");window.scrollTo(0,0);});};
+$("sv").onclick=function(){var m=$("sm");m.textContent="";if(!$("sh").checked||!$("oc").value.trim()){m.textContent="Enter your code and tick the box to share.";return;}$("sv").disabled=true;
+call({org_code:$("oc").value.trim(),share:true}).then(function(a){$("sv").disabled=false;m.textContent=a[0]?"Thank you. Your anonymous scores were added.":(a[1].error||"Something went wrong.");});};
+})();
+</script></body></html>
