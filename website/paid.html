@@ -40,8 +40,8 @@ p{color:var(--muted)}
   <div class="msg">
     <div class="tag">PAYMENT CONFIRMED</div>
     <h1><span id="tier">ATLAS</span> access activated.</h1>
-    <p>Your <span id="name">Atlas</span> subscription is now active. A confirmation has been sent to your email.</p>
-    <a class="btn" id="go" href="full-assessment.html">BEGIN YOUR ASSESSMENT →</a>
+    <p>Your <span id="name">Atlas</span> subscription is now active. We have emailed you a link to set your password and open your account.</p>
+    <a class="btn" id="go" href="full-assessment.html">SIGN IN TO YOUR ACCOUNT →</a>
   </div>
 </div>
 <script>
@@ -53,7 +53,7 @@ p{color:var(--muted)}
   document.getElementById("name").textContent=names[t];
   var q="tier="+t;
   if(s&&/^cs_[A-Za-z0-9_]+$/.test(s))q="session_id="+s+"&"+q;
-  document.getElementById("go").href="full-assessment.html?"+q;
+  document.getElementById("go").href="account.html";
 })();
 </script>
 <script src="site.js" defer></script></body></html>
