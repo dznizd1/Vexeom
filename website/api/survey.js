@@ -137,12 +137,14 @@ export default async function handler(req, res) {
   let org = null, unlocked = false, shared = false;
   try {
     if (code) {
-      const { data } = await sb.from('organisations').select('id,active').eq('join_code', code).maybeSingle();
+      const { data } = await sb.from('organisations').select('id,active,seats').eq('join_code', code).maybeSingle();
       if (!data) return res.status(400).json({ error: 'That organisation code was not recognised.' });
       org = data; unlocked = !!data.active;
     }
     if (!unlocked) unlocked = await isMember(req, sb);
     if (org && org.active && req.body.share === true) {
+      const { count: used } = await sb.from('survey_responses').select('id', { count: 'exact', head: true }).eq('org_id', org.id);
+      if (org.seats && used >= org.seats) return res.status(409).json({ error: 'This organisation has used all its seats.' });
       const { error } = await sb.from('survey_responses').insert({ org_id: org.id, role, scores });
       if (error) { console.error(error); return res.status(500).json({ error: 'Could not save' }); }
       shared = true;

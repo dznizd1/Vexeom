@@ -7,6 +7,25 @@ export default async function handler(req, res) {
 
   const { tier, embedded } = req.body;
 
+  if (tier === 'organisation') {
+    const seatPrice = process.env.ORG_SEAT_PRICE;
+    const ob = req.body || {};
+    const seats = Math.min(5000, Math.max(10, parseInt(ob.seats, 10) || 0));
+    const orgName = String(ob.org_name || '').trim().slice(0, 120);
+    const mail = String(ob.email || '').trim().toLowerCase();
+    if (!seatPrice || !seatPrice.startsWith('price_')) return res.status(503).json({ error: 'Organisation plans are not available yet. Please enquire.' });
+    if (!orgName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return res.status(400).json({ error: 'Enter your organisation name and a valid work email.' });
+    try {
+      const st = new Stripe(process.env.STRIPE_SECRET_KEY);
+      const os = await st.checkout.sessions.create({
+        mode: 'subscription', customer_email: mail, billing_address_collection: 'required', allow_promotion_codes: true,
+        line_items: [{ price: seatPrice, quantity: seats }],
+        metadata: { tier: 'organisation', org_name: orgName, seats: String(seats) },
+        success_url: 'https://vexeom.com/organisations.html?paid=1', cancel_url: 'https://vexeom.com/organisations.html'
+      });
+      return res.status(200).json({ url: os.url });
+    } catch (e) { console.error('org checkout error:', e.message); return res.status(500).json({ error: 'Could not start checkout' }); }
+  }
   const priceMap = {
     atlas: 'price_1Uiu3MJIAO3tY6L9DIz2OmcK',
     citadel: 'price_1Uiu3bJIAO3tY6L9CqrTx0bv'
