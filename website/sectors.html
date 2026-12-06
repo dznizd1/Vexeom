@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Who Vexeom Is For — Vexeom</title><meta name="description" content="Workforce risk intelligence for everyone in aviation: pilots, cabin crew, engineers, air traffic control, airport and ground teams, facilities staff, corporate teams and leaders."/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,#050B14,#07121F);color:var(--t);font:17px/1.7 "Space Grotesk",sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:0 5vw}
+.hero{padding:96px 0 72px;border-bottom:1px solid var(--b)}
+.tag{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);margin-bottom:16px}
+h1{font-weight:300;font-size:clamp(40px,7vw,84px);line-height:1.04;letter-spacing:-.03em;max-width:900px}
+.lead{color:var(--m);font-size:20px;max-width:700px;margin-top:24px}
+h2{font:12px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--m);font-weight:400;margin:64px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--b);border:1px solid var(--b)}
+.card{display:block;background:#07121F;padding:28px;color:var(--t);text-decoration:none;min-height:170px}.card:hover{background:var(--s)}.card:hover b{color:var(--c)}
+.card b{display:block;font-weight:500;font-size:19px;margin-bottom:8px}.card span{color:var(--m);font-size:14px;line-height:1.6}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}.pr div{border-top:1px solid var(--c);padding-top:16px}.pr b{display:block;margin-bottom:6px;font-weight:500}.pr span{color:var(--m);font-size:15px}
+.cta{display:inline-block;margin:48px 0 96px;background:var(--c);color:#021018;font:12px "IBM Plex Mono",monospace;letter-spacing:3px;padding:18px 36px;text-decoration:none}
+.note{color:var(--m);font:11px/1.8 "IBM Plex Mono",monospace;margin-bottom:96px}
+</style></head><body>
+<div class="w">
+<div class="hero"><div class="tag">WHO VEXEOM IS FOR</div><h1>Built for everyone who keeps aviation moving.</h1>
+<p class="lead">Aviation runs on people under pressure: fatigue, money, insecure contracts, and concerns they cannot safely raise. Vexeom helps people see that pressure early, and helps organisations act on it without ever exposing an individual.</p></div>
+<h2>CHOOSE YOUR ROLE</h2><div class="grid" id="g"></div>
+<h2>HOW WE HANDLE YOUR DATA</h2>
+<div class="pr"><div><b>You own your result</b><span>Your individual answers are not stored, and nobody at your employer can see them.</span></div><div><b>Groups, never individuals</b><span>Organisations see averages only, and only for groups of at least 10 people.</span></div><div><b>Informational, not clinical</b><span>Vexeom is not a medical or psychological assessment, and does not replace professional support.</span></div></div>
+<a class="cta" href="command-apply.html">FOR ORGANISATIONS: ENQUIRE</a>
+<p class="note">Questions are currently provisional and are being reviewed with occupational specialists.</p>
+</div>
+<link rel="stylesheet" href="site.css"/><script src="site.js" defer></script>
+<script>
+var R=[["pilot","Pilots and cadets","Training costs, rosters, checks and the road into an airline."],["cabin","Cabin crew","Duty patterns, passenger aggression, pay and job security."],["engineer","Engineers and technicians","Time pressure, shift patterns and the freedom to report problems."],["atc","Air traffic control","Sustained cognitive load, rosters and recovery."],["ground","Airport and ground operations","Physical load, shift changes and pay."],["facilities","Cleaning, catering and facilities","Workload, hours, respect and contract security."],["corporate","Finance, commercial and corporate","Targets, long hours and restructuring worries."],["leader","Airport and airline leaders","The weight of decisions, isolation and accountability."]];
+var g=document.getElementById("g");R.forEach(function(r){var a=document.createElement("a");a.className="card";a.href="survey.html?role="+r[0];var b=document.createElement("b");b.textContent=r[1];var s=document.createElement("span");s.textContent=r[2];a.appendChild(b);a.appendChild(s);g.appendChild(a);});
+</script></body></html>

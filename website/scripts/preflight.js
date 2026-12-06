@@ -22,5 +22,6 @@ fs.readdirSync('.').filter(f => f.endsWith('.html')).forEach(f => {
     if (!fs.existsSync(t)) fail(f + ' links to missing ' + t);
   }
 });
+for (const m of fs.readFileSync('site.js', 'utf8').matchAll(/"([a-z0-9-]+\.html)"/g)) if (!fs.existsSync(m[1])) fail('site.js links to missing ' + m[1]);
 if (bad) { console.error('\nPREFLIGHT FAILED: ' + bad + ' problem(s).'); process.exit(1); }
 console.log('\nPREFLIGHT PASSED');

@@ -33,7 +33,7 @@ input[type=text]{background:#050B14;border:1px solid var(--b);color:var(--t);fon
 (function(){
 function $(i){return document.getElementById(i);}function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 var role=null,Q=[],L={},ans={};
-fetch("/api/survey").then(function(r){return r.json();}).then(function(d){d.roles.forEach(function(r){var b=el("button","opt",r.label);b.onclick=function(){pick(r);};$("roles").appendChild(b);});});
+fetch("/api/survey").then(function(r){return r.json();}).then(function(d){d.roles.forEach(function(r){var b=el("button","opt",r.label);b.onclick=function(){pick(r);};$("roles").appendChild(b);});var q0=new URLSearchParams(location.search).get("role");d.roles.forEach(function(r){if(r.id===q0)pick(r);});});
 function pick(r){role=r.id;$("rt").textContent=r.label;fetch("/api/survey?role="+r.id).then(function(x){return x.json();}).then(function(d){Q=d.questions;L=d.labels;var c=$("qs");c.textContent="";Q.forEach(function(q,i){var w=el("div","q");w.appendChild(el("p",null,(i+1)+". "+q.text));var s=el("div","sc");[1,2,3,4,5].forEach(function(n){var l=el("label");var i2=el("input");i2.type="radio";i2.name=q.id;i2.value=n;i2.onchange=function(){ans[q.id]=n;};l.appendChild(i2);l.appendChild(document.createTextNode(n));s.appendChild(l);});w.appendChild(s);c.appendChild(w);});$("s1").classList.add("hide");$("s2").classList.remove("hide");window.scrollTo(0,0);});}
 var scores=null;
 function call(extra){var b={role:role,answers:ans};for(var k in extra)b[k]=extra[k];return fetch("/api/survey",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){return[r.ok,j];});});}

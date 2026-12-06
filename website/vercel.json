@@ -17,6 +17,23 @@
     {
       "source": "/api/save-assessment",
       "destination": "/api/assessments"
+    },
+    {
+      "source": "/accounts",
+      "destination": "/account.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/account.html"
+    },
+    {
+      "source": "/signin",
+      "destination": "/account.html"
+    },
+    {
+      "source": "/sign-in",
+      "destination": "/account.html"
     }
-  ]
+  ],
+  "cleanUrls": true
 }
