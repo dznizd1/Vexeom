@@ -22,6 +22,18 @@ export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).end();
   const who = await whoami(req);
   if (!who) return res.status(401).json({ error: 'Not signed in' });
+  if (req.query && req.query.view === 'org') {
+    try {
+      const { data: admins } = await who.supabase.from('org_admins').select('org_id, organisations(name, join_code)').eq('email', who.email);
+      const orgs = [];
+      for (const ad of admins || []) {
+        const { data: stats } = await who.supabase.rpc('org_group_stats', { p_org: ad.org_id });
+        const { count } = await who.supabase.from('survey_responses').select('id', { count: 'exact', head: true }).eq('org_id', ad.org_id);
+        orgs.push({ name: ad.organisations.name, code: ad.organisations.join_code, responses: (count || 0) >= 10 ? count : null, stats: stats || [] });
+      }
+      return res.status(200).json({ orgs });
+    } catch (e) { console.error('org view error:', e.message); return res.status(500).json({ error: 'Unable to load organisation' }); }
+  }
   try {
     const customers = await customersFor(who.supabase, who.email);
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);

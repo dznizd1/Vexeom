@@ -45,13 +45,13 @@ ul.f{list-style:none;margin-top:12px}ul.f li{font-size:14px;padding:5px 0 5px 18
 <section id="app" class="hide">
   <div class="tag">MY ACCOUNT</div><h1 id="hi">Welcome back.</h1><p class="sub" id="who"></p>
   <div class="msg ok hide" id="upok">Plan updated. It can take a moment to show here, so refresh shortly.</div>
-  <nav class="tabs" id="tabs"><button data-t="overview" class="on">OVERVIEW</button><button data-t="membership">MEMBERSHIP</button><button data-t="assessments">ASSESSMENTS</button><button data-t="billing">BILLING</button><button data-t="settings">SETTINGS</button></nav>
+  <nav class="tabs" id="tabs"><button data-t="overview" class="on">OVERVIEW</button><button data-t="membership">MEMBERSHIP</button><button data-t="assessments">ASSESSMENTS</button><button data-t="billing">BILLING</button><button data-t="settings">SETTINGS</button><button data-t="organisation" id="orgtab" class="hide">ORGANISATION</button></nav>
   <div id="t-overview"><div id="ovm"></div><h2>QUICK ACTIONS</h2>
     <div class="grid"><a class="tile" href="full-assessment.html"><b>Full assessment</b><span>10 scored career risk indicators.</span></a><a class="tile" href="news.html"><b>Daily brief</b><span>Sector news with career context.</span></a><a class="tile" href="intelligence.html"><b>Intelligence framework</b><span>How indicators and failure chains work.</span></a></div></div>
   <div id="t-membership" class="hide"><div id="mem"></div><div id="upg"></div></div>
   <div id="t-assessments" class="hide"><div id="asm"></div></div>
   <div id="t-billing" class="hide"><div class="card"><div class="big">Billing &amp; payments</div><p class="meta">Update your card, download invoices or cancel your membership securely through Stripe.</p><br/><button class="btn" id="bill">MANAGE BILLING</button><div class="msg" id="bmsg"></div></div></div>
-  <div id="t-settings" class="hide"><div class="card"><div class="big">Account details</div><p class="meta" id="em2"></p><p class="meta">Questions or a request about your data: <a class="lk" href="mailto:info@vexeom.com">info@vexeom.com</a></p><p class="meta"><a class="lk" href="terms.html">TERMS &amp; CONDITIONS</a></p><br/><button class="btn g" id="out2">SIGN OUT</button></div></div>
+  <div id="t-organisation" class="hide"><div id="orgv"></div></div><div id="t-settings" class="hide"><div class="card"><div class="big">Account details</div><p class="meta" id="em2"></p><p class="meta">Questions or a request about your data: <a class="lk" href="mailto:info@vexeom.com">info@vexeom.com</a></p><p class="meta"><a class="lk" href="terms.html">TERMS &amp; CONDITIONS</a></p><br/><button class="btn g" id="out2">SIGN OUT</button></div></div>
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
@@ -61,7 +61,7 @@ var sb=supabase.createClient("https://dxhxvfthfmxujtmjtslx.supabase.co","sb_publ
 function $(i){return document.getElementById(i);}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function fmt(ms){return ms?new Date(ms).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}):"—";}
-var token=null,tabs=["overview","membership","assessments","billing","settings"];
+var token=null,tabs=["overview","membership","assessments","billing","settings","organisation"];
 function tab(n){tabs.forEach(function(x){$("t-"+x).classList.toggle("hide",x!==n);});[].forEach.call($("tabs").children,function(b){b.classList.toggle("on",b.dataset.t===n);});if(n==="assessments")loadAsm();}
 $("tabs").onclick=function(e){if(e.target.dataset.t)tab(e.target.dataset.t);};
 function show(on){$("login").classList.toggle("hide",on);$("app").classList.toggle("hide",!on);$("out").classList.toggle("hide",!on);}
@@ -91,7 +91,13 @@ if(!d.items.length){var c=el("div","card");c.appendChild(el("div","big","No asse
 d.items.forEach(function(i){var c=el("div","card"),r=el("div","row");r.appendChild(el("div","big",i.title||"Assessment"));r.appendChild(el("span","meta",fmt(Date.parse(i.created_at))));c.appendChild(r);
 var v=el("button","btn g","VIEW REPORT"),box=el("div","rep hide");v.style.marginTop="14px";v.onclick=function(){if(!box.dataset.l){fetch("/api/assessments?id="+i.id,{headers:{Authorization:"Bearer "+token}}).then(function(r){return r.json();}).then(function(x){box.textContent=x.report||"";box.dataset.l=1;box.classList.remove("hide");});}else box.classList.toggle("hide");};c.appendChild(v);c.appendChild(box);b.appendChild(c);});
 }).catch(function(){b.textContent="Unable to load your assessments right now.";});}
-function load(){fetch("/api/account",{headers:{Authorization:"Bearer "+token}}).then(function(r){if(r.status===401){sb.auth.signOut();throw 0;}if(!r.ok)return r.json().then(function(j){throw new Error(j.detail||j.error||"Error");});return r.json();}).then(render).catch(function(e){$("who").textContent="Unable to load your account: "+((e&&e.message)||"please sign in again");});}
+function loadOrg(){fetch("/api/account?view=org",{headers:{Authorization:"Bearer "+token}}).then(function(r){return r.ok?r.json():{orgs:[]};}).then(function(d){if(!d.orgs||!d.orgs.length)return;$("orgtab").classList.remove("hide");var b=$("orgv");b.textContent="";
+d.orgs.forEach(function(o){var c=el("div","card");c.appendChild(el("div","big",o.name));c.appendChild(el("p","meta","Staff join code: "+o.code));
+c.appendChild(el("p","meta",o.responses===null?"Fewer than 10 responses so far. Group results appear once a group reaches 10 people.":o.responses+" anonymous responses"));
+var by={};o.stats.forEach(function(s){(by[s.role]=by[s.role]||[]).push(s);});
+Object.keys(by).forEach(function(r){c.appendChild(el("h2",null,r.toUpperCase()+" — "+by[r][0].n+" RESPONSES"));by[r].sort(function(x,y){return y.avg_score-x.avg_score;}).forEach(function(s){c.appendChild(el("div","meta",s.indicator+": "+s.avg_score+" / 100"));});});
+c.appendChild(el("p","meta","Individuals are never shown. Averages only appear for groups of 10 or more."));b.appendChild(c);});}).catch(function(){});}
+function load(){fetch("/api/account",{headers:{Authorization:"Bearer "+token}}).then(function(r){if(r.status===401){sb.auth.signOut();throw 0;}if(!r.ok)return r.json().then(function(j){throw new Error(j.detail||j.error||"Error");});return r.json();}).then(function(d){render(d);loadOrg();}).catch(function(e){$("who").textContent="Unable to load your account: "+((e&&e.message)||"please sign in again");});}
 function setS(s){if(s&&s.access_token){token=s.access_token;show(true);load();}else{token=null;show(false);}}
 sb.auth.getSession().then(function(x){setS(x.data.session);if(location.hash)history.replaceState(null,"",location.pathname+location.search);});
 sb.auth.onAuthStateChange(function(ev,s){if(ev==="SIGNED_IN"||ev==="SIGNED_OUT")setS(s);});
