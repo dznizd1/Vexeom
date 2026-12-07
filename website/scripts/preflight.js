@@ -24,5 +24,6 @@ fs.readdirSync('.').filter(f => f.endsWith('.html')).forEach(f => {
 });
 for (const m of fs.readFileSync('site.js', 'utf8').matchAll(/"([a-z0-9-]+\.html)"/g)) if (!fs.existsSync(m[1])) fail('site.js links to missing ' + m[1]);
 if (process.env.LAUNCH && /\[\[/.test(fs.readFileSync('privacy.html', 'utf8'))) fail('LAUNCH: privacy.html still has [[placeholders]]');
+files.forEach(f => { if (fs.existsSync(f) && /generate-report/.test(fs.readFileSync(f, 'utf8'))) fail('stale reference to generate-report in ' + f); });
 if (bad) { console.error('\nPREFLIGHT FAILED: ' + bad + ' problem(s).'); process.exit(1); }
 console.log('\nPREFLIGHT PASSED');

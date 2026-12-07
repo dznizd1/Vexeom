@@ -43,9 +43,9 @@ ul.f{list-style:none;margin-top:12px}ul.f li{font-size:14px;padding:5px 0 5px 18
 <section id="app" class="hide">
   <div class="tag">MY ACCOUNT</div><h1 id="hi">Welcome back.</h1><p class="sub" id="who"></p>
   <div class="msg ok hide" id="upok">Plan updated. It can take a moment to show here, so refresh shortly.</div>
-  <nav class="tabs" id="tabs"><button data-t="overview" class="on">OVERVIEW</button><button data-t="membership">MEMBERSHIP</button><button data-t="assessments">ASSESSMENTS</button><button data-t="billing">BILLING</button><button data-t="settings">SETTINGS</button><button data-t="organisation" id="orgtab" class="hide">ORGANISATION</button></nav>
+  <nav class="tabs" id="tabs"><button data-t="overview" class="on">OVERVIEW</button><button data-t="membership">MEMBERSHIP</button><button data-t="assessments">MY RESULTS</button><button data-t="billing">BILLING</button><button data-t="settings">SETTINGS</button><button data-t="organisation" id="orgtab" class="hide">ORGANISATION</button></nav>
   <div id="t-overview"><div id="ovm"></div><h2>QUICK ACTIONS</h2>
-    <div class="grid"><a class="tile hide" id="tFull" href="full-assessment.html"><b>Full assessment</b><span>10 scored career risk indicators.</span></a><a class="tile" href="news.html"><b>Daily brief</b><span>Sector news with career context.</span></a><a class="tile" href="intelligence.html"><b>Intelligence framework</b><span>How indicators and failure chains work.</span></a></div></div>
+    <div class="grid"><a class="tile hide" id="tFull" href="survey.html"><b>Pilot survey</b><span>10 scored career risk indicators.</span></a><a class="tile" href="news.html"><b>Daily brief</b><span>Sector news with career context.</span></a><a class="tile" href="intelligence.html"><b>Intelligence framework</b><span>How indicators and failure chains work.</span></a></div></div>
   <div id="t-membership" class="hide"><div id="mem"></div><div id="upg"></div></div>
   <div id="t-assessments" class="hide"><div id="asm"></div></div>
   <div id="t-billing" class="hide"><div class="card"><div class="big">Billing &amp; payments</div><p class="meta">Update your card, download invoices or cancel your membership securely through Stripe.</p><br/><button class="btn" id="bill">MANAGE BILLING</button><div class="msg" id="bmsg"></div></div></div>
@@ -76,19 +76,28 @@ var live=d.memberships.filter(function(m){return m.status==="active"||m.status==
 $("ovm").textContent="";$("mem").textContent="";$("tFull").classList.toggle("hide",!live.length);
 if(top){$("ovm").appendChild(card(top));d.memberships.forEach(function(m){$("mem").appendChild(card(m));});}
 else{var c=el("div","card");c.appendChild(el("div","big","No active membership"));c.appendChild(el("p","meta","We could not find a membership for this email. If you paid with another address, sign in with that one."));var a=el("a","btn","VIEW MEMBERSHIPS");a.href="access.html";a.style.marginTop="16px";c.appendChild(a);$("ovm").appendChild(c);$("mem").appendChild(c.cloneNode(true));}
-var u=$("upg");u.textContent="";var cur=live.length&&live[0].plan.toLowerCase()!=="citadel"?live[0]:null;
-if(live.length&&!cur){u.appendChild(el("p","meta","You are on our highest plan, Citadel."));}
+var u=$("upg");u.textContent="";var cur=null;
+if(live.length&&!cur){u.appendChild(el("p","meta","Your membership includes everything currently available."));}
 else if(cur){var k=el("div","card");k.appendChild(el("div","big","Upgrade to Citadel — £199.99 per month"));k.appendChild(el("p","meta","Everything in Atlas, plus:"));var ul=el("ul","f");["6 & 12-month trajectory modelling","Full dataset benchmark access","Quarterly strategy intelligence report","Dedicated account intelligence review","Early access to new indicators"].forEach(function(x){ul.appendChild(el("li",null,x));});k.appendChild(ul);
 k.appendChild(el("p","meta","You will see the exact prorated charge before you confirm."));var b=el("button","btn","UPGRADE MEMBERSHIP"),m=el("div","msg");b.style.marginTop="14px";b.onclick=function(){post("upgrade",b,m);};k.appendChild(b);k.appendChild(m);u.appendChild(k);}
 $("bill").parentNode.classList.toggle("hide",!d.canManage);
 if(!d.canManage){var n=el("p","meta","Billing opens once you have a membership.");$("t-billing").appendChild(n);}
 }
 function loadAsm(){var b=$("asm");b.textContent="Loading…";
-fetch("/api/assessments",{headers:{Authorization:"Bearer "+token}}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){b.textContent="";
-if(!d.items.length){var c=el("div","card");c.appendChild(el("div","big","No assessments yet"));c.appendChild(el("p","meta","Your completed assessments will be saved here."));var a=el("a","btn","START AN ASSESSMENT");a.href="full-assessment.html";a.style.marginTop="14px";c.appendChild(a);b.appendChild(c);return;}
-d.items.forEach(function(i){var c=el("div","card"),r=el("div","row");r.appendChild(el("div","big",i.title||"Assessment"));r.appendChild(el("span","meta",fmt(Date.parse(i.created_at))));c.appendChild(r);
-var v=el("button","btn g","VIEW REPORT"),box=el("div","rep hide");v.style.marginTop="14px";v.onclick=function(){if(!box.dataset.l){fetch("/api/assessments?id="+i.id,{headers:{Authorization:"Bearer "+token}}).then(function(r){return r.json();}).then(function(x){box.textContent=x.report||"";box.dataset.l=1;box.classList.remove("hide");});}else box.classList.toggle("hide");};c.appendChild(v);c.appendChild(box);b.appendChild(c);});
-}).catch(function(){b.textContent="Unable to load your assessments right now.";});}
+fetch("/api/assessments",{headers:{Authorization:"Bearer "+token}}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){b.textContent="";var items=d.items||[];
+if(!items.length){var c0=el("div","card");c0.appendChild(el("div","big","No saved results yet"));c0.appendChild(el("p","meta","Take the pilot survey and choose Save to my account to track your pressure over time."));var a0=el("a","btn","TAKE THE SURVEY");a0.href="survey.html";a0.style.marginTop="14px";c0.appendChild(a0);b.appendChild(c0);return;}
+var asc=items.slice().reverse(),n=asc.length,c=el("div","card");c.appendChild(el("div","big","Your pressure over time"));
+var W=600,H=120,P=14,pts=asc.map(function(x,i){return[n===1?W/2:P+i*(W-2*P)/(n-1),H-P-(x.scores.overall/100)*(H-2*P)];});
+var ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.style.cssText="width:100%;height:auto;margin-top:12px";
+var pl=document.createElementNS(ns,"polyline");pl.setAttribute("points",pts.map(function(p){return p.join(",");}).join(" "));pl.setAttribute("fill","none");pl.setAttribute("stroke","#2BC4E8");pl.setAttribute("stroke-width","2");svg.appendChild(pl);
+pts.forEach(function(p){var ci=document.createElementNS(ns,"circle");ci.setAttribute("cx",p[0]);ci.setAttribute("cy",p[1]);ci.setAttribute("r","4");ci.setAttribute("fill","#2BC4E8");svg.appendChild(ci);});
+c.appendChild(svg);c.appendChild(el("p","meta","Overall pressure, 0 to 100. Higher means more pressure, so lower is better."));
+if(n>1){var dl=asc[n-1].scores.overall-asc[n-2].scores.overall;c.appendChild(el("p","meta","Change since last time: "+(dl>0?"+":"")+dl));}
+b.appendChild(c);
+items.forEach(function(i){var k=el("div","card"),r=el("div","row");r.appendChild(el("div","big","Overall "+i.scores.overall+" / 100"));r.appendChild(el("span","meta",fmt(Date.parse(i.created_at))));k.appendChild(r);
+var keys=Object.keys(i.scores).filter(function(x){return x!=="overall";}).sort(function(x,y){return i.scores[y]-i.scores[x];});
+k.appendChild(el("p","meta","Highest: "+keys.slice(0,3).map(function(x){return x+" "+i.scores[x];}).join("  ·  ")));b.appendChild(k);});
+}).catch(function(){b.textContent="Unable to load your results right now.";});}
 function loadOrg(){fetch("/api/account?view=org",{headers:{Authorization:"Bearer "+token}}).then(function(r){return r.ok?r.json():{orgs:[]};}).then(function(d){if(!d.orgs||!d.orgs.length)return;$("orgtab").classList.remove("hide");var b=$("orgv");b.textContent="";
 d.orgs.forEach(function(o){var c=el("div","card");c.appendChild(el("div","big",o.name));c.appendChild(el("p","meta","Staff join code: "+o.code));
 c.appendChild(el("p","meta",o.responses===null?"Fewer than 10 responses so far. Group results appear once a group reaches 10 people.":o.responses+" anonymous responses"));

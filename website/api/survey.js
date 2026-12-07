@@ -49,7 +49,7 @@ async function isMember(req, sb) {
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
   for (const customer of ids) {
     const subs = await stripe.subscriptions.list({ customer, status: 'active', limit: 1 });
-    if (subs.data.length) return true;
+    if (subs.data.length) return u.email.toLowerCase();
   }
   return false;
 }
@@ -85,14 +85,19 @@ export default async function handler(req, res) {
   const scores = score(role, answers);
   const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY);
   const code = String((req.body && req.body.org_code) || '').trim().toUpperCase();
-  let org = null, unlocked = false, shared = false;
+  let org = null, unlocked = false, shared = false, saved = false;
   try {
     if (code) {
       const { data } = await sb.from('organisations').select('id,active,seats').eq('join_code', code).maybeSingle();
       if (!data) return res.status(400).json({ error: 'That organisation code was not recognised.' });
       org = data; unlocked = !!data.active;
     }
-    if (!unlocked) unlocked = await isMember(req, sb);
+    const memberEmail = await isMember(req, sb);
+    if (!unlocked) unlocked = !!memberEmail;
+    if (memberEmail && req.body.save === true) {
+      const { error: se } = await sb.from('member_results').insert({ email: memberEmail, scores });
+      if (se) console.error('save result error:', se.message); else saved = true;
+    }
     if (org && org.active && req.body.share === true) {
       const { count: used } = await sb.from('survey_responses').select('id', { count: 'exact', head: true }).eq('org_id', org.id);
       if (org.seats && used >= org.seats) return res.status(409).json({ error: 'This organisation has used all its seats.' });
@@ -103,8 +108,8 @@ export default async function handler(req, res) {
   } catch (e) { console.error('survey error:', e.message); return res.status(500).json({ error: 'Could not process' }); }
   if (!unlocked) {
     const top = Object.keys(scores).filter(k => k !== 'overall').sort((a, b) => scores[b] - scores[a])[0];
-    return res.status(200).json({ scores: { overall: scores.overall, [top]: scores[top] }, labels: LABELS, locked: true, shared });
+    return res.status(200).json({ scores: { overall: scores.overall, [top]: scores[top] }, labels: LABELS, locked: true, shared, saved });
   }
   const guidance = Object.keys(scores).filter(k => k !== 'overall' && scores[k] >= 35).sort((a, b) => scores[b] - scores[a]).slice(0, 3).map(k => ({ key: k, text: GUIDE[k][scores[k] >= 65 ? 1 : 0] }));
-  return res.status(200).json({ scores, labels: LABELS, guidance, locked: false, shared });
+  return res.status(200).json({ scores, labels: LABELS, guidance, locked: false, shared, saved });
 }

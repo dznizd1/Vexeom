@@ -27,8 +27,7 @@ export default async function handler(req, res) {
     } catch (e) { console.error('org checkout error:', e.message); return res.status(500).json({ error: 'Could not start checkout' }); }
   }
   const priceMap = {
-    atlas: 'price_1Uiu3MJIAO3tY6L9DIz2OmcK',
-    citadel: 'price_1Uiu3bJIAO3tY6L9CqrTx0bv'
+    atlas: 'price_1Uiu3MJIAO3tY6L9DIz2OmcK'
   };
 
   const priceId = priceMap[tier];
