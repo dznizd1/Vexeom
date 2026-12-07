@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Aviation Workforce Survey — Vexeom</title><link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<title>Pilot Survey — Vexeom</title><link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
 :root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8}
@@ -21,7 +21,7 @@ p.sub{color:var(--m);margin-bottom:28px}
 input[type=text]{background:#050B14;border:1px solid var(--b);color:var(--t);font:inherit;padding:10px 12px;margin:8px 0}
 .msg{color:var(--c);margin-top:12px;font-size:14px}.hide{display:none}
 </style></head><body><main>
-<div class="tag">AVIATION WORKFORCE SURVEY</div>
+<div class="tag">PILOT SURVEY</div>
 <section id="s1"><h1>How is the pressure on you?</h1><p class="sub">A private 3-minute check across fatigue, workload, money, security, morale and safety culture. Your answers are not stored, and nobody sees your individual result.</p><div id="roles"></div></section>
 <section id="s2" class="hide"><h1 id="rt"></h1><p class="sub">Rate each statement from 1 (never or not at all) to 5 (always or extremely).</p><div id="qs"></div><p class="sub" style="margin-top:20px">Covered by your employer? Enter your organisation code to unlock your full report.</p><input type="text" id="oc0" placeholder="Organisation code (optional)" maxlength="12"/><div class="msg" id="e"></div><button class="btn" id="go">SEE MY RESULT</button></section>
 <section id="s3" class="hide"><h1>Your result.</h1><p class="sub" id="ov"></p><div id="res"></div>
@@ -33,7 +33,7 @@ input[type=text]{background:#050B14;border:1px solid var(--b);color:var(--t);fon
 (function(){
 function $(i){return document.getElementById(i);}function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 var role=null,Q=[],L={},ans={};
-fetch("/api/survey").then(function(r){return r.json();}).then(function(d){d.roles.forEach(function(r){var b=el("button","opt",r.label);b.onclick=function(){pick(r);};$("roles").appendChild(b);});var q0=new URLSearchParams(location.search).get("role");d.roles.forEach(function(r){if(r.id===q0)pick(r);});});
+fetch("/api/survey").then(function(r){return r.json();}).then(function(d){d.roles.forEach(function(r){var b=el("button","opt",r.label);b.onclick=function(){pick(r);};$("roles").appendChild(b);});if(d.roles.length===1){pick(d.roles[0]);}var q0=new URLSearchParams(location.search).get("role");d.roles.forEach(function(r){if(r.id===q0)pick(r);});});
 function pick(r){role=r.id;$("rt").textContent=r.label;fetch("/api/survey?role="+r.id).then(function(x){return x.json();}).then(function(d){Q=d.questions;L=d.labels;var c=$("qs");c.textContent="";Q.forEach(function(q,i){var w=el("div","q");w.appendChild(el("p",null,(i+1)+". "+q.text));var s=el("div","sc");[1,2,3,4,5].forEach(function(n){var l=el("label");var i2=el("input");i2.type="radio";i2.name=q.id;i2.value=n;i2.onchange=function(){ans[q.id]=n;};l.appendChild(i2);l.appendChild(document.createTextNode(n));s.appendChild(l);});w.appendChild(s);c.appendChild(w);});$("s1").classList.add("hide");$("s2").classList.remove("hide");window.scrollTo(0,0);});}
 var tok=null;function hdr(){var h={"Content-Type":"application/json"};if(tok)h.Authorization="Bearer "+tok;return h;}
 (function(){var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js";s.onload=function(){supabase.createClient("https://dxhxvfthfmxujtmjtslx.supabase.co","sb_publishable_gz-WbwTzjj7wRe5YAYy57g_QPYWEx_u").auth.getSession().then(function(x){tok=x.data.session&&x.data.session.access_token;});};document.head.appendChild(s);})();
