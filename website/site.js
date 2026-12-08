@@ -46,4 +46,5 @@ if(!skipPop){var seen=null;try{seen=localStorage.getItem("vx_nl");}catch(e){}
 if(seen!=="sub"&&!(seen&&Date.now()-Number(seen)<2592000000)){setTimeout(function tryPop(){if(cget()&&!document.querySelector(".vx-mod.on"))popup();else setTimeout(tryPop,1500);},6000);}}
 var DIS=["assessment.html","full-assessment.html","platform.html","intelligence.html","news.html","account.html"];
 if(DIS.indexOf(P)>-1){var dn=h("p",null,"Vexeom provides informational career-risk indicators. It is not a clinical, psychological or medical assessment, and scores are not validated diagnostic measures.");dn.style.cssText="max-width:900px;margin:24px auto;padding:0 5vw;font:12px/1.6 'IBM Plex Mono',monospace;color:#8296AB";document.body.appendChild(dn);}
+fetch("company.json").then(function(r){return r.ok?r.json():null;}).then(function(c){if(!c||!c.name)return;var d=h("p",null,c.name+(c.number?" — "+c.number:"")+(c.address?" — "+c.address:"")+(c.ico?" — ICO: "+c.ico:""));d.style.cssText="max-width:900px;margin:0 auto;padding:24px 5vw 40px;font:11px/1.7 'IBM Plex Mono',monospace;color:#8296AB";document.body.appendChild(d);}).catch(function(){});
 })();

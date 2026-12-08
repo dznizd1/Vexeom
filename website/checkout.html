@@ -44,8 +44,7 @@ li::before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;bor
 (function(){
   var PK="pk_live_51TktiCJIAO3tY6L9YeKHCvZZ80cYXErBjLQ5CnH9uSK8Klhy2eicm8QQ3e4MDLRzMAjT8y3LBlpwtHdtTCLx45bB00RgYNLaEU";
   var T={
-    atlas:{name:"ATLAS",price:"£49.99",who:"Student & aspiring pilots entering or progressing through training",f:["Monthly Pilot Intelligence Report","10 scored career risk indicators","Failure chain analysis","Score movement tracking","Standard cohort benchmarking","Instant report delivery"]},
-    citadel:{name:"CITADEL",price:"£199.99",who:"Commercial pilots & senior aviation professionals",f:["Everything in Atlas","6 & 12-month trajectory modelling","Full dataset benchmark access","Quarterly strategy intelligence report","Dedicated account intelligence review","Early access to new indicators","Instant report delivery"]}
+    atlas:{name:"ATLAS",price:"£49.99",who:"Student & aspiring pilots entering or progressing through training",f:["Full pilot survey report with every indicator","Written guidance on your top pressure points","Results saved to your account","Trend line showing change over time","Retake as often as you like","Instant results"]}
   };
   var tier=new URLSearchParams(location.search).get("tier");
   if(!T[tier]){location.replace("access.html");return;}

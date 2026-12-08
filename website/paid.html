@@ -47,7 +47,7 @@ p{color:var(--muted)}
 <script>
 (function(){
   var p=new URLSearchParams(location.search),t=p.get("tier"),s=p.get("session_id");
-  var names={atlas:"Atlas",citadel:"Citadel"};
+  var names={atlas:"Atlas"};
   if(!names[t])t="atlas";
   document.getElementById("tier").textContent=names[t].toUpperCase();
   document.getElementById("name").textContent=names[t];

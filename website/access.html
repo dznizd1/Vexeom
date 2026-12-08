@@ -6,16 +6,16 @@
   <link rel="shortcut icon" href="favicon.svg"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Access — Vexeom Intelligence Tiers</title>
-  <meta name="description" content="Atlas £49.99/mo. Citadel £199.99/mo. Command by private engagement. Choose your intelligence tier." />
+  <meta name="description" content="Atlas £49.99/mo. Command by private engagement. Choose your intelligence tier." />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vexeom" />
   <meta property="og:title" content="Vexeom Access — Select Your Intelligence Tier" />
-  <meta property="og:description" content="Monthly pilot intelligence reports. Instant delivery. Failure chain analysis. 10 scored indicators." />
+  <meta property="og:description" content="Monthly pilot intelligence reports. Instant delivery. Results saved to your account. scored indicators." />
   <meta property="og:url" content="https://vexeom.com" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Vexeom Access — Select Your Intelligence Tier" />
-  <meta name="twitter:description" content="Monthly pilot intelligence reports. Instant delivery. Failure chain analysis. 10 scored indicators." />
+  <meta name="twitter:description" content="Monthly pilot intelligence reports. Instant delivery. Results saved to your account. scored indicators." />
   <link rel="canonical" href="https://vexeom.com" />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
@@ -67,27 +67,38 @@
     @media(max-width:768px){.access-wrap{padding:90px 20px 80px}.access-header{padding:28px 24px}.tiers-grid{grid-template-columns:1fr}.command-strip{padding:28px 24px;flex-direction:column}.social-strip-inner{grid-template-columns:1fr}.social-cell{border-right:none;border-bottom:1px solid var(--border)}.social-cell:last-child{border-bottom:none}}
   </style>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Vexeom",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://vexeom.com",
+  "description": "Aviation career intelligence platform. AI-generated pilot career risk reports scoring 10 human performance indicators including fatigue, financial resilience, cognitive load, and motivation stability.",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Atlas",
+      "price": "49.99",
+      "priceCurrency": "GBP",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "billingDuration": "P1M"
+      }
+    }
+  ],
+  "provider": {
+    "@type": "Organization",
     "name": "Vexeom",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Web",
     "url": "https://vexeom.com",
-    "description": "Aviation career intelligence platform. AI-generated pilot career risk reports scoring 10 human performance indicators including fatigue, financial resilience, cognitive load, and motivation stability.",
-    "offers": [
-      {"@type": "Offer", "name": "Atlas", "price": "49.99", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}},
-      {"@type": "Offer", "name": "Citadel", "price": "199.99", "priceCurrency": "GBP", "priceSpecification": {"@type": "UnitPriceSpecification", "billingDuration": "P1M"}}
-    ],
-    "provider": {
-      "@type": "Organization",
-      "name": "Vexeom",
-      "url": "https://vexeom.com",
-      "email": "info@vexeom.com",
-      "address": {"@type": "PostalAddress", "addressCountry": "GB"}
+    "email": "info@vexeom.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "GB"
     }
   }
-  </script>
+}
+</script>
 <style>.tiers-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:920px;margin-left:auto;margin-right:auto}@media(max-width:720px){.tiers-grid{grid-template-columns:1fr!important}}</style>
 <link rel="stylesheet" href="site.css"/></head>
 <body class="access-page">
@@ -128,12 +139,12 @@
         <div class="tier-price">£49.99<span>/month</span></div>
         <div class="tier-who">Student &amp; aspiring pilots entering or progressing through training</div>
         <ul class="tier-features">
-          <li>Monthly Pilot Intelligence Report</li>
-          <li>10 scored career risk indicators</li>
-          <li>Failure chain analysis</li>
-          <li>Score movement tracking</li>
-          <li>Standard cohort benchmarking</li>
-          <li>Instant report delivery</li>
+          <li>Full pilot survey report with every indicator</li>
+          <li>Written guidance on your top pressure points</li>
+          <li>Results saved to your account</li>
+          <li>Trend line showing change over time</li>
+          <li>Retake as often as you like</li>
+          <li>Instant results</li>
         </ul>
         <button class="tier-btn" onclick="goCheckout('atlas')">ACCESS ATLAS</button>
       </div>
@@ -150,7 +161,7 @@
           <li>Quarterly strategy intelligence report</li>
           <li>Dedicated account intelligence review</li>
           <li>Early access to new indicators</li>
-          <li>Instant report delivery</li>
+          <li>Instant results</li>
         </ul>
         <button class="tier-btn featured-btn" onclick="location.href='get-started.html'">JOIN THE WAITLIST</button>
       </div>
@@ -175,7 +186,7 @@
         </div>
         <div class="social-cell">
           <div class="social-cell-label">WHAT YOU GET</div>
-          <div class="social-cell-text">10 scored indicators. Failure chain mapping. 12-month outlook. Generated and delivered the moment you submit. No delay.</div>
+          <div class="social-cell-text">scored indicators. Failure chain mapping. 12-month outlook. Generated and delivered the moment you submit. No delay.</div>
         </div>
       </div>
     </div>
