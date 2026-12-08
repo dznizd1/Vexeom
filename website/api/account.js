@@ -19,9 +19,40 @@ export async function customersFor(supabase, email) {
 }
 
 export default async function handler(req, res) {
-  if (req.method !== 'GET') return res.status(405).end();
+  if (req.method !== 'GET' && !(req.method === 'POST' && req.query && req.query.view === 'prefs')) return res.status(405).end();
   const who = await whoami(req);
   if (!who) return res.status(401).json({ error: 'Not signed in' });
+  const view = req.query && req.query.view;
+  if (view === 'prefs') {
+    try {
+      if (req.method === 'POST') {
+        const on = !!(req.body && req.body.daily);
+        if (on) await who.supabase.from('subscribers').upsert({ email: who.email, source: 'account', consent_text: 'Turned on in account settings.', consent_at: new Date().toISOString(), unsubscribed_at: null }, { onConflict: 'email' });
+        else await who.supabase.from('subscribers').update({ unsubscribed_at: new Date().toISOString() }).eq('email', who.email);
+        return res.status(200).json({ daily: on });
+      }
+      const { data } = await who.supabase.from('subscribers').select('unsubscribed_at').eq('email', who.email).maybeSingle();
+      return res.status(200).json({ daily: !!data && !data.unsubscribed_at });
+    } catch (e) { console.error('prefs error:', e.message); return res.status(500).json({ error: 'Unable to save' }); }
+  }
+  if (view === 'invoices' || view === 'export') {
+    try {
+      if (view === 'invoices') {
+        const customers = await customersFor(who.supabase, who.email);
+        const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+        const out = [];
+        for (const customer of customers) {
+          const inv = await stripe.invoices.list({ customer, limit: 24 });
+          inv.data.forEach(i => out.push({ number: i.number, created: i.created * 1000, amount: (i.amount_paid || i.total || 0) / 100, currency: i.currency, status: i.status, url: i.hosted_invoice_url }));
+        }
+        out.sort((x, y) => y.created - x.created);
+        return res.status(200).json({ invoices: out });
+      }
+      const { data: results } = await who.supabase.from('member_results').select('created_at,scores').eq('email', who.email).order('created_at');
+      const { data: sub } = await who.supabase.from('subscribers').select('created_at,unsubscribed_at,source').eq('email', who.email).maybeSingle();
+      return res.status(200).json({ email: who.email, exported_at: new Date().toISOString(), saved_results: results || [], daily_brief_subscription: sub || null });
+    } catch (e) { console.error('account view error:', e.message); return res.status(500).json({ error: 'Unable to load' }); }
+  }
   if (req.query && req.query.view === 'org') {
     try {
       const { data: admins } = await who.supabase.from('org_admins').select('org_id, organisations(name, join_code)').eq('email', who.email);

@@ -1,280 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-  <link rel="shortcut icon" href="favicon.svg"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vexeom — Aviation Career Intelligence</title>
-  <meta name="description" content="Vexeom is career-risk intelligence for pilots and the aviation firms that train and employ them. Spot pressure early. Act before it becomes loss." />
-  <meta property="og:title" content="Vexeom — Aviation Career Intelligence" />
-  <meta property="og:description" content="The intelligence infrastructure for the human layer of aviation. Identify, map, and track career risk before it becomes career failure." />
-  <meta property="og:url" content="https://vexeom.com" />
-  <meta property="og:image" content="https://vexeom.com/og-image.svg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://vexeom.com/og-image.svg" />
-  <meta name="twitter:site" content="@vexeom" />
-  <link rel="canonical" href="https://vexeom.com" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
-  <style>
-.hero{min-height:100vh;display:flex;align-items:center;padding:140px 48px 100px;border-bottom:1px solid var(--border);position:relative;overflow:hidden;z-index:1}
-.hero::after{content:"";position:absolute;top:10%;right:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(43,196,232,0.07) 0%,transparent 65%);pointer-events:none}
-.hero-inner{max-width:1100px;margin:0 auto;width:100%;position:relative;z-index:1}
-.hero-tag{display:flex;align-items:center;gap:10px;margin-bottom:32px}
-.hero-tag-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-.hero-tag span{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--muted)}
-.hero h1{font-size:clamp(36px,5.5vw,72px);font-weight:600;letter-spacing:-.03em;line-height:1.05;margin-bottom:0;max-width:820px}
-.hero-accent{color:var(--accent)}
-.hero p.sub{font-size:17px;color:var(--muted);max-width:560px;line-height:1.75;margin:24px 0 40px}
-.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:56px}
-.hero-divider{width:40px;height:1px;background:var(--border-light);margin-bottom:28px}
-.hero-chain-label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--muted);margin-bottom:12px}
-.hero-chain-text{font-family:var(--mono);font-size:12px;color:#3A5A7A;line-height:2.2;max-width:640px}
-.hero-chain-text .r{color:#2BC4E8}
-.trust-strip{position:relative;z-index:1;border-bottom:1px solid var(--border);background:var(--bg-surface)}
-.trust-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
-.trust-cell{padding:28px 40px;border-right:1px solid var(--border)}
-.trust-cell:last-child{border-right:none}
-.trust-num{font-family:var(--mono);font-size:28px;font-weight:500;color:var(--text);margin-bottom:6px;line-height:1}
-.trust-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);line-height:1.5}
-.pos-section{position:relative;z-index:1;padding:100px 48px;border-bottom:1px solid var(--border)}
-.pos-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
-.pos-left h2{font-size:clamp(22px,3vw,32px);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:16px 0 20px}
-.pos-left p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:14px}
-.pos-left p strong{color:var(--text);font-weight:500}
-.pos-right{border:1px solid var(--border)}
-.pos-row{display:flex;align-items:flex-start;gap:16px;padding:18px 22px;border-bottom:1px solid var(--border)}
-.pos-row:last-child{border-bottom:none}
-.pos-row.gap-row{background:rgba(43,196,232,.04);border-left:2px solid #2BC4E8}
-.pos-num{font-family:var(--mono);font-size:10px;color:var(--accent);flex-shrink:0;padding-top:2px;width:20px}
-.pos-num.danger{color:#2BC4E8}
-.pos-text{font-size:13px;color:var(--muted);line-height:1.6}
-.pos-text strong{color:var(--text);font-weight:500;display:block;margin-bottom:2px;font-size:13px}
-.chain-section{position:relative;z-index:1;padding:100px 48px;border-bottom:1px solid var(--border);background:var(--bg-surface)}
-.chain-inner{max-width:1100px;margin:0 auto}
-.chain-header{margin-bottom:40px}
-.chain-header h2{font-size:clamp(20px,2.8vw,30px);font-weight:600;letter-spacing:-.02em;margin-top:14px}
-.chain-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
-.chain-card{background:var(--bg-surface);padding:28px 32px}
-.chain-card-num{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:#2BC4E8;margin-bottom:8px}
-.chain-card-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:14px}
-.chain-flow{font-family:var(--mono);font-size:11px;color:#3A5A7A;line-height:2.2}
-.chain-flow .r{color:#2BC4E8}
-.chain-flow .o{color:#2BC4E8}
-.chain-cta{margin-top:36px}
-.ind-section{position:relative;z-index:1;padding:100px 48px;border-bottom:1px solid var(--border)}
-.ind-inner{max-width:1100px;margin:0 auto}
-.ind-header{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-bottom:40px;align-items:start}
-.ind-header h2{font-size:clamp(20px,2.8vw,30px);font-weight:600;letter-spacing:-.02em;margin-top:14px}
-.ind-header p{font-size:14px;color:var(--muted);line-height:1.75;font-family:var(--mono);padding-top:52px}
-.ind-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
-.ind-item{background:var(--bg-surface);padding:20px 24px;display:flex;flex-direction:column;gap:6px}
-.ind-num{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.1em}
-.ind-name{font-size:13px;color:var(--text);font-weight:500}
-.cta-strip{position:relative;z-index:1;padding:80px 48px;border-bottom:1px solid var(--border)}
-.cta-strip-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.cta-strip-left h2{font-size:clamp(20px,2.8vw,30px);font-weight:600;letter-spacing:-.02em;margin-top:12px}
-.cta-strip-right p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:24px;font-family:var(--mono)}
-@media(max-width:768px){
-  .hero{padding:100px 24px 64px}
-  .trust-inner{grid-template-columns:1fr}
-  .trust-cell{border-right:none;border-bottom:1px solid var(--border)}
-  .trust-cell:last-child{border-bottom:none}
-  .pos-section{padding:64px 24px}
-  .pos-inner{grid-template-columns:1fr;gap:40px}
-  .chain-section{padding:64px 24px}
-  .chain-grid{grid-template-columns:1fr}
-  .ind-section{padding:64px 24px}
-  .ind-header{grid-template-columns:1fr;gap:16px}
-  .ind-header p{padding-top:0}
-  .ind-grid{grid-template-columns:repeat(2,1fr)}
-  .cta-strip{padding:64px 24px}
-  .cta-strip-inner{grid-template-columns:1fr;gap:32px}
-  .hero-actions{flex-direction:column}
-  .hero-actions a{text-align:center}
-}
-</style>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Vexeom",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web",
-  "url": "https://vexeom.com",
-  "description": "Aviation career intelligence platform. AI-generated pilot career risk reports scoring 10 human performance indicators including fatigue, financial resilience, cognitive load, and motivation stability.",
-  "offers": [
-    {
-      "@type": "Offer",
-      "name": "Atlas",
-      "price": "49.99",
-      "priceCurrency": "GBP",
-      "priceSpecification": {
-        "@type": "UnitPriceSpecification",
-        "billingDuration": "P1M"
-      }
-    }
-  ],
-  "provider": {
-    "@type": "Organization",
-    "name": "Vexeom",
-    "url": "https://vexeom.com",
-    "email": "info@vexeom.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "GB"
-    }
-  }
-}
-</script>
-<link rel="stylesheet" href="site.css"/></head>
-<body>
-  <nav>
-    <div class="nav-inner">
-      <div class="logo"><a href="index.html">VEX<span>E</span>OM</a></div>
-      <div class="nav-tabs">
-        <a href="index.html" class="nav-tab active">HOME</a>
-        <a href="platform.html" class="nav-tab ">PLATFORM</a> <a href="account.html" class="nav-tab">ACCOUNT</a>
-        <a href="intelligence.html" class="nav-tab ">INTELLIGENCE</a>
-        <a href="assessment.html" class="nav-tab ">FREE ASSESSMENT</a>
-        <a href="access.html" class="nav-tab ">ACCESS</a>
-        <a href="command.html" class="nav-tab command-tab ">COMMAND</a>
-      </div>
-      <a href="access.html" class="nav-cta">REQUEST ACCESS</a>
-      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
-    </div>
-  </nav>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html">HOME</a>
-    <a href="platform.html">PLATFORM</a> <a href="account.html">ACCOUNT</a>
-    <a href="intelligence.html">INTELLIGENCE</a>
-    <a href="assessment.html">FREE ASSESSMENT</a>
-    <a href="access.html">ACCESS</a>
-    <a href="command.html" class="gold">COMMAND</a>
-    <a href="access.html" class="cta-mobile">REQUEST ACCESS</a>
-  </div>
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-tag"><div class="hero-tag-dot"></div><span>AVIATION CAREER INTELLIGENCE &mdash; OPERATIONAL</span></div>
-      <h1>The human layer of aviation</h1>
-      <div class="hero-accent" style="font-size:clamp(28px,4.5vw,60px);font-weight:600;letter-spacing:-.03em;line-height:1.1">has never had an operating system.</div>
-      <p class="sub">Vexeom identifies, maps, and tracks the unmeasured risk factors that determine whether a pilot career survives contact with the industry &mdash; before those factors become irreversible.</p>
-      <div class="hero-actions">
-        <a href="assessment.html" class="btn-primary">TAKE THE FREE ASSESSMENT</a>
-        <a href="platform.html" class="btn-ghost">READ THE PLATFORM BRIEF</a>
-      </div>
-      <div class="hero-divider"></div>
-      <div class="hero-chain-label">LIVE FAILURE CHAIN &mdash; EXAMPLE</div>
-      <div class="hero-chain-text"><span class="r">Financial Pressure</span> &rarr; Excess Hours &rarr; Sleep Reduction &rarr; <span class="r">Fatigue</span> &rarr; Cognitive Degradation &rarr; Training Performance Decline &rarr; <span class="r">Dropout</span></div>
-    </div>
-  </section>
-
-  <div class="trust-strip">
-    <div class="trust-inner">
-      <div class="trust-cell"><div class="trust-num">MANY</div><div class="trust-label">STUDENT PILOTS DO NOT COMPLETE TRAINING</div></div>
-      <div class="trust-cell"><div class="trust-num">MANY</div><div class="trust-label">DROPOUTS CITE NON-SKILL FACTORS AS A PRIMARY CAUSE</div></div>
-      <div class="trust-cell"><div class="trust-num">GROWING</div><div class="trust-label">AIRLINES ARE ADOPTING PSYCHOMETRIC SCREENING AT SELECTION</div></div>
-    </div>
-  </div>
-
-  <section class="pos-section">
-    <div class="pos-inner">
-      <div class="pos-left">
-        <div class="section-tag">THE INTELLIGENCE LAYER</div>
-        <h2>Every layer of aviation has been made intelligent. The human layer has not.</h2>
-        <p>Palantir built the data infrastructure for governments. Anduril built the autonomous systems layer for the battlefield. Shield AI built the cognitive layer for unmanned aircraft.</p>
-        <p>Nobody built the intelligence infrastructure for the human layer of aviation &mdash; the pilots and operators on whom every aircraft, every mission, and every safety outcome depends.</p>
-        <p><strong>Vexeom is that infrastructure.</strong> It does not advise. It identifies patterns, maps causal chains, and delivers scored intelligence so that risk is known before it becomes a departure statistic.</p>
-        <a href="platform.html" class="btn-text-link" style="margin-top:8px;display:inline-block">READ THE PLATFORM BRIEF &rarr;</a>
-      </div>
-      <div class="pos-right">
-        <div class="pos-row"><div class="pos-num">01</div><div class="pos-text"><strong>Aircraft Systems</strong>ACARS, FOQA, predictive maintenance AI &mdash; solved.</div></div>
-        <div class="pos-row"><div class="pos-num">02</div><div class="pos-text"><strong>Air Traffic Management</strong>SESAR, NextGen, AI conflict detection &mdash; solved.</div></div>
-        <div class="pos-row"><div class="pos-num">03</div><div class="pos-text"><strong>Safety Management</strong>SMS platforms, ASRS, predictive risk models &mdash; solved.</div></div>
-        <div class="pos-row"><div class="pos-num">04</div><div class="pos-text"><strong>Psychometric Screening</strong>AI selection tools at widely used by airlines &mdash; solved at selection only.</div></div>
-        <div class="pos-row gap-row"><div class="pos-num danger">&mdash;</div><div class="pos-text" style="color:var(--text)"><strong style="color:#2BC4E8">Human Performance Sustainability</strong>Fatigue, cognitive load, financial resilience, career chain mapping &mdash; the gap. Vexeom.</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="chain-section">
-    <div class="chain-inner">
-      <div class="chain-header">
-        <div class="section-tag">FAILURE CHAIN LIBRARY</div>
-        <h2>Most pilot career failures follow predictable causal sequences.</h2>
-      </div>
-      <div class="chain-grid">
-        <div class="chain-card"><div class="chain-card-num">CHAIN 01 &mdash; FINANCIAL COLLAPSE</div><div class="chain-card-title">The most common dropout sequence.</div><div class="chain-flow"><span class="r">Financial Pressure</span> &rarr; Excess Hours &rarr; Sleep Reduction &rarr; <span class="r">Fatigue</span> &rarr; Cognitive Degradation &rarr; <span class="o">Training Failure</span></div></div>
-        <div class="chain-card"><div class="chain-card-num">CHAIN 02 &mdash; BURNOUT TRAJECTORY</div><div class="chain-card-title">The slow failure that looks like dedication.</div><div class="chain-flow"><span class="r">Overtraining</span> &rarr; Recovery Deficit &rarr; <span class="r">Stress Accumulation</span> &rarr; Motivation Collapse &rarr; <span class="o">Voluntary Withdrawal</span></div></div>
-        <div class="chain-card"><div class="chain-card-num">CHAIN 03 &mdash; SELECTION FAILURE</div><div class="chain-card-title">Prepared on paper. Unprepared in the room.</div><div class="chain-flow"><span class="r">Undisclosed Stress</span> &rarr; Cognitive Load Peak &rarr; Performance Suppression &rarr; <span class="r">AI Screen Failure</span> &rarr; <span class="o">Rejection</span></div></div>
-        <div class="chain-card"><div class="chain-card-num">CHAIN 04 &mdash; LIFESTYLE INCOMPATIBILITY</div><div class="chain-card-title">The conflict that compounds silently.</div><div class="chain-flow"><span class="r">Lifestyle Pressure</span> &rarr; Circadian Disruption &rarr; <span class="r">Motivation Instability</span> &rarr; Commitment Erosion &rarr; <span class="o">Dropout</span></div></div>
-      </div>
-      <div class="chain-cta"><a href="intelligence.html" class="btn-ghost">VIEW FULL INTELLIGENCE FRAMEWORK &rarr;</a></div>
-    </div>
-  </section>
-
-  <section class="ind-section">
-    <div class="ind-inner">
-      <div class="ind-header">
-        <div><div class="section-tag">THE VEXEOM FRAMEWORK</div><h2>scored indicators. Mapped causal chains. Continuous longitudinal intelligence.</h2></div>
-        <p>No indicator is assessed in isolation. The scoring model weights indicators against known compounding relationships. The intelligence compounds with every assessment cycle.</p>
-      </div>
-      <div class="ind-grid">
-        <div class="ind-item"><span class="ind-num">01</span><span class="ind-name">Recovery</span></div>
-        <div class="ind-item"><span class="ind-num">02</span><span class="ind-name">Fatigue</span></div>
-        <div class="ind-item"><span class="ind-num">03</span><span class="ind-name">Cognitive Load</span></div>
-        <div class="ind-item"><span class="ind-num">04</span><span class="ind-name">Stress</span></div>
-        <div class="ind-item"><span class="ind-num">05</span><span class="ind-name">Circadian Stability</span></div>
-        <div class="ind-item"><span class="ind-num">06</span><span class="ind-name">Training Readiness</span></div>
-        <div class="ind-item"><span class="ind-num">07</span><span class="ind-name">Lifestyle Compatibility</span></div>
-        <div class="ind-item"><span class="ind-num">08</span><span class="ind-name">Financial Resilience</span></div>
-        <div class="ind-item"><span class="ind-num">09</span><span class="ind-name">Motivation Stability</span></div>
-        <div class="ind-item"><span class="ind-num">10</span><span class="ind-name">Career Sustainability</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-strip">
-    <div class="cta-strip-inner">
-      <div class="cta-strip-left"><div class="section-tag">START NOW</div><h2>Find out where you stand. Free. In 4 questions.</h2></div>
-      <div class="cta-strip-right"><p>4 of your 10 risk indicators. Real industry data embedded in every question. No account required. Instant result in report format.</p><a href="assessment.html" class="btn-primary">TAKE THE FREE ASSESSMENT</a></div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-top">
-      <div class="footer-col">
-        <div class="footer-brand-name">VEX<span>E</span>OM</div>
-        <div class="footer-brand-desc">Intelligence infrastructure for the human layer of aviation. Career-risk intelligence for pilots, and for the aviation firms that train and employ them. Spot pressure early, before it becomes loss.</div>
-        <a href="mailto:info@vexeom.com" class="footer-link">info@vexeom.com</a>
-      </div>
-      <div class="footer-col">
-        <div class="footer-col-title">Platform</div>
-        <a href="platform.html" class="footer-link">What Vexeom Is</a>
-        <a href="blog-pilot-dropout.html" class="footer-link">Why Pilots Drop Out</a>
-        <a href="intelligence.html" class="footer-link">Intelligence Framework</a>
-        <a href="assessment.html" class="footer-link">Free Assessment</a>
-      </div>
-      <div class="footer-col">
-        <div class="footer-col-title">Legal</div>
-        <a href="terms.html" class="footer-link">Terms &amp; Conditions</a>
-        <a href="mailto:info@vexeom.com" class="footer-link">Privacy Requests</a>
-        <a href="mailto:info@vexeom.com" class="footer-link">Contact</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-bottom-left">&copy; 2026 VEXEOM &mdash; AVIATION CAREER INTELLIGENCE &mdash; ENGLAND &amp; WALES</div>
-      <div class="footer-bottom-right">
-        <a href="terms.html">Terms</a>
-        <a href="mailto:info@vexeom.com">Contact</a>
-        <a href="command.html">Command</a>
-      </div>
-    </div>
-  </footer>
-  <script>function toggleMenu(){var m=document.getElementById("mobileMenu");var h=document.querySelector(".hamburger");m.classList.toggle("open");h.classList.toggle("open");}</script>
-<script src="site.js" defer></script></body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Vexeom — Career-risk intelligence for pilots and aviation firms</title>
+<meta name="description" content="Vexeom is career-risk intelligence for pilots and the aviation firms that train and employ them. Spot pressure early. Act before it becomes loss."/>
+<link rel="canonical" href="https://vexeom.com/"/><link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-snap-type:y proximity;scroll-behavior:smooth}
+body{background:#050B14;color:var(--t);font:17px/1.7 "Space Grotesk",sans-serif}
+section{min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:104px 5vw 96px;position:relative;border-bottom:1px solid var(--b);background:radial-gradient(900px 480px at 85% 0,rgba(43,196,232,.10),transparent 60%),#050B14}
+section>*{max-width:1000px}
+.n{position:absolute;top:84px;left:5vw;font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--m)}
+.tag{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);margin-bottom:18px}
+h1{font-weight:300;font-size:clamp(40px,7.5vw,92px);line-height:1.04;letter-spacing:-.03em}
+h2{font-weight:300;font-size:clamp(32px,5vw,60px);line-height:1.1;letter-spacing:-.02em}
+p.l{color:var(--m);font-size:clamp(17px,2vw,21px);max-width:680px;margin-top:22px}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{display:inline-block;background:var(--c);color:#021018;font:12px "IBM Plex Mono",monospace;letter-spacing:3px;padding:17px 32px;text-decoration:none}
+.btn.g{background:0;color:var(--t);border:1px solid var(--b)}.btn.g:hover{border-color:var(--c)}
+.g9{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--b);border:1px solid var(--b);margin-top:36px}
+.g9 div{background:#07121F;padding:22px;font-size:16px}.g9 span{display:block;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--c);margin-bottom:6px}
+.dn{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:48px;height:48px;border:1px solid var(--b);background:0;color:var(--t);cursor:pointer;display:flex;align-items:center;justify-content:center;animation:bob 2.4s ease-in-out infinite}.dn:hover{border-color:var(--c);color:var(--c)}
+@keyframes bob{50%{transform:translate(-50%,6px)}}@media(prefers-reduced-motion:reduce){.dn{animation:none}html{scroll-behavior:auto}}
+</style></head><body>
+<section id="s1"><div class="n">01 / 06</div><div class="tag">AVIATION CAREER INTELLIGENCE</div><h1>The human layer of aviation has never had an operating system.</h1><p class="l">Career-risk intelligence for pilots, and for the aviation firms that train and employ them.</p><div class="row"><a class="btn" href="survey.html">TAKE THE PILOT SURVEY</a><a class="btn g" href="organisations.html">FOR AVIATION FIRMS</a></div></section>
+<section id="s2"><div class="n">02 / 06</div><div class="tag">THE PROBLEM</div><h2>Pilot careers are shaped by pressure almost nobody measures.</h2><p class="l">Fatigue, financial strain, rosters, an uncertain route into the industry, and concerns that feel unsafe to raise. By the time it shows, it has already cost a pilot their career, or an employer a trained pilot.</p></section>
+<section id="s3"><div class="n">03 / 06</div><div class="tag">WHAT WE MEASURE</div><h2>Nine indicators of pressure.</h2>
+<div class="g9"><div><span>01</span>Fatigue and sleep</div><div><span>02</span>Workload</div><div><span>03</span>Financial pressure</div><div><span>04</span>Job security</div><div><span>05</span>Morale and purpose</div><div><span>06</span>Speaking up safely</div><div><span>07</span>Work-life balance</div><div><span>08</span>Intent to stay</div><div><span>09</span>Pilot-specific pressure</div></div></section>
+<section id="s4"><div class="n">04 / 06</div><div class="tag">FOR PILOTS</div><h2>A private check you can act on.</h2><p class="l">Take the survey free in three minutes. Members unlock every indicator with written guidance, and track how their pressure changes over time.</p><div class="row"><a class="btn" href="survey.html">TAKE THE SURVEY</a><a class="btn g" href="access.html">MEMBERSHIP</a></div></section>
+<section id="s5"><div class="n">05 / 06</div><div class="tag">FOR AVIATION FIRMS</div><h2>Group insight. Never individuals.</h2><p class="l">Airlines, flight schools and aviation firms see anonymous averages for groups of ten or more pilots. Nobody at the firm can see an individual's answers or scores.</p><div class="row"><a class="btn" href="organisations.html">COVER YOUR PILOTS</a><a class="btn g" href="command-apply.html">ENQUIRE</a></div></section>
+<section id="s6"><div class="n">06 / 06</div><div class="tag">TRUST</div><h2>Honest about what this is.</h2><p class="l">The questions are provisional and under review. Scores are self-reported, not clinical, and not compared against a benchmark yet. Read exactly how it works, and what happens to your data.</p><div class="row"><a class="btn g" href="methodology.html">METHODOLOGY</a><a class="btn g" href="privacy.html">PRIVACY</a><a class="btn" href="get-started.html">GET THE DAILY BRIEF</a></div></section>
+<link rel="stylesheet" href="site.css"/><script src="site.js" defer></script>
+<script>
+var S=[].slice.call(document.querySelectorAll("section"));
+S.forEach(function(s,i){if(i<S.length-1){var b=document.createElement("button");b.className="dn";b.setAttribute("aria-label","Next section");b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 9l7 7 7-7"/></svg>';b.onclick=function(){S[i+1].scrollIntoView({behavior:"smooth"});};s.appendChild(b);}});
+</script></body></html>
