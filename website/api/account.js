@@ -18,6 +18,20 @@ export async function customersFor(supabase, email) {
   return (data || []).map(o => o.stripe_customer_id).filter(c => c && !seen.has(c) && seen.add(c));
 }
 
+export async function lifetimeOrders(sb, email, stripe) {
+  const safe = email.replace(/[\\%_]/g, '\\$&');
+  const { data } = await sb.from('orders').select('stripe_session_id,amount_total,created_at').ilike('email', safe).eq('tier', 'citadel').eq('status', 'paid');
+  const out = [];
+  for (const o of data || []) {
+    try {
+      const s = await stripe.checkout.sessions.retrieve(o.stripe_session_id, { expand: ['payment_intent.latest_charge'] });
+      const ch = s.payment_intent && s.payment_intent.latest_charge;
+      if (s.payment_status === 'paid' && !(ch && (ch.refunded || ch.amount_refunded > 0))) out.push(o);
+    } catch (e) { console.error('lifetime check error:', e.message); }
+  }
+  return out;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'GET' && !(req.method === 'POST' && req.query && req.query.view === 'prefs')) return res.status(405).end();
   const who = await whoami(req);
@@ -86,6 +100,7 @@ export default async function handler(req, res) {
         });
       }
     }
+    (await lifetimeOrders(who.supabase, who.email, stripe)).forEach(o => memberships.push({ plan: 'Citadel', status: 'active', amount: o.amount_total != null ? o.amount_total / 100 : null, currency: 'gbp', renews: null, cancelAtPeriodEnd: false, started: Date.parse(o.created_at) || null, oneTime: true }));
     memberships.sort((a, b) => (b.started || 0) - (a.started || 0));
     return res.status(200).json({ email: who.email, memberships, canManage: customers.length > 0 });
   } catch (e) {

@@ -32,7 +32,7 @@ li::before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;bor
   <section>
     <div class="tag">ORDER SUMMARY</div>
     <h1 id="tname">Atlas</h1>
-    <div class="price"><span id="tprice"></span><small> / month</small></div>
+    <div class="price"><span id="tprice"></span><small id="tper"></small></div>
     <p class="who" id="twho"></p>
     <ul id="tfeat"></ul>
     <p class="note">BILLED MONTHLY IN GBP · PAYMENTS PROCESSED SECURELY BY STRIPE · CARD DETAILS NEVER TOUCH VEXEOM SERVERS</p>
@@ -43,15 +43,15 @@ li::before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;bor
 <script>
 (function(){
   var PK="pk_live_51TktiCJIAO3tY6L9YeKHCvZZ80cYXErBjLQ5CnH9uSK8Klhy2eicm8QQ3e4MDLRzMAjT8y3LBlpwtHdtTCLx45bB00RgYNLaEU";
-  var T={
-    atlas:{name:"ATLAS",price:"£49.99",who:"Student & aspiring pilots entering or progressing through training",f:["Full pilot survey report with every indicator","Written guidance on your top pressure points","Results saved to your account","Trend line showing change over time","Retake as often as you like","Instant results"]}
+  var T={citadel:{name:"CITADEL",price:"£199.99",per:" once",who:"One payment. Permanent member access. Equal to four months of Atlas.",f:["Full pilot survey report with every indicator","Written guidance on your top pressure points","Results saved to your account","Trend line showing change over time","Retake as often as you like","No renewals"]},
+    atlas:{name:"ATLAS",per:" / month",price:"£49.99",who:"Student & aspiring pilots entering or progressing through training",f:["Full pilot survey report with every indicator","Written guidance on your top pressure points","Results saved to your account","Trend line showing change over time","Retake as often as you like","Instant results"]}
   };
   var tier=new URLSearchParams(location.search).get("tier");
   if(!T[tier]){location.replace("access.html");return;}
   var t=T[tier];
   document.title=t.name+" — Secure Checkout — Vexeom";
   document.getElementById("tname").textContent=t.name;
-  document.getElementById("tprice").textContent=t.price;
+  document.getElementById("tprice").textContent=t.price;document.getElementById("tper").textContent=t.per||"";
   document.getElementById("twho").textContent=t.who;
   var ul=document.getElementById("tfeat");
   t.f.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});

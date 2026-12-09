@@ -24,3 +24,5 @@ body{padding-top:64px!important}
 .vx-box input[type=email]{width:100%;background:0;border:0;border-bottom:1px solid var(--vx-mut);color:var(--vx-text);font:inherit;padding:10px 0;margin-bottom:14px;outline:0}
 .vx-box label{display:block;font-size:13px;color:var(--vx-mut);margin-bottom:14px}.vx-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--vx-line)}
 .vx-msg{font-size:13px;color:var(--vx-acc);margin-top:6px}
+.vx-res small{display:block;color:var(--vx-mut);font-size:13px;margin-top:2px}.vx-res>small{margin:18px 0 6px;letter-spacing:2px;font-size:11px}.vx-res p{padding:16px 0;color:var(--vx-mut)}
+.vx-res a{padding:14px 0}

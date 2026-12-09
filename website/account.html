@@ -69,8 +69,8 @@ function show(on){$("login").classList.toggle("hide",on);$("app").classList.togg
 function card(m,full){var c=el("div","card"),r=el("div","row");r.appendChild(el("div","big",m.plan));
 var live=m.status==="active"||m.status==="trialing",lb=m.status.replace(/_/g," ").toUpperCase();if(live&&m.cancelAtPeriodEnd)lb="ENDS "+fmt(m.renews).toUpperCase();
 r.appendChild(el("span","pill"+(live&&!m.cancelAtPeriodEnd?"":" w"),lb));c.appendChild(r);var d=el("div","meta");
-if(m.amount!=null)d.appendChild(el("div",null,"£"+m.amount.toFixed(2)+" per month"));
-d.appendChild(el("div",null,"Member since "+fmt(m.started)));if(live)d.appendChild(el("div",null,(m.cancelAtPeriodEnd?"Access until ":"Next renewal ")+fmt(m.renews)));c.appendChild(d);return c;}
+if(m.amount!=null)d.appendChild(el("div",null,"£"+m.amount.toFixed(2)+(m.oneTime?" one-time payment":" per month")));
+d.appendChild(el("div",null,"Member since "+fmt(m.started)));if(live&&m.oneTime)d.appendChild(el("div",null,"No renewals. Permanent member access."));else if(live)d.appendChild(el("div",null,(m.cancelAtPeriodEnd?"Access until ":"Next renewal ")+fmt(m.renews)));c.appendChild(d);return c;}
 function post(action,btn,msg){btn.disabled=true;msg.textContent="";
 fetch("/api/portal",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({action:action})}).then(function(r){return r.json();}).then(function(d){if(d.url)location.href=d.url;else throw 0;}).catch(function(){btn.disabled=false;msg.textContent="Billing is temporarily unavailable. Please try again shortly.";msg.className="msg e";});}
 function render(d){

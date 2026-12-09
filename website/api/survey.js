@@ -1,5 +1,6 @@
 import Stripe from 'stripe';
 import { createClient } from '@supabase/supabase-js';
+import { lifetimeOrders } from './account.js';
 
 const CORE = [
   ['c1', 'fatigue', "I feel tired even after a normal night's sleep."],
@@ -15,16 +16,16 @@ const CORE = [
   ['c11', 'balance', 'My work schedule makes family or personal life hard to sustain.'],
   ['c12', 'retention', 'I have seriously thought about leaving my current role in the past three months.']
 ];
-const ROLES = {
-  pilot: { label: 'Pilot or cadet', q: [
-    ['p1', 'Training or type-rating costs are putting me under financial pressure.'],
-    ['p2', 'My roster leaves too little recovery time between duties.'],
-    ['p3', 'I worry about passing my next check or licence renewal.'],
-    ['p4', 'I feel pressure to fly when I am not fully fit to.'],
-    ['p5', 'I am uncertain about my route into, or progression within, an airline.'],
-    ['p6', 'Irregular duty times are disrupting my sleep.']] }
-};
-const LABELS = { fatigue: 'Fatigue and sleep', workload: 'Workload', finance: 'Financial pressure', security: 'Job security', morale: 'Morale and purpose', voice: 'Speaking up safely', balance: 'Work-life balance', retention: 'Intent to stay', role: 'Role-specific pressure' };
+const PILOT = [
+  ['p1', 'Training or type-rating costs are putting me under financial pressure.'],
+  ['p2', 'My roster leaves too little recovery time between duties.'],
+  ['p3', 'I worry about passing my next check or licence renewal.'],
+  ['p4', 'I feel pressure to fly when I am not fully fit to.'],
+  ['p5', 'I am uncertain about my route into, or progression within, an airline.'],
+  ['p6', 'Irregular duty times are disrupting my sleep.']
+];
+const QUICK = ['c1', 'c3', 'c5', 'c12'];
+const LABELS = { fatigue: 'Fatigue and sleep', workload: 'Workload', finance: 'Financial pressure', security: 'Job security', morale: 'Morale and purpose', voice: 'Speaking up safely', balance: 'Work-life balance', retention: 'Intent to stay', role: 'Pilot-specific pressure' };
 const GUIDE = {
   fatigue: ['Tiredness is building. Protect your sleep opportunity, keep a consistent wind-down, and use your employer fatigue reporting route if rest is being squeezed.', 'Fatigue is high and can affect safety and judgement. Report it through your organisation fatigue or safety process, avoid safety-critical work when unfit, and speak to your GP if sleep problems persist.'],
   workload: ['Your workload is stretching you. Agree priorities with your manager and name what can wait.', 'Workload is at a level that is hard to sustain. Raise it formally with your manager or safety representative, with specifics on hours and tasks.'],
@@ -36,80 +37,94 @@ const GUIDE = {
   retention: ['You are weighing your options. Write down what would need to change for you to stay.', 'You are seriously considering leaving. Before deciding, raise the specific causes with your employer and talk to a mentor or career adviser.'],
   role: ['Pressures specific to your job are building. Pick the one that affects you most and raise it with your manager or representative.', 'Pressures specific to your job are high. Document specifics such as dates, hours and incidents, and raise them formally with your manager, safety representative or union.']
 };
-async function isMember(req, sb) {
-  const token = (req.headers.authorization || '').replace(/^Bearer /, '');
-  if (!token) return false;
-  const { data } = await sb.auth.getUser(token);
-  const u = data && data.user;
-  if (!u || !u.email || !u.email_confirmed_at) return false;
-  const safe = u.email.toLowerCase().replace(/[\\%_]/g, '\\$&');
-  const { data: orders } = await sb.from('orders').select('stripe_customer_id').ilike('email', safe);
-  const ids = [...new Set((orders || []).map(o => o.stripe_customer_id).filter(Boolean))];
-  if (!ids.length) return false;
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-  for (const customer of ids) {
-    const subs = await stripe.subscriptions.list({ customer, status: 'active', limit: 1 });
-    if (subs.data.length) return u.email.toLowerCase();
-  }
-  return false;
-}
 const lim = (k, n) => { const h = (globalThis.__vxSv = globalThis.__vxSv || new Map()); const now = Date.now(); const r = (h.get(k) || []).filter(t => now - t < 3600000); if (r.length >= n) return false; h.set(k, r.concat(now)); return true; };
+const fullQ = () => [...CORE.map(([id, , t]) => ({ id, text: t })), ...PILOT.map(([id, t]) => ({ id, text: t }))];
+const quickQ = () => QUICK.map(id => { const c = CORE.find(x => x[0] === id); return { id, text: c[2] }; });
 
-function questionsFor(role) {
-  return [...CORE.map(([id, ind, t]) => ({ id, text: t })), ...ROLES[role].q.map(([id, t]) => ({ id, text: t }))];
-}
-function score(role, answers) {
+function score(a) {
   const sums = {}, cnt = {};
-  const add = (ind, v) => { sums[ind] = (sums[ind] || 0) + v; cnt[ind] = (cnt[ind] || 0) + 1; };
-  CORE.forEach(([id, ind]) => add(ind, answers[id]));
-  ROLES[role].q.forEach(([id]) => add('role', answers[id]));
+  const add = (k, v) => { sums[k] = (sums[k] || 0) + v; cnt[k] = (cnt[k] || 0) + 1; };
+  CORE.forEach(([id, ind]) => add(ind, a[id]));
+  PILOT.forEach(([id]) => add('role', a[id]));
   const out = {};
   Object.keys(sums).forEach(k => { out[k] = Math.round(((sums[k] / cnt[k]) - 1) / 4 * 100); });
-  const vals = Object.values(out);
-  out.overall = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
+  const v = Object.values(out);
+  out.overall = Math.round(v.reduce((x, y) => x + y, 0) / v.length);
   return out;
+}
+const valid = (qs, a) => qs.every(q => Number.isInteger(a[q.id]) && a[q.id] >= 1 && a[q.id] <= 5);
+
+async function isMember(req, sb) {
+  const token = (req.headers.authorization || '').replace(/^Bearer /, '');
+  if (!token) return null;
+  const { data } = await sb.auth.getUser(token);
+  const u = data && data.user;
+  if (!u || !u.email || !u.email_confirmed_at) return null;
+  const email = u.email.toLowerCase();
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+  if ((await lifetimeOrders(sb, email, stripe)).length) return email;
+  const safe = email.replace(/[\\%_]/g, '\\$&');
+  const { data: orders } = await sb.from('orders').select('stripe_customer_id').ilike('email', safe);
+  const ids = [...new Set((orders || []).map(o => o.stripe_customer_id).filter(Boolean))];
+  for (const customer of ids) {
+    const subs = await stripe.subscriptions.list({ customer, status: 'active', limit: 1 });
+    if (subs.data.length) return email;
+  }
+  return null;
+}
+async function access(req, sb) {
+  const code = String(req.headers['x-org-code'] || (req.body && req.body.org_code) || '').trim().toUpperCase();
+  let org = null;
+  if (code) {
+    const { data } = await sb.from('organisations').select('id,active,seats').eq('join_code', code).maybeSingle();
+    if (!data) return { error: 'That organisation code was not recognised.' };
+    org = data;
+  }
+  const memberEmail = await isMember(req, sb);
+  return { org, memberEmail, unlocked: !!memberEmail || !!(org && org.active) };
 }
 
 export default async function handler(req, res) {
-  const role = String((req.query && req.query.role) || (req.body && req.body.role) || '');
-  if (req.method === 'GET') {
-    if (!ROLES[role]) return res.status(200).json({ roles: Object.keys(ROLES).map(k => ({ id: k, label: ROLES[k].label })) });
-    return res.status(200).json({ role, questions: questionsFor(role), labels: LABELS });
-  }
-  if (req.method !== 'POST') return res.status(405).end();
-  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
-  if (!lim(ip, 30)) return res.status(429).json({ error: 'Too many requests' });
-  if (!ROLES[role]) return res.status(400).json({ error: 'Choose a role' });
-  const answers = (req.body && req.body.answers) || {};
-  for (const q of questionsFor(role)) if (!Number.isInteger(answers[q.id]) || answers[q.id] < 1 || answers[q.id] > 5) return res.status(400).json({ error: 'Please answer every question' });
-  const scores = score(role, answers);
+  const mode = String((req.query && req.query.mode) || (req.body && req.body.mode) || 'full');
   const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY);
-  const code = String((req.body && req.body.org_code) || '').trim().toUpperCase();
-  let org = null, unlocked = false, shared = false, saved = false;
   try {
-    if (code) {
-      const { data } = await sb.from('organisations').select('id,active,seats').eq('join_code', code).maybeSingle();
-      if (!data) return res.status(400).json({ error: 'That organisation code was not recognised.' });
-      org = data; unlocked = !!data.active;
+    if (req.method === 'GET') {
+      if (mode === 'quick') return res.status(200).json({ mode, questions: quickQ() });
+      const a = await access(req, sb);
+      if (a.error) return res.status(400).json({ error: a.error });
+      if (!a.unlocked) return res.status(402).json({ error: 'The full survey is for members and pilots covered by their firm.' });
+      return res.status(200).json({ mode: 'full', questions: fullQ(), labels: LABELS });
     }
-    const memberEmail = await isMember(req, sb);
-    if (!unlocked) unlocked = !!memberEmail;
-    if (memberEmail && req.body.save === true) {
-      const { error: se } = await sb.from('member_results').insert({ email: memberEmail, scores });
-      if (se) console.error('save result error:', se.message); else saved = true;
+    if (req.method !== 'POST') return res.status(405).end();
+    const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
+    if (!lim(ip, 40)) return res.status(429).json({ error: 'Too many requests' });
+    const answers = (req.body && req.body.answers) || {};
+    if (mode === 'quick') {
+      if (!valid(quickQ(), answers)) return res.status(400).json({ error: 'Please answer every question' });
+      const m = QUICK.reduce((s, id) => s + answers[id], 0) / QUICK.length;
+      return res.status(200).json({ mode: 'quick', overall: Math.round((m - 1) / 4 * 100) });
     }
-    if (org && org.active && req.body.share === true) {
-      const { count: used } = await sb.from('survey_responses').select('id', { count: 'exact', head: true }).eq('org_id', org.id);
-      if (org.seats && used >= org.seats) return res.status(409).json({ error: 'This organisation has used all its seats.' });
-      const { error } = await sb.from('survey_responses').insert({ org_id: org.id, role, scores });
+    const a = await access(req, sb);
+    if (a.error) return res.status(400).json({ error: a.error });
+    if (!a.unlocked) return res.status(402).json({ error: 'The full survey is for members and pilots covered by their firm.' });
+    if (!valid(fullQ(), answers)) return res.status(400).json({ error: 'Please answer every question' });
+    const scores = score(answers);
+    let saved = false, shared = false;
+    if (a.memberEmail && req.body.save === true) {
+      const { error } = await sb.from('member_results').insert({ email: a.memberEmail, scores });
+      if (error) console.error('save result error:', error.message); else saved = true;
+    }
+    if (a.org && a.org.active && req.body.share === true) {
+      const { count } = await sb.from('survey_responses').select('id', { count: 'exact', head: true }).eq('org_id', a.org.id);
+      if (a.org.seats && count >= a.org.seats) return res.status(409).json({ error: 'This organisation has used all its seats.' });
+      const { error } = await sb.from('survey_responses').insert({ org_id: a.org.id, role: 'pilot', scores });
       if (error) { console.error(error); return res.status(500).json({ error: 'Could not save' }); }
       shared = true;
     }
-  } catch (e) { console.error('survey error:', e.message); return res.status(500).json({ error: 'Could not process' }); }
-  if (!unlocked) {
-    const top = Object.keys(scores).filter(k => k !== 'overall').sort((a, b) => scores[b] - scores[a])[0];
-    return res.status(200).json({ scores: { overall: scores.overall, [top]: scores[top] }, labels: LABELS, locked: true, shared, saved });
+    const guidance = Object.keys(scores).filter(k => k !== 'overall' && scores[k] >= 35).sort((x, y) => scores[y] - scores[x]).slice(0, 3).map(k => ({ key: k, text: GUIDE[k][scores[k] >= 65 ? 1 : 0] }));
+    return res.status(200).json({ mode: 'full', scores, labels: LABELS, guidance, saved, shared });
+  } catch (e) {
+    console.error('survey error:', e.message);
+    return res.status(500).json({ error: 'Could not process your request' });
   }
-  const guidance = Object.keys(scores).filter(k => k !== 'overall' && scores[k] >= 35).sort((a, b) => scores[b] - scores[a]).slice(0, 3).map(k => ({ key: k, text: GUIDE[k][scores[k] >= 65 ? 1 : 0] }));
-  return res.status(200).json({ scores, labels: LABELS, guidance, locked: false, shared, saved });
 }
