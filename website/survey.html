@@ -10,66 +10,93 @@ main{max-width:820px;margin:0 auto;padding:56px 5vw 112px}
 .tag{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);margin-bottom:14px}
 h1{font-weight:300;font-size:clamp(34px,6vw,60px);line-height:1.07;letter-spacing:-.025em;margin-bottom:12px}
 h2{font-weight:300;font-size:clamp(28px,4vw,40px);line-height:1.1;margin-bottom:10px}
-.sub{color:var(--m);margin-bottom:28px}
+.sub{color:var(--m);margin-bottom:24px}
 .opts{display:grid;gap:14px}
 .opt{text-align:left;background:var(--s);border:1px solid var(--b);color:var(--t);font:inherit;padding:26px;cursor:pointer;transition:border-color .2s}.opt:hover{border-color:var(--c)}
 .opt b{display:block;font-weight:500;font-size:21px;margin-bottom:4px}.opt span{color:var(--m);font-size:15px}
 .q{padding:22px 0;border-bottom:1px solid var(--b)}.q p{margin-bottom:12px}
 .sc{display:flex;gap:6px;flex-wrap:wrap}.sc label{flex:1;min-width:58px;text-align:center;border:1px solid var(--b);padding:12px 4px;cursor:pointer;font-size:14px;color:var(--m)}
 .sc input{position:absolute;opacity:0}.sc label:has(input:checked){border-color:var(--c);color:var(--t);background:var(--s)}
-.lg{display:flex;justify-content:space-between;font:10px "IBM Plex Mono",monospace;letter-spacing:1px;color:var(--m);margin:6px 0 0}
-.btn{background:var(--c);color:#021018;border:0;font:12px "IBM Plex Mono",monospace;letter-spacing:3px;padding:16px 34px;cursor:pointer;margin-top:24px;text-decoration:none;display:inline-block}.btn:disabled{opacity:.6}
+.lg{display:flex;justify-content:space-between;font:10px "IBM Plex Mono",monospace;letter-spacing:1px;color:var(--m)}
+.btn{background:var(--c);color:#021018;border:0;font:12px "IBM Plex Mono",monospace;letter-spacing:3px;padding:16px 28px;cursor:pointer;margin:20px 12px 0 0;text-decoration:none;display:inline-block}.btn:disabled{opacity:.6}
 .btn.g{background:0;color:var(--t);border:1px solid var(--b)}.btn.g:hover{border-color:var(--c)}
-.big{font-weight:300;font-size:clamp(64px,14vw,120px);line-height:1;letter-spacing:-.04em}
-.bar{height:5px;background:var(--b);margin:8px 0 2px}.bar i{display:block;height:100%;background:var(--c)}
-.row{padding:16px 0;border-bottom:1px solid var(--b)}.row p{color:var(--m);font-size:15px;margin-top:6px}
-.box{background:var(--s);border:1px solid var(--b);padding:20px;margin-top:22px;font-size:14px;color:var(--m)}
+.gw{max-width:420px;margin:8px 0 0;position:relative}.gauge{width:100%;height:auto;display:block}
+.nd{transform-origin:110px 115px;transform:rotate(-90deg);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.gn{text-align:center;margin-top:-62px;position:relative}.gn b{display:block;font-weight:300;font-size:76px;line-height:1;letter-spacing:-.04em}.gn span{font:11px "IBM Plex Mono",monospace;letter-spacing:3px}
+.read{margin:26px 0 8px;color:var(--t);font-size:19px;max-width:620px}
+.row{padding:16px 0;border-bottom:1px solid var(--b)}.row .t{display:flex;justify-content:space-between;gap:16px}.row .t span{font:12px "IBM Plex Mono",monospace;letter-spacing:1px}
+.row p{color:var(--m);font-size:15px;margin-top:6px}.bar{height:6px;background:var(--b);margin-top:9px}.bar i{display:block;height:100%;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.row.lk{opacity:.55}.row.lk .t span{color:var(--m)}
+.note{font-size:13px;line-height:1.7;color:var(--m);margin-top:36px;padding-top:20px;border-top:1px solid var(--b);max-width:720px}
 input[type=text]{background:#050B14;border:1px solid var(--b);color:var(--t);font:inherit;padding:12px 14px;margin:8px 0;width:100%;max-width:340px;text-transform:uppercase}
-.chk{display:block;color:var(--m);font-size:14px;margin-top:14px}
-.msg{color:var(--c);margin-top:12px;font-size:14px}.hide{display:none}
+.chk{display:block;color:var(--m);font-size:14px;margin-top:14px}.msg{color:var(--c);margin-top:12px;font-size:14px}.hide{display:none}
+h3{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--m);font-weight:400;margin:34px 0 12px}
+@media print{body{background:#fff;color:#111}#vx-bar,.noprint,#vx-ck,.vx-mod{display:none!important}.row,.note{border-color:#ccc}.row p,.note,.sub{color:#444}.bar{background:#ddd}.gn b{color:#111}}
 </style></head><body><main>
 <div class="tag">PILOT SURVEY</div>
-<section id="s0"><h1>How much pressure are you under?</h1><p class="sub">Private by design. Choose how deep you want to go.</p>
-<div class="opts"><button class="opt" id="oq"><b>Free snapshot</b><span>4 questions · about a minute · your overall pressure score</span></button>
+<section id="s0"><h1>How resilient are you under pressure?</h1><p class="sub">Private by design. Choose how deep you want to go.</p>
+<div class="opts"><button class="opt" id="oq"><b>Free snapshot</b><span>4 questions · about a minute · your resilience score across four areas</span></button>
 <button class="opt" id="of"><b>Full pilot survey</b><span>18 questions · all nine indicators · written guidance · saved history<br/>For members, and pilots covered by their firm</span></button></div></section>
-<section id="sa" class="hide"><h2>Full pilot survey</h2><p class="sub">Included with membership, and free for pilots whose firm has covered them with an organisation code.</p>
-<input type="text" id="oc" placeholder="Organisation code" maxlength="12"/><br/><button class="btn" id="ob">CONTINUE</button><div class="msg" id="am"></div>
+<section id="sa" class="hide"><h2>Full pilot survey</h2><p class="sub">Included with membership, and available to pilots whose firm has covered them with an organisation code.</p>
+<input type="text" id="oc" placeholder="Organisation code" maxlength="12"/><br/><button class="btn" id="ob" style="margin-top:8px">CONTINUE</button><div class="msg" id="am"></div>
 <p class="sub" style="margin-top:22px"><a href="account.html?next=survey.html" style="color:var(--c)">Sign in</a> &nbsp;·&nbsp; <a href="access.html" style="color:var(--c)">View membership</a></p></section>
-<section id="sq" class="hide"><h2 id="qt"></h2><div class="lg" style="margin-bottom:8px"><span>1 — NEVER / NOT AT ALL</span><span>5 — ALWAYS / EXTREMELY</span></div><div id="qs"></div>
-<div id="ex"></div><div class="msg" id="qe" style="color:#8296AB"></div><button class="btn" id="go">SEE MY RESULT</button></section>
+<section id="sq" class="hide"><h2 id="qt"></h2><div class="lg" style="margin:6px 0"><span>1 — NEVER / NOT AT ALL</span><span>5 — ALWAYS / EXTREMELY</span></div><div id="qs"></div>
+<div id="ex"></div><div class="msg" id="qe" style="color:#8296AB"></div><button class="btn" id="go" style="margin-left:0">SEE MY RESULT</button></section>
 <section id="sr" class="hide"><div class="tag" id="rt"></div><div id="res"></div>
-<div class="box">Informational indicator only. Not a clinical, psychological or medical assessment. If you are struggling, speak to your GP or an employer support service. In the UK, Samaritans are available any time on 116 123.</div></section>
+<p class="note">Vexeom scores are self-reported indicators designed to prompt reflection and conversation. They are not a clinical, psychological or medical assessment and do not replace professional advice. If you are concerned about your wellbeing, speak with your GP or an employer support service. In the UK, Samaritans offer free support on 116 123, day or night.</p></section>
 </main>
 <link rel="stylesheet" href="site.css"/><script src="site.js" defer></script>
 <script>
 (function(){
 function $(i){return document.getElementById(i);}function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
-var tok=null,code="",mode="quick",Q=[],L={},ans={},ready=null;
-function wait(){if(ready)return ready;ready=new Promise(function(res){var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js";
-s.onload=function(){supabase.createClient("https://dxhxvfthfmxujtmjtslx.supabase.co","sb_publishable_gz-WbwTzjj7wRe5YAYy57g_QPYWEx_u").auth.getSession().then(function(x){tok=x.data.session&&x.data.session.access_token;res();}).catch(res);};s.onerror=res;document.head.appendChild(s);});return ready;}
+var tok=null,code="",mode="quick",Q=[],ans={},ready=null,NS="http://www.w3.org/2000/svg";
+var BD=[[80,"#3DDC97","Strong"],[60,"#9BD35A","Stable"],[40,"#F5C451","Strained"],[20,"#F59E42","High pressure"],[0,"#EF5B5B","Severe pressure"]];
+var READ={"Strong":"Pressure looks well managed in the areas measured.","Stable":"Mostly steady, with a few areas worth watching.","Strained":"Pressure is building. It is worth acting on before it compounds.","High pressure":"Pressure is high. Consider acting on it now.","Severe pressure":"Pressure is severe. Prioritise rest and support, and speak to someone you trust."};
+function bd(r){for(var i=0;i<5;i++)if(r>=BD[i][0])return BD[i];return BD[4];}
+function wait(){if(ready)return ready;ready=new Promise(function(res){var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js";s.onload=function(){supabase.createClient("https://dxhxvfthfmxujtmjtslx.supabase.co","sb_publishable_gz-WbwTzjj7wRe5YAYy57g_QPYWEx_u").auth.getSession().then(function(x){tok=x.data.session&&x.data.session.access_token;res();}).catch(res);};s.onerror=res;document.head.appendChild(s);});return ready;}
 function H(){var h={"Content-Type":"application/json"};if(tok)h.Authorization="Bearer "+tok;if(code)h["x-org-code"]=code;return h;}
 function show(id){["s0","sa","sq","sr"].forEach(function(x){$(x).classList.toggle("hide",x!==id);});window.scrollTo(0,0);}
-function build(d){Q=d.questions;L=d.labels||{};ans={};var c=$("qs");c.textContent="";
+function gauge(r){var s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 220 128");s.setAttribute("class","gauge");var L=Math.PI*100,seg=L/5;
+BD.slice().reverse().forEach(function(b,i){var p=document.createElementNS(NS,"path");p.setAttribute("d","M10 115 A100 100 0 0 1 210 115");p.setAttribute("fill","none");p.setAttribute("stroke",b[1]);p.setAttribute("stroke-width","14");p.setAttribute("stroke-dasharray",(seg-3)+" "+L);p.setAttribute("stroke-dashoffset",String(-i*seg));s.appendChild(p);});
+var g=document.createElementNS(NS,"g");g.setAttribute("class","nd");var ln=document.createElementNS(NS,"line");ln.setAttribute("x1","110");ln.setAttribute("y1","115");ln.setAttribute("x2","110");ln.setAttribute("y2","34");ln.setAttribute("stroke","#E8EDF2");ln.setAttribute("stroke-width","3");ln.setAttribute("stroke-linecap","round");var dt=document.createElementNS(NS,"circle");dt.setAttribute("cx","110");dt.setAttribute("cy","115");dt.setAttribute("r","7");dt.setAttribute("fill","#E8EDF2");g.appendChild(ln);g.appendChild(dt);s.appendChild(g);
+setTimeout(function(){g.style.transform="rotate("+(-90+r*1.8)+"deg)";},120);return s;}
+function head(c,r){var b=bd(r),w=el("div","gw");w.appendChild(gauge(r));var n=el("div","gn"),v=el("b",null,String(r));v.style.color=b[1];n.appendChild(v);var l=el("span",null,b[2].toUpperCase());l.style.color=b[1];n.appendChild(l);w.appendChild(n);c.appendChild(w);c.appendChild(el("p","read",READ[b[2]]));return b;}
+function irow(c,name,pr,text){var r=100-pr,b=bd(r),row=el("div","row"),t=el("div","t");t.appendChild(el("div",null,name));var s=el("span",null,r+" · "+b[2].toUpperCase());s.style.color=b[1];t.appendChild(s);row.appendChild(t);var bar=el("div","bar"),i=el("i");i.style.background=b[1];bar.appendChild(i);row.appendChild(bar);if(text)row.appendChild(el("p",null,text));c.appendChild(row);setTimeout(function(){i.style.width=r+"%";},150);}
+function build(d){Q=d.questions;ans={};var c=$("qs");c.textContent="";
 Q.forEach(function(q,i){var w=el("div","q");w.appendChild(el("p",null,(i+1)+". "+q.text));var s=el("div","sc");[1,2,3,4,5].forEach(function(n){var l=el("label"),r=el("input");r.type="radio";r.name=q.id;r.value=n;r.onchange=function(){ans[q.id]=n;};l.appendChild(r);l.appendChild(document.createTextNode(n));s.appendChild(l);});w.appendChild(s);c.appendChild(w);});
 var ex=$("ex");ex.textContent="";
-if(mode==="full"){if(tok){var a=el("label","chk");var i=el("input");i.type="checkbox";i.id="sv";a.appendChild(i);a.appendChild(document.createTextNode(" Save this result to my account so I can track change over time."));ex.appendChild(a);}
-if(code){var b=el("label","chk");var j=el("input");j.type="checkbox";j.id="sh";b.appendChild(j);b.appendChild(document.createTextNode(" Add my anonymous scores to my firm's group results. Nobody sees individuals."));ex.appendChild(b);}}
+if(mode==="full"){if(tok){var a=el("label","chk"),i=el("input");i.type="checkbox";i.id="sv";a.appendChild(i);a.appendChild(document.createTextNode(" Save this result to my account so I can track change over time."));ex.appendChild(a);}
+if(code){var b=el("label","chk"),j=el("input");j.type="checkbox";j.id="sh";b.appendChild(j);b.appendChild(document.createTextNode(" Add my anonymous scores to my firm's group results. Nobody sees individuals."));ex.appendChild(b);}}
 $("qt").textContent=mode==="quick"?"Free snapshot":"Full pilot survey";$("qe").textContent="";show("sq");}
 function startQuick(){mode="quick";fetch("/api/survey?mode=quick").then(function(r){return r.json();}).then(build).catch(function(){alert("Something went wrong. Please try again.");});}
 function startFull(){mode="full";wait().then(function(){return fetch("/api/survey?mode=full",{headers:H()});}).then(function(r){return r.json().then(function(j){return[r.status,j];});}).then(function(a){if(a[0]===200)return build(a[1]);show("sa");$("am").textContent=a[0]===402?(code?"That code is not active.":""):(a[1].error||"");}).catch(function(){show("sa");$("am").textContent="Something went wrong. Please try again.";});}
 $("oq").onclick=startQuick;$("of").onclick=startFull;
 $("ob").onclick=function(){code=$("oc").value.trim().toUpperCase();if(!code){$("am").textContent="Enter your organisation code, or sign in as a member.";return;}startFull();};
-function band(n){return n<35?"Low":n<65?"Moderate":"High";}
+function card(r){var b=bd(r),c=document.createElement("canvas");c.width=1200;c.height=630;var x=c.getContext("2d"),g=x.createLinearGradient(0,0,1200,630);g.addColorStop(0,"#050B14");g.addColorStop(1,"#0B1A2B");x.fillStyle=g;x.fillRect(0,0,1200,630);
+x.fillStyle="#2BC4E8";x.fillRect(0,0,1200,6);x.fillStyle="#E8EDF2";x.font="500 34px monospace";x.fillText("VEXEOM",70,100);x.fillStyle="#8296AB";x.font="22px monospace";x.fillText("PILOT SURVEY",70,140);
+x.fillStyle=b[1];x.font="300 230px sans-serif";x.fillText(String(r),70,400);x.font="500 34px monospace";x.fillText(b[2].toUpperCase(),74,460);x.fillStyle="#E8EDF2";x.font="300 34px sans-serif";x.fillText("My pilot resilience score",70,520);x.fillStyle="#8296AB";x.font="22px monospace";x.fillText("vexeom.com",70,580);
+x.lineWidth=14;x.lineCap="round";var cx=860,cy=430,R=210;BD.slice().reverse().forEach(function(bb,i){x.strokeStyle=bb[1];x.beginPath();x.arc(cx,cy,R,Math.PI+i*Math.PI/5+.03,Math.PI+(i+1)*Math.PI/5-.03);x.stroke();});
+var a=Math.PI+r/100*Math.PI;x.strokeStyle="#E8EDF2";x.lineWidth=6;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(a)*(R-30),cy+Math.sin(a)*(R-30));x.stroke();x.fillStyle="#E8EDF2";x.beginPath();x.arc(cx,cy,12,0,6.283);x.fill();return c;}
+function shareBlock(c,r){var b=bd(r),w=el("div","noprint");w.appendChild(el("h3",null,"SHARE YOUR SCORE"));
+var u="https://vexeom.com",tx="I checked my pilot resilience score with Vexeom: "+r+" ("+b[2]+").";
+function dl(){var cv=card(r),a=document.createElement("a");a.href=cv.toDataURL("image/png");a.download="vexeom-score.png";a.click();}
+var d1=el("button","btn g","DOWNLOAD IMAGE");d1.style.marginTop="0";d1.onclick=dl;w.appendChild(d1);
+var li=el("a","btn g","LINKEDIN");li.style.marginTop="0";li.href="https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(u);li.target="_blank";li.rel="noopener noreferrer";w.appendChild(li);
+var xx=el("a","btn g","X");xx.style.marginTop="0";xx.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(tx)+"&url="+encodeURIComponent(u);xx.target="_blank";xx.rel="noopener noreferrer";w.appendChild(xx);
+if(navigator.share){var ns=el("button","btn g","SHARE…");ns.style.marginTop="0";ns.onclick=function(){card(r).toBlob(function(bl){var f=new File([bl],"vexeom-score.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],text:tx,url:u}).catch(function(){});else navigator.share({text:tx,url:u}).catch(function(){});});};w.appendChild(ns);}
+w.appendChild(el("p","note","Shares only your overall score and band. Never your answers."));c.appendChild(w);}
 $("go").onclick=function(){if(Object.keys(ans).length<Q.length){$("qe").textContent="Please answer every question.";return;}$("go").disabled=true;
 var body={mode:mode,answers:ans};if(mode==="full"){if(code)body.org_code=code;if($("sv"))body.save=$("sv").checked;if($("sh"))body.share=$("sh").checked;}
 fetch("/api/survey",{method:"POST",headers:H(),body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return[r.ok,j];});}).then(function(a){$("go").disabled=false;if(!a[0]){$("qe").textContent=a[1].error||"Something went wrong.";return;}
 var d=a[1],c=$("res");c.textContent="";
-if(d.mode==="quick"){$("rt").textContent="YOUR PRESSURE SNAPSHOT";c.appendChild(el("div","big",String(d.overall)));c.appendChild(el("p","sub",band(d.overall)+" pressure on a scale of 0 to 100. Higher means more pressure."));
-c.appendChild(el("p","sub","This is a four-question snapshot. The full survey scores all nine indicators and gives written guidance on your highest pressure points."));var b=el("button","btn","TAKE THE FULL SURVEY");b.onclick=startFull;c.appendChild(b);}
-else{$("rt").textContent="YOUR FULL RESULT";c.appendChild(el("div","big",String(d.scores.overall)));c.appendChild(el("p","sub","Overall pressure, "+band(d.scores.overall).toLowerCase()+". Scale 0 to 100; higher means more pressure."));
-Object.keys(d.scores).filter(function(k){return k!=="overall";}).sort(function(x,y){return d.scores[y]-d.scores[x];}).forEach(function(k){var r=el("div","row");r.appendChild(el("div",null,d.labels[k]+" — "+band(d.scores[k])+" ("+d.scores[k]+")"));var bar=el("div","bar"),i=el("i");i.style.width=d.scores[k]+"%";bar.appendChild(i);r.appendChild(bar);c.appendChild(r);});
-(d.guidance||[]).forEach(function(g){var r=el("div","row");r.appendChild(el("b",null,d.labels[g.key]));r.appendChild(el("p",null,g.text));c.appendChild(r);});
-if(d.saved)c.appendChild(el("p","msg","Saved to your account history."));if(d.shared)c.appendChild(el("p","msg","Your anonymous scores were added to your firm's group results."));}
+if(d.mode==="quick"){var r=100-d.overall;$("rt").textContent="YOUR RESILIENCE SNAPSHOT";head(c,r);c.appendChild(el("h3",null,"THE FOUR AREAS YOU ANSWERED"));
+["fatigue","workload","finance","retention"].forEach(function(k){irow(c,d.labels[k],d.areas[k]);});
+c.appendChild(el("h3",null,"LOCKED IN THE FULL SURVEY"));["security","morale","voice","balance","role"].forEach(function(k){var row=el("div","row lk"),t=el("div","t");t.appendChild(el("div",null,({security:"Job security",morale:"Morale and purpose",voice:"Speaking up safely",balance:"Work-life balance",role:"Pilot-specific pressure"})[k]));t.appendChild(el("span",null,"LOCKED"));row.appendChild(t);c.appendChild(row);});
+var u=el("button","btn","UNLOCK ALL NINE INDICATORS");u.onclick=startFull;c.appendChild(u);var m=el("a","btn g","VIEW MEMBERSHIP");m.href="access.html";c.appendChild(m);shareBlock(c,r);}
+else{var rr=100-d.scores.overall;$("rt").textContent="YOUR FULL RESULT";head(c,rr);c.appendChild(el("h3",null,"ALL NINE INDICATORS, LOWEST RESILIENCE FIRST"));
+Object.keys(d.scores).filter(function(k){return k!=="overall";}).sort(function(x,y){return d.scores[y]-d.scores[x];}).forEach(function(k){var g=(d.guidance||[]).filter(function(z){return z.key===k;})[0];irow(c,d.labels[k],d.scores[k],g?g.text:"");});
+var act=el("div","noprint");if(d.plan==="citadel"){var p=el("button","btn","DOWNLOAD PDF REPORT");p.onclick=function(){window.print();};act.appendChild(p);}else if(d.plan==="atlas"){var p2=el("a","btn g","PDF REPORTS ARE INCLUDED WITH CITADEL");p2.href="access.html";act.appendChild(p2);}
+c.appendChild(act);if(d.saved)c.appendChild(el("p","msg","Saved to your account history."));if(d.shared)c.appendChild(el("p","msg","Your anonymous scores were added to your firm's group results."));shareBlock(c,rr);}
 show("sr");}).catch(function(){$("go").disabled=false;$("qe").textContent="Something went wrong. Please try again.";});};
 })();
 </script></body></html>

@@ -43,15 +43,15 @@ li::before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;bor
 <script>
 (function(){
   var PK="pk_live_51TktiCJIAO3tY6L9YeKHCvZZ80cYXErBjLQ5CnH9uSK8Klhy2eicm8QQ3e4MDLRzMAjT8y3LBlpwtHdtTCLx45bB00RgYNLaEU";
-  var T={citadel:{name:"CITADEL",price:"£199.99",per:" once",who:"One payment. Permanent member access. Equal to four months of Atlas.",f:["Full pilot survey report with every indicator","Written guidance on your top pressure points","Results saved to your account","Trend line showing change over time","Retake as often as you like","No renewals"]},
-    atlas:{name:"ATLAS",per:" / month",price:"£49.99",who:"Student & aspiring pilots entering or progressing through training",f:["Full pilot survey report with every indicator","Written guidance on your top pressure points","Results saved to your account","Trend line showing change over time","Retake as often as you like","Instant results"]}
+  var T={citadel:{name:"CITADEL",price:"£199.99",per:" / month",who:"For pilots who need documented, shareable reporting",f:["Everything in Atlas","Downloadable PDF report of every result","Priority email support","Cancel any time from your account"]},
+    atlas:{name:"ATLAS",per:" / month",price:"£49.99",who:"For pilots who want to track pressure over time",f:["Full pilot survey with all nine indicators","Written guidance on your top pressure points","Results saved to your account","Trend line showing change over time","Shareable result card","Cancel any time from your account"]}
   };
   var tier=new URLSearchParams(location.search).get("tier");
   if(!T[tier]){location.replace("access.html");return;}
   var t=T[tier];
   document.title=t.name+" — Secure Checkout — Vexeom";
   document.getElementById("tname").textContent=t.name;
-  document.getElementById("tprice").textContent=t.price;document.getElementById("tper").textContent=t.per||"";
+  document.getElementById("tprice").textContent=t.price;var pe=document.getElementById("tper");if(pe)pe.textContent=t.per||" / month";document.getElementById("tper").textContent=t.per||"";
   document.getElementById("twho").textContent=t.who;
   var ul=document.getElementById("tfeat");
   t.f.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});
