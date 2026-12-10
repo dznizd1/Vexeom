@@ -43,8 +43,8 @@ li::before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;bor
 <script>
 (function(){
   var PK="pk_live_51TktiCJIAO3tY6L9YeKHCvZZ80cYXErBjLQ5CnH9uSK8Klhy2eicm8QQ3e4MDLRzMAjT8y3LBlpwtHdtTCLx45bB00RgYNLaEU";
-  var T={citadel:{name:"CITADEL",price:"£199.99",per:" once",who:"One payment. Permanent member access. Equal to four months of Atlas.",f:["Full pilot survey report with every indicator","Written guidance on your top pressure points","Results saved to your account","Trend line showing change over time","Retake as often as you like","No renewals"]},
-    atlas:{name:"ATLAS",per:" / month",price:"£49.99",who:"Student & aspiring pilots entering or progressing through training",f:["Full pilot survey report with every indicator","Written guidance on your top pressure points","Results saved to your account","Trend line showing change over time","Retake as often as you like","Instant results"]}
+  var T={citadel:{name:"CITADEL",price:"£329.99",per:" once",who:"One payment. Permanent member access. Just over three months of Atlas.",f:["Everything in Atlas, permanently","No monthly charge, ever","Downloadable PDF report of every result","Priority email support"]},
+    atlas:{name:"ATLAS",per:" / month",price:"£99.99",who:"For pilots who want to track pressure over time",f:["Full 24-question survey, all nine indicators","Benchmark against other pilots","Written guidance on your top pressure points","History and trend of every saved result","Retake as often as you like","Cancel any time from your account"]}
   };
   var tier=new URLSearchParams(location.search).get("tier");
   if(!T[tier]){location.replace("access.html");return;}

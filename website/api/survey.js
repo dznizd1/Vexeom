@@ -2,29 +2,36 @@ import Stripe from 'stripe';
 import { createClient } from '@supabase/supabase-js';
 import { lifetimeOrders } from './account.js';
 
+// [id, indicator, text, reversed]
 const CORE = [
-  ['c1', 'fatigue', "I feel tired even after a normal night's sleep."],
-  ['c2', 'fatigue', 'I have made, or nearly made, a mistake because I was tired.'],
-  ['c3', 'workload', 'My workload is more than I can comfortably manage.'],
-  ['c4', 'workload', 'I do not get enough time to complete tasks properly.'],
-  ['c5', 'finance', 'I worry about money in a way that affects my work or rest.'],
-  ['c6', 'finance', 'An unexpected cost would put me under real strain.'],
-  ['c7', 'security', 'I worry about losing my job or my contract.'],
-  ['c8', 'morale', 'I feel less motivated by this work than I used to.'],
-  ['c9', 'voice', 'I hesitate to report mistakes or concerns at work.'],
-  ['c10', 'voice', 'I feel I would be blamed if I raised a safety concern.'],
-  ['c11', 'balance', 'My work schedule makes family or personal life hard to sustain.'],
-  ['c12', 'retention', 'I have seriously thought about leaving my current role in the past three months.']
+  ['f1', 'fatigue', "I have felt too tired to perform at my best, even after a full night's rest.", 0],
+  ['f2', 'fatigue', 'I have felt alert and able to concentrate throughout my duties.', 1],
+  ['w1', 'workload', 'The demands of my duties have exceeded what I can sustain.', 0],
+  ['w2', 'workload', 'I have had enough time to prepare and complete my work to the standard I expect.', 1],
+  ['m1', 'finance', 'Money worries have affected my sleep, focus or decisions.', 0],
+  ['m2', 'finance', 'I could comfortably absorb an unexpected major expense.', 1],
+  ['s1', 'security', 'I have worried that my role, contract or progression could be taken away.', 0],
+  ['s2', 'security', 'I feel confident about my position in the industry over the next year.', 1],
+  ['o1', 'morale', 'I have felt discouraged about my career.', 0],
+  ['o2', 'morale', 'I have felt proud of, and motivated by, my work as a pilot.', 1],
+  ['v1', 'voice', 'I have held back from reporting an error, concern or near miss.', 0],
+  ['v2', 'voice', 'I believe I could raise a safety concern without negative consequences.', 1],
+  ['b1', 'balance', 'My schedule has stopped me being present for family, friends or commitments that matter to me.', 0],
+  ['b2', 'balance', 'I have had enough time away from work to properly recover.', 1],
+  ['r1', 'retention', 'I have considered leaving flying, or my current employer.', 0],
+  ['r2', 'retention', 'I can see myself still pursuing this career in three years.', 1]
 ];
 const PILOT = [
-  ['p1', 'Training or type-rating costs are putting me under financial pressure.'],
-  ['p2', 'My roster leaves too little recovery time between duties.'],
-  ['p3', 'I worry about passing my next check or licence renewal.'],
-  ['p4', 'I feel pressure to fly when I am not fully fit to.'],
-  ['p5', 'I am uncertain about my route into, or progression within, an airline.'],
-  ['p6', 'Irregular duty times are disrupting my sleep.']
+  ['p1', 'Training, type-rating or licence costs have caused me financial strain.', 0],
+  ['p2', 'My roster has left too little recovery time between duties.', 0],
+  ['p3', 'I have worried about a check, assessment or licence renewal.', 0],
+  ['p4', 'I have felt pressure to operate when I was not fully fit to.', 0],
+  ['p5', 'I have been uncertain about my route into, or progression within, an airline.', 0],
+  ['p6', 'Irregular duty times have disrupted my sleep.', 0],
+  ['p7', 'I have felt supported by my training organisation or employer.', 1],
+  ['p8', 'I have faced changes or disruption to my schedule that I could not plan around.', 0]
 ];
-const QUICK = ['c1', 'c3', 'c5', 'c12'];
+const QUICK = { f1: 'fatigue', w1: 'workload', m1: 'finance', r1: 'retention' };
 const LABELS = { fatigue: 'Fatigue and sleep', workload: 'Workload', finance: 'Financial pressure', security: 'Job security', morale: 'Morale and purpose', voice: 'Speaking up safely', balance: 'Work-life balance', retention: 'Intent to stay', role: 'Pilot-specific pressure' };
 const GUIDE = {
   fatigue: ['Tiredness is building. Protect your sleep opportunity, keep a consistent wind-down, and use your employer fatigue reporting route if rest is being squeezed.', 'Fatigue is high and can affect safety and judgement. Report it through your organisation fatigue or safety process, avoid safety-critical work when unfit, and speak to your GP if sleep problems persist.'],
@@ -39,22 +46,26 @@ const GUIDE = {
 };
 const lim = (k, n) => { const h = (globalThis.__vxSv = globalThis.__vxSv || new Map()); const now = Date.now(); const r = (h.get(k) || []).filter(t => now - t < 3600000); if (r.length >= n) return false; h.set(k, r.concat(now)); return true; };
 const fullQ = () => [...CORE.map(([id, , t]) => ({ id, text: t })), ...PILOT.map(([id, t]) => ({ id, text: t }))];
-const quickQ = () => QUICK.map(id => { const c = CORE.find(x => x[0] === id); return { id, text: c[2] }; });
-
+const quickQ = () => Object.keys(QUICK).map(id => ({ id, text: CORE.find(x => x[0] === id)[2] }));
+const valid = (qs, a) => qs.every(q => Number.isInteger(a[q.id]) && a[q.id] >= 1 && a[q.id] <= 5);
 function score(a) {
   const sums = {}, cnt = {};
   const add = (k, v) => { sums[k] = (sums[k] || 0) + v; cnt[k] = (cnt[k] || 0) + 1; };
-  CORE.forEach(([id, ind]) => add(ind, a[id]));
-  PILOT.forEach(([id]) => add('role', a[id]));
+  CORE.forEach(([id, ind, , rev]) => add(ind, rev ? 6 - a[id] : a[id]));
+  PILOT.forEach(([id, , rev]) => add('role', rev ? 6 - a[id] : a[id]));
   const out = {};
   Object.keys(sums).forEach(k => { out[k] = Math.round(((sums[k] / cnt[k]) - 1) / 4 * 100); });
   const v = Object.values(out);
   out.overall = Math.round(v.reduce((x, y) => x + y, 0) / v.length);
   return out;
 }
-const valid = (qs, a) => qs.every(q => Number.isInteger(a[q.id]) && a[q.id] >= 1 && a[q.id] <= 5);
-
-async function isMember(req, sb) {
+async function bench(sb, kind, scores, ip, contribute) {
+  let r = { ready: false, n: 0, min: 30 };
+  try { const { data } = await sb.rpc('benchmark_rank', { p_kind: kind, p_scores: scores }); if (data) r = data; } catch (e) { console.error('bench error:', e.message); }
+  if (contribute && lim(ip + ':b', 6)) { try { await sb.from('benchmark_scores').insert({ kind, scores }); } catch (e) { console.error('bench save error:', e.message); } }
+  return r;
+}
+async function member(req, sb) {
   const token = (req.headers.authorization || '').replace(/^Bearer /, '');
   if (!token) return null;
   const { data } = await sb.auth.getUser(token);
@@ -62,13 +73,13 @@ async function isMember(req, sb) {
   if (!u || !u.email || !u.email_confirmed_at) return null;
   const email = u.email.toLowerCase();
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-  if ((await lifetimeOrders(sb, email, stripe)).length) return email;
+  if ((await lifetimeOrders(sb, email, stripe)).length) return { email, plan: 'citadel' };
   const safe = email.replace(/[\\%_]/g, '\\$&');
   const { data: orders } = await sb.from('orders').select('stripe_customer_id').ilike('email', safe);
   const ids = [...new Set((orders || []).map(o => o.stripe_customer_id).filter(Boolean))];
   for (const customer of ids) {
     const subs = await stripe.subscriptions.list({ customer, status: 'active', limit: 1 });
-    if (subs.data.length) return email;
+    if (subs.data.length) return { email, plan: 'atlas' };
   }
   return null;
 }
@@ -80,10 +91,9 @@ async function access(req, sb) {
     if (!data) return { error: 'That organisation code was not recognised.' };
     org = data;
   }
-  const memberEmail = await isMember(req, sb);
-  return { org, memberEmail, unlocked: !!memberEmail || !!(org && org.active) };
+  const m = await member(req, sb);
+  return { org, member: m, unlocked: !!m || !!(org && org.active) };
 }
-
 export default async function handler(req, res) {
   const mode = String((req.query && req.query.mode) || (req.body && req.body.mode) || 'full');
   const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY);
@@ -99,10 +109,14 @@ export default async function handler(req, res) {
     const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
     if (!lim(ip, 40)) return res.status(429).json({ error: 'Too many requests' });
     const answers = (req.body && req.body.answers) || {};
+    const contribute = !(req.body && req.body.bench === false);
     if (mode === 'quick') {
       if (!valid(quickQ(), answers)) return res.status(400).json({ error: 'Please answer every question' });
-      const m = QUICK.reduce((s, id) => s + answers[id], 0) / QUICK.length;
-      return res.status(200).json({ mode: 'quick', overall: Math.round((m - 1) / 4 * 100) });
+      const areas = {};
+      Object.keys(QUICK).forEach(id => { areas[QUICK[id]] = Math.round((answers[id] - 1) / 4 * 100); });
+      const overall = Math.round(Object.keys(QUICK).reduce((s, id) => s + answers[id], 0) / 4 * 0 + (Object.keys(QUICK).reduce((s, id) => s + answers[id], 0) / 4 - 1) / 4 * 100);
+      const b = await bench(sb, 'quick', { ...areas, overall }, ip, contribute);
+      return res.status(200).json({ mode: 'quick', overall, areas, labels: LABELS, bench: b });
     }
     const a = await access(req, sb);
     if (a.error) return res.status(400).json({ error: a.error });
@@ -110,8 +124,8 @@ export default async function handler(req, res) {
     if (!valid(fullQ(), answers)) return res.status(400).json({ error: 'Please answer every question' });
     const scores = score(answers);
     let saved = false, shared = false;
-    if (a.memberEmail && req.body.save === true) {
-      const { error } = await sb.from('member_results').insert({ email: a.memberEmail, scores });
+    if (a.member && req.body.save === true) {
+      const { error } = await sb.from('member_results').insert({ email: a.member.email, scores });
       if (error) console.error('save result error:', error.message); else saved = true;
     }
     if (a.org && a.org.active && req.body.share === true) {
@@ -121,8 +135,9 @@ export default async function handler(req, res) {
       if (error) { console.error(error); return res.status(500).json({ error: 'Could not save' }); }
       shared = true;
     }
+    const b = await bench(sb, 'full', scores, ip, contribute);
     const guidance = Object.keys(scores).filter(k => k !== 'overall' && scores[k] >= 35).sort((x, y) => scores[y] - scores[x]).slice(0, 3).map(k => ({ key: k, text: GUIDE[k][scores[k] >= 65 ? 1 : 0] }));
-    return res.status(200).json({ mode: 'full', scores, labels: LABELS, guidance, saved, shared });
+    return res.status(200).json({ mode: 'full', scores, labels: LABELS, guidance, saved, shared, bench: b, plan: a.member ? a.member.plan : 'firm' });
   } catch (e) {
     console.error('survey error:', e.message);
     return res.status(500).json({ error: 'Could not process your request' });

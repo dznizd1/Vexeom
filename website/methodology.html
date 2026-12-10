@@ -1,24 +1,34 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Methodology — Vexeom</title><meta name="description" content="How the Vexeom pilot survey measures and scores self-reported pressure."/>
+<title>Methodology — Vexeom</title><meta name="description" content="How the Vexeom pilot survey measures, scores and benchmarks self-reported pressure and resilience."/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
-body{margin:0;background:linear-gradient(180deg,#050B14,#07121F);color:#E8EDF2;font:17px/1.8 "Space Grotesk",sans-serif}
-main{max-width:820px;margin:0 auto;padding:72px 5vw 120px}
-.t{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:#2BC4E8;margin-bottom:16px}
-h1{font-weight:300;font-size:clamp(40px,7vw,72px);line-height:1.04;letter-spacing:-.03em;margin:0 0 48px}
-.r{display:grid;grid-template-columns:200px 1fr;gap:12px 40px;padding:30px 0;border-top:1px solid #12263A}
-.r h2{font:12px "IBM Plex Mono",monospace;letter-spacing:2px;color:#2BC4E8;font-weight:400;margin:6px 0 0}
-.r p{color:#B6C2CF;margin-bottom:10px}.r p:last-child{margin-bottom:0}code{font-family:"IBM Plex Mono",monospace;font-size:14px;color:#E8EDF2}
-@media(max-width:700px){.r{grid-template-columns:1fr}}
+:root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,#050B14,#07121F);color:var(--t);font:17px/1.8 "Space Grotesk",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:80px 5vw 120px}
+.t{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);margin-bottom:16px}
+h1{font-weight:300;font-size:clamp(42px,7.5vw,84px);line-height:1.02;letter-spacing:-.035em;max-width:900px}
+.lead{color:var(--m);font-size:clamp(18px,2vw,22px);max-width:700px;margin:24px 0 64px}
+.r{display:grid;grid-template-columns:230px 1fr;gap:12px 48px;padding:40px 0;border-top:1px solid var(--b)}
+.r>h2{font:12px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);font-weight:400;margin-top:6px}
+.r p{color:#B6C2CF;margin-bottom:14px;max-width:680px}.r p:last-child{margin-bottom:0}
+.f{background:var(--s);border:1px solid var(--b);border-left:2px solid var(--c);padding:22px 26px;margin:6px 0 18px;max-width:680px;font:15px/1.9 "IBM Plex Mono",monospace;color:var(--t)}
+table{border-collapse:collapse;width:100%;max-width:680px;font-size:15px}td,th{padding:12px 10px;border-bottom:1px solid var(--b);text-align:left;vertical-align:top}th{font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m);font-weight:400}td:last-child,th:last-child{text-align:right;white-space:nowrap}td small{display:block;color:var(--m);font-size:13px}
+.bd{display:grid;gap:1px;background:var(--b);border:1px solid var(--b);max-width:680px}.bd div{background:#07121F;padding:14px 18px;display:grid;grid-template-columns:18px 110px 1fr;gap:14px;align-items:center;font-size:15px}.bd i{width:14px;height:14px;display:block}.bd b{font:12px "IBM Plex Mono",monospace;letter-spacing:1px;font-weight:400}.bd span{color:var(--m)}
+@media(max-width:760px){.r{grid-template-columns:1fr;gap:8px}.bd div{grid-template-columns:18px 1fr}.bd span{grid-column:1/-1}}
 </style></head><body><main>
-<div class="t">METHODOLOGY</div><h1>How Vexeom measures pressure.</h1>
-<div class="r"><h2>MEASUREMENT</h2><div><p>The full pilot survey has 18 statements, rated from 1 (never or not at all) to 5 (always or extremely). Higher always indicates more pressure. Twelve statements apply to every pilot. Six address pressures specific to a pilot career.</p><p>Responses roll up into nine indicators: fatigue and sleep, workload, financial pressure, job security, morale and purpose, speaking up safely, work-life balance, intent to stay, and pilot-specific pressure.</p></div></div>
-<div class="r"><h2>SCORING</h2><div><p>Each indicator is the average of its responses, converted to a scale of 0 to 100: <code>(average − 1) ÷ 4 × 100</code>. The overall score is the mean of the nine indicators. Scores below 35 read as low, 35 to 64 as moderate, and 65 or above as high.</p></div></div>
-<div class="r"><h2>THE SNAPSHOT</h2><div><p>The free snapshot uses four statements covering fatigue, workload, financial pressure and intent to stay, and returns a single overall score.</p></div></div>
-<div class="r"><h2>REPORTING</h2><div><p>The full survey reports every indicator, ranked from highest to lowest pressure, with written guidance on the areas that matter most. Members can save results and view change over time.</p></div></div>
-<div class="r"><h2>PRIVACY BY DESIGN</h2><div><p>Individual answers are not stored. A pilot may choose to save their scores to their own account, where only they can see them. Firms using Vexeom receive anonymous averages for groups of at least ten pilots. Individuals are never shown.</p></div></div>
-<div class="r"><h2>INTENDED USE</h2><div><p>Vexeom provides informational indicators of self-reported pressure. It is not a clinical, psychological or medical assessment, and is not a substitute for professional support.</p></div></div>
-<div class="r"><h2>CONTACT</h2><div><p><a href="mailto:info@vexeom.com" style="color:#2BC4E8">info@vexeom.com</a></p></div></div>
+<div class="t">METHODOLOGY · VERSION 1.1 · DECEMBER 2026</div><h1>How Vexeom measures pressure and resilience.</h1>
+<p class="lead">What the pilot survey asks, how responses become scores, and how to read them.</p>
+<div class="r"><h2>01 · INSTRUMENT</h2><div><p>The full pilot survey has 24 statements. Respondents rate how often each has applied to them over the past month, from 1 (never) to 5 (always). Sixteen statements apply to every pilot, and eight address pressures specific to a pilot career.</p><p>Statements are deliberately mixed. Some describe pressure ("I have felt discouraged about my career") and others describe resilience ("I have felt proud of, and motivated by, my work as a pilot"). Resilience statements are reverse-scored, which reduces the effect of answering every item the same way.</p>
+<table><tr><th>INDICATOR</th><th>ITEMS</th></tr><tr><td>Fatigue and sleep<small>Whether rest keeps pace with the roster</small></td><td>2</td></tr><tr><td>Workload<small>What is asked, and the time to do it well</small></td><td>2</td></tr><tr><td>Financial pressure<small>Money worries and cost strain</small></td><td>2</td></tr><tr><td>Job security<small>Confidence in your place in the industry</small></td><td>2</td></tr><tr><td>Morale and purpose<small>Motivation and meaning in the work</small></td><td>2</td></tr><tr><td>Speaking up safely<small>Freedom to raise concerns without blame</small></td><td>2</td></tr><tr><td>Work-life balance<small>Room for a life outside the schedule</small></td><td>2</td></tr><tr><td>Intent to stay<small>How seriously you are weighing leaving</small></td><td>2</td></tr><tr><td>Pilot-specific pressure<small>Training cost, rosters, checks, progression, support</small></td><td>8</td></tr></table></div></div>
+<div class="r"><h2>02 · SCORING</h2><div><p>Each indicator is the mean of its ratings (after reverse-scoring), converted to a 0 to 100 pressure value. The overall pressure value is the mean of the nine indicators. Results are reported as a Resilience score, where higher is better.</p><div class="f">pressure = (mean − 1) ÷ 4 × 100<br/>resilience = 100 − pressure</div><p>Worked example: two ratings of 4 and 3 give a mean of 3.5. Pressure is (3.5 − 1) ÷ 4 × 100 = 62.5, rounded to 63. Resilience is 37.</p></div></div>
+<div class="r"><h2>03 · READING A SCORE</h2><div><p>Scores fall into five bands, and the colour shown with each result follows the same scale.</p>
+<div class="bd"><div><i style="background:#3DDC97"></i><b>80 – 100</b><span>Strong. Pressure looks well managed in the areas measured.</span></div><div><i style="background:#9BD35A"></i><b>60 – 79</b><span>Stable. Mostly steady, with a few areas worth watching.</span></div><div><i style="background:#F5C451"></i><b>40 – 59</b><span>Strained. Pressure is building and worth acting on early.</span></div><div><i style="background:#F59E42"></i><b>20 – 39</b><span>High pressure. Consider acting on it now.</span></div><div><i style="background:#EF5B5B"></i><b>0 – 19</b><span>Severe pressure. Prioritise rest and support.</span></div></div></div></div>
+<div class="r"><h2>04 · THE SNAPSHOT</h2><div><p>The free snapshot uses four statements, one each on fatigue, workload, financial pressure and intent to stay. It returns an overall resilience score and a score for each of those four areas. The full survey covers all nine indicators.</p></div></div>
+<div class="r"><h2>05 · BENCHMARKS</h2><div><p>Anonymous scores from pilots who use Vexeom form a comparison pool. No identity is attached to a contributed score, and any respondent can opt out on any survey. Snapshot and full-survey scores are compared only with their own kind.</p><p>A comparison appears once the pool holds at least 30 responses, and is shown as the share of pilots in the pool with greater pressure than you. Because the pool consists of pilots who choose to use Vexeom, it describes that group and is not a statement about all pilots.</p></div></div>
+<div class="r"><h2>06 · REPORTING</h2><div><p>The full survey ranks every indicator, gives written guidance on the areas of greatest pressure, and lets members save results to view change over time.</p></div></div>
+<div class="r"><h2>07 · PRIVACY BY DESIGN</h2><div><p>Individual answers are not stored. A pilot may save only their scores to their own account, where only they can see them. Firms receive anonymous averages for groups of at least ten pilots. Individuals are never shown.</p></div></div>
+<div class="r"><h2>08 · INTENDED USE</h2><div><p>Vexeom produces informational indicators of self-reported pressure to support reflection and conversation. It is not a clinical, psychological or medical assessment and does not replace professional advice.</p><p><a href="mailto:info@vexeom.com" style="color:var(--c)">info@vexeom.com</a></p></div></div>
 </main><link rel="stylesheet" href="site.css"/><script src="site.js" defer></script></body></html>
