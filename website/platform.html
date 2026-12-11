@@ -1,182 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-  <link rel="shortcut icon" href="favicon.svg"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Platform &mdash; Vexeom</title>
-  <meta name="description" content="Vexeom is intelligence infrastructure for aviation human performance. The operating layer aviation has never had." />
-  <meta property="og:title" content="The Platform &mdash; Vexeom" />
-  <meta property="og:description" content="Vexeom is intelligence infrastructure for aviation human performance. The operating layer aviation has never had." />
-  <meta property="og:url" content="https://vexeom.com/platform.html" />
-  <link rel="canonical" href="https://vexeom.com/platform.html" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
-  <style>
-.plat-wrap{max-width:900px;margin:0 auto;padding:120px 40px 120px;position:relative;z-index:1}
-.plat-header{border:1px solid var(--border);padding:56px;margin-bottom:2px;position:relative;overflow:hidden}
-.plat-header::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
-.plat-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:var(--accent);margin-bottom:20px}
-.plat-header h1{font-size:clamp(28px,4vw,48px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin-bottom:24px}
-.plat-header p{font-size:15px;color:var(--muted);line-height:1.8;max-width:640px}
-.plat-block{border:1px solid var(--border);border-top:none;padding:48px 56px}
-.plat-block-alt{background:var(--bg-surface)}
-.plat-label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--accent);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)}
-.plat-block h2{font-size:22px;font-weight:600;letter-spacing:-.01em;margin-bottom:20px}
-.plat-block p{font-size:15px;color:var(--muted);line-height:1.85;margin-bottom:16px}
-.plat-block p strong{color:var(--text);font-weight:500}
-.plat-block p:last-child{margin-bottom:0}
-.compare-table{width:100%;border-collapse:collapse;margin-top:24px}
-.compare-table th{font-family:var(--mono);font-size:10px;letter-spacing:.15em;color:#4A6A8A;text-align:left;padding:10px 16px;border-bottom:1px solid var(--border)}
-.compare-table td{font-size:13px;color:var(--muted);padding:14px 16px;border-bottom:1px solid var(--border);line-height:1.5;vertical-align:top}
-.compare-table tr:last-child td{border-bottom:none}
-.compare-table td:first-child{color:var(--text);font-weight:500;font-size:14px}
-.status-solved{color:#00A86B!important;font-family:var(--mono);font-size:10px;letter-spacing:.1em}
-.status-gap{color:#2BC4E8!important;font-family:var(--mono);font-size:10px;letter-spacing:.1em;font-weight:600}
-.is-not{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);margin-top:24px}
-.is-col{background:var(--bg-surface);padding:28px 32px}
-.is-col-title{font-family:var(--mono);font-size:10px;letter-spacing:.2em;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
-.is-col-title.is{color:var(--accent)}
-.is-col-title.not{color:#2BC4E8}
-.is-item{font-size:13px;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--border);line-height:1.5}
-.is-item:last-child{border-bottom:none}
-.plat-cta{border:1px solid var(--border);border-top:none;padding:40px 56px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;background:rgba(43,196,232,.04)}
-.plat-cta h3{font-size:18px;font-weight:600;margin-bottom:6px}
-.plat-cta p{font-size:13px;color:var(--muted);font-family:var(--mono);margin:0}
-@media(max-width:768px){.plat-wrap{padding:90px 20px 80px}.plat-header,.plat-block{padding:28px 24px}.is-not{grid-template-columns:1fr}.plat-cta{padding:24px;flex-direction:column;align-items:flex-start}}
-</style>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Vexeom",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web",
-  "url": "https://vexeom.com",
-  "description": "Career-risk intelligence for pilots and aviation firms. A 24-question pilot survey scoring nine pressure indicators, benchmarked against other pilots and tracked over time.",
-  "offers": [
-    {
-      "@type": "Offer",
-      "name": "Atlas",
-      "price": "99.99",
-      "priceCurrency": "GBP",
-      "priceSpecification": {
-        "@type": "UnitPriceSpecification",
-        "billingDuration": "P1M"
-      }
-    }
-  ],
-  "provider": {
-    "@type": "Organization",
-    "name": "Vexeom",
-    "url": "https://vexeom.com",
-    "email": "info@vexeom.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "GB"
-    }
-  }
-}
-</script>
-<link rel="stylesheet" href="site.css"/></head>
-<body>
-  <nav>
-    <div class="nav-inner">
-      <div class="logo"><a href="index.html">VEX<span>E</span>OM</a></div>
-      <div class="nav-tabs">
-        <a href="index.html" class="nav-tab ">HOME</a>
-        <a href="platform.html" class="nav-tab active">PLATFORM</a> <a href="account.html" class="nav-tab">ACCOUNT</a>
-        <a href="intelligence.html" class="nav-tab ">INTELLIGENCE</a>
-        <a href="survey.html" class="nav-tab ">FREE ASSESSMENT</a>
-        <a href="access.html" class="nav-tab ">ACCESS</a>
-        <a href="command.html" class="nav-tab command-tab ">COMMAND</a>
-      </div>
-      <a href="access.html" class="nav-cta">REQUEST ACCESS</a>
-      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
-    </div>
-  </nav>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html">HOME</a>
-    <a href="platform.html">PLATFORM</a> <a href="account.html">ACCOUNT</a>
-    <a href="intelligence.html">INTELLIGENCE</a>
-    <a href="survey.html">FREE ASSESSMENT</a>
-    <a href="access.html">ACCESS</a>
-    <a href="command.html" class="gold">COMMAND</a>
-    <a href="access.html" class="cta-mobile">REQUEST ACCESS</a>
-  </div>
-  <div class="plat-wrap">
-    <div class="plat-header">
-      <div class="plat-eyebrow">VEXEOM &mdash; PLATFORM BRIEF</div>
-      <h1>Spot pilot pressure early,<br/> before it becomes loss.</h1>
-      <p>Every layer of aviation has been systematically digitised and made intelligent &mdash; except one. The human performance layer. Vexeom measures it. Pilots answer a short survey and get a scored, ranked picture of the pressures on their career, compared with other pilots, with written guidance on what to do next.</p>
-    </div>
-    <div class="plat-block">
-      <div class="plat-label">THE CATEGORY</div>
-      <h2>The gap nobody filled.</h2>
-            <p>Aviation has built strong tools at almost every layer &mdash; aircraft systems, air traffic management, flight operations, safety management, and psychometric selection. Every layer except one: <strong>the ongoing human performance sustainability of the pilots and operators on whom every outcome depends.</strong></p>
-      <p>Psychometric screening exists &mdash; but only at selection. It fires once, at the gate, and then never again. What happens between entry and operation &mdash; the financial pressure, the fatigue accumulation, the motivation erosion, the cognitive load trajectory &mdash; is invisible. Vexeom makes it visible.</p>
-      <table class="compare-table">
-        <tr><th>AVIATION LAYER</th><th>INTELLIGENCE INFRASTRUCTURE</th><th>STATUS</th></tr>
-        <tr><td>Aircraft Systems</td><td>ACARS, FOQA, predictive maintenance AI</td><td class="status-solved">SOLVED</td></tr>
-        <tr><td>Air Traffic Management</td><td>SESAR, NextGen, AI conflict detection</td><td class="status-solved">SOLVED</td></tr>
-        <tr><td>Flight Operations</td><td>EFB platforms, route optimisation, fuel analytics</td><td class="status-solved">SOLVED</td></tr>
-        <tr><td>Safety Management</td><td>SMS platforms, ASRS, predictive risk models</td><td class="status-solved">SOLVED</td></tr>
-        <tr><td>Psychometric Screening</td><td>AI-assisted selection tools &mdash; widely used by airlines</td><td class="status-solved">SOLVED AT SELECTION</td></tr>
-        <tr><td><strong>Human Performance Sustainability</strong></td><td>Fatigue, cognitive load, financial resilience, career chain mapping</td><td class="status-gap">THE GAP &mdash; VEXEOM</td></tr>
-      </table>
-    </div>
-    <div class="plat-block plat-block-alt">
-      <div class="plat-label">HOW IT WORKS</div>
-      <h2>Pattern detection. Chain mapping. Scored intelligence.</h2>
-      <p>The pilot completes a 24-question survey covering nine indicators of pressure. These are not wellness prompts &mdash; they are written around the pressures of a pilot career. Each indicator is scored from 0 to 100 using the formula set out in the <a href="methodology.html">methodology</a>.</p>
-      <p>Financial pressure amplifies fatigue risk. Fatigue amplifies cognitive load. Cognitive load suppresses training performance. Pressure rarely stays in one area, which is why Vexeom scores all nine indicators together.</p>
-      <p>Results are scored instantly: every indicator ranked from most to least pressure, compared with other pilots on Vexeom, with written guidance on the highest pressure points and a saved history to show change over time.</p>
-      <p><strong>Every assessment adds to the Vexeom dataset.</strong> Anonymous scores form the benchmark pool that every result is compared against, unless the pilot opts out.</p>
-    </div>
-    <div class="plat-block">
-      <div class="plat-label">CLASSIFICATION</div>
-      <h2>What Vexeom is. What Vexeom is not.</h2>
-      <div class="is-not">
-        <div class="is-col"><div class="is-col-title is">VEXEOM IS</div><div class="is-item">Intelligence infrastructure for human performance in aviation</div><div class="is-item">A scored, data-driven risk assessment framework</div><div class="is-item">A longitudinal tracking system that compounds in value over time</div><div class="is-item">An enterprise intelligence layer for flight schools, airlines, and defence operators</div><div class="is-item">A way to see how pressure spreads across an individual career</div></div>
-        <div class="is-col"><div class="is-col-title not">VEXEOM IS NOT</div><div class="is-item">Medical advice or a clinical assessment</div><div class="is-item">A wellness app or motivational tool</div><div class="is-item">A regulatory assessment or aeromedical substitute</div><div class="is-item">Affiliated with the CAA, FAA, EASA, or any aviation authority</div><div class="is-item">A replacement for professional psychological or financial counsel</div></div>
-      </div>
-    </div>
-    <div class="plat-cta">
-      <div><h3>See the full intelligence framework.</h3><p>Nine indicators, how pressure spreads between them, and how every score is calculated.</p></div>
-      <a href="intelligence.html" class="btn-primary">VIEW INTELLIGENCE FRAMEWORK</a>
-    </div>
-  </div>
-  <footer>
-    <div class="footer-top">
-      <div class="footer-col">
-        <div class="footer-brand-name">VEX<span>E</span>OM</div>
-        <div class="footer-brand-desc">Intelligence infrastructure for the human layer of aviation. Career-risk intelligence for pilots, and for the aviation firms that train and employ them. Spot pressure early, before it becomes loss.</div>
-        <a href="mailto:info@vexeom.com" class="footer-link">info@vexeom.com</a>
-      </div>
-      <div class="footer-col">
-        <div class="footer-col-title">Platform</div>
-        <a href="platform.html" class="footer-link">What Vexeom Is</a>
-        <a href="blog-pilot-dropout.html" class="footer-link">Why Pilots Drop Out</a>
-        <a href="intelligence.html" class="footer-link">Intelligence Framework</a>
-        <a href="survey.html" class="footer-link">Pilot Survey</a>
-      </div>
-      <div class="footer-col">
-        <div class="footer-col-title">Legal</div>
-        <a href="terms.html" class="footer-link">Terms &amp; Conditions</a>
-        <a href="privacy.html" class="footer-link">Privacy Requests</a>
-        <a href="mailto:info@vexeom.com" class="footer-link">Contact</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-bottom-left">&copy; 2026 VEXEOM &mdash; AVIATION CAREER INTELLIGENCE &mdash; ENGLAND &amp; WALES</div>
-      <div class="footer-bottom-right">
-        <a href="terms.html">Terms</a>
-        <a href="mailto:info@vexeom.com">Contact</a>
-        <a href="command.html">Command</a>
-      </div>
-    </div>
-  </footer>
-  <script>function toggleMenu(){var m=document.getElementById("mobileMenu");var h=document.querySelector(".hamburger");m.classList.toggle("open");h.classList.toggle("open");}</script>
-<script src="site.js" defer></script></body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>How Vexeom Works — Vexeom</title><meta name="description" content="Vexeom is a pilot survey that scores nine indicators of pressure, compares each result with other pilots and shows what to act on first."/>
+<link rel="canonical" href="https://vexeom.com/platform.html"/><meta property="og:type" content="website"/><meta property="og:site_name" content="Vexeom"/><meta property="og:url" content="https://vexeom.com/platform.html"/><meta property="og:title" content="How Vexeom Works — Vexeom"/><meta property="og:image" content="https://vexeom.com/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Vexeom: the pressure behind a flying career, measured."/><meta name="twitter:image" content="https://vexeom.com/og-image.png"/><meta property="og:description" content="Vexeom is a pilot survey that scores nine indicators of pressure, compares each result with other pilots and shows what to act on first."/><meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,#050B14,#07121F);color:var(--t);font:17px/1.8 "Space Grotesk",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:80px 5vw 120px}
+a{color:var(--c)}
+.t{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);margin-bottom:16px}
+h1{font-weight:300;font-size:clamp(40px,7vw,78px);line-height:1.04;letter-spacing:-.035em;max-width:920px}
+.lead{color:var(--m);font-size:clamp(18px,2vw,22px);max-width:720px;margin:24px 0 56px}
+.r{display:grid;grid-template-columns:230px 1fr;gap:12px 48px;padding:40px 0;border-top:1px solid var(--b)}
+.r>h2{font:12px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);font-weight:400;margin-top:6px}
+.r h3{font-weight:500;font-size:20px;margin:0 0 8px}
+.r p,.r li{color:#B6C2CF;max-width:700px}.r p{margin-bottom:14px}.r p:last-child{margin-bottom:0}
+.r ul,.r ol{padding-left:20px;margin-bottom:14px}.r li{margin-bottom:6px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1px;background:var(--b);border:1px solid var(--b)}
+.g>div{background:#07121F;padding:22px 24px}.g b{display:block;font-weight:500;font-size:18px}.g small{display:block;font:11px "IBM Plex Mono",monospace;letter-spacing:1px;color:var(--c);margin:4px 0 10px}.g p{font-size:15px;color:#B6C2CF;margin:0}
+.fl{font:13px/1.9 "IBM Plex Mono",monospace;color:var(--m);background:var(--s);border:1px solid var(--b);border-left:2px solid var(--c);padding:14px 18px;margin:8px 0 22px;max-width:700px}.fl b{color:var(--t);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-block;font:12px "IBM Plex Mono",monospace;letter-spacing:2px;padding:15px 24px;background:var(--c);color:#050B14;text-decoration:none}
+.btn.o{background:none;border:1px solid var(--b);color:var(--t)}
+.src{font-size:14px}.src li{color:var(--m)}
+sup a{text-decoration:none;font-size:12px}
+footer{border-top:1px solid var(--b);margin-top:40px;padding-top:28px;font:11px/2 "IBM Plex Mono",monospace;letter-spacing:1.5px;color:var(--m)}footer a{color:var(--m);text-decoration:none;margin-right:18px}footer a:hover{color:var(--c)}
+@media(max-width:760px){.r{grid-template-columns:1fr;gap:8px}}
+</style></head><body><main>
+
+<div class="t">HOW IT WORKS</div><h1>A clear measure of the pressure on pilots.</h1>
+<p class="lead">Vexeom is a pilot survey that scores nine indicators of pressure, compares each result with other pilots and shows what to act on first.</p>
+<div class="r"><h2>01 · THE GAP</h2><div><p>Aviation measures aircraft, routes and safety events in detail, and assesses pilots thoroughly at selection. What follows is measured far less: the cost of training, the roster, the fatigue, the doubt.</p><p>Duty and rest are regulated<sup><a href="#s1">[1]</a></sup>, and commercial air transport operators must give pilots access to a support programme<sup><a href="#s2">[2]</a></sup>. What is usually missing is a private, consistent measure a pilot can take for themselves, and track over time.</p></div></div>
+<div class="r"><h2>02 · THE SURVEY</h2><div><h3>Answer</h3><p>24 statements about the past month, rated from never to always. About five minutes. A free four-question snapshot is also available.</p><h3>Score</h3><p>Each of the nine indicators is scored from 0 to 100 by a fixed formula, set out in full in the <a href="methodology.html">methodology</a>. The same answers always give the same scores.</p><h3>Act</h3><p>Indicators are ranked by pressure and compared with other pilots on Vexeom, with written guidance on up to three of the highest. Members can save results and see how they change.</p></div></div>
+<div class="r"><h2>03 · FOR FIRMS</h2><div><p>Flight schools and airlines can cover their pilots with an organisation code and see anonymous averages for groups of ten or more. Individuals are never shown. <a href="command.html">Command for organisations</a>.</p></div></div>
+<div class="r"><h2>04 · WHAT IT IS NOT</h2><div><ul><li>Not a medical, psychological or aeromedical assessment, and it does not determine fitness to fly.</li><li>Not a fatigue risk management system, and it meets no regulatory obligation.</li><li>Not affiliated with the CAA, EASA, FAA or any aviation authority.</li><li>Not a replacement for professional advice.</li></ul></div></div>
+<div class="r"><h2>START</h2><div><div class="cta"><a class="btn" href="survey.html">TAKE THE FREE SNAPSHOT</a><a class="btn o" href="access.html">VIEW MEMBERSHIP</a></div></div></div>
+<div class="r"><h2>SOURCES</h2><div><ol class="src"><li id="s1">Commission Regulation (EU) No 83/2014, flight time limitations and rest requirements (UK retained version). <a href="https://www.legislation.gov.uk/eur/2014/83/contents" target="_blank" rel="noopener">legislation.gov.uk/eur/2014/83/contents</a></li><li id="s2">Commission Regulation (EU) 2018/1042, including the pilot support programme requirement (CAT.GEN.MPA.215). <a href="https://www.easa.europa.eu/en/document-library/regulations/commission-regulation-eu-20181042" target="_blank" rel="noopener">easa.europa.eu/en/document-library/regulations/commission-regulation-eu-20181042</a></li></ol></div></div>
+<footer>© 2026 VEXEOM &nbsp;·&nbsp; <a href="methodology.html">METHODOLOGY</a><a href="privacy.html">PRIVACY</a><a href="terms.html">TERMS</a><a href="mailto:info@vexeom.com">INFO@VEXEOM.COM</a></footer>
+</main><link rel="stylesheet" href="site.css"/><script src="site.js" defer></script></body></html>

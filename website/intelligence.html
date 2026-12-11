@@ -1,160 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
-  <link rel="shortcut icon" href="favicon.svg"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Intelligence Framework — Vexeom</title>
-  <meta name="description" content="The nine indicators Vexeom scores, how pressure spreads between them, and how results are tracked over time." />
-  <meta name="robots" content="index, follow" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Vexeom" />
-  <meta property="og:title" content="Vexeom Intelligence Framework — Nine Indicators" />
-  <meta property="og:description" content="Nine indicators of pilot pressure, scored from your own answers and read together." />
-  <meta property="og:url" content="https://vexeom.com/intelligence.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Vexeom Intelligence Framework — Nine Indicators" />
-  <meta name="twitter:description" content="Nine indicators of pilot pressure, scored from your own answers and read together." />
-  <link rel="canonical" href="https://vexeom.com/intelligence.html" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
-  <style>
-    .intel-wrap{max-width:900px;margin:0 auto;padding:120px 40px 120px;position:relative;z-index:1}
-    .intel-header{border:1px solid var(--border);padding:56px;margin-bottom:2px;position:relative;overflow:hidden}
-    .intel-header::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
-    .intel-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.25em;color:var(--accent);margin-bottom:16px}
-    .intel-header h1{font-size:clamp(24px,3.5vw,38px);font-weight:600;letter-spacing:-.02em;margin-bottom:16px}
-    .intel-header p{font-size:15px;color:var(--muted);line-height:1.75;max-width:620px;margin:0}
-    .intel-block{border:1px solid var(--border);border-top:none;padding:48px 56px}
-    .intel-block-alt{background:var(--bg-surface)}
-    .intel-block-label{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--accent);margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border)}
-    .intel-block h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin-bottom:20px}
-    .ind-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin-top:8px}
-    .ind-card{background:var(--bg-surface);padding:24px 28px}
-    .ind-card-num{font-family:var(--mono);font-size:10px;color:var(--accent);margin-bottom:6px;letter-spacing:.1em}
-    .ind-card-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px}
-    .ind-card-sub{font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:12px}
-    .ind-card-body{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:10px}
-    .ind-card-chain{font-family:var(--mono);font-size:10px;color:#2BC4E8;letter-spacing:.05em}
-    .chain-lib-item{border:1px solid var(--border);border-top:none;padding:28px 32px}
-    .chain-lib-item:first-child{border-top:1px solid var(--border)}
-    .chain-lib-num{font-family:var(--mono);font-size:10px;color:#2BC4E8;letter-spacing:.15em;margin-bottom:8px}
-    .chain-lib-title{font-size:15px;font-weight:600;color:var(--text);margin-bottom:12px}
-    .chain-lib-flow{font-family:var(--mono);font-size:11px;color:#4A6A8A;line-height:2.2}
-    .chain-lib-flow .r{color:#2BC4E8}
-    .chain-lib-flow .o{color:#2BC4E8}
-    .intel-cta{border:1px solid var(--border);border-top:none;padding:36px 56px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:rgba(43,196,232,.04)}
-    .intel-cta h3{font-size:17px;font-weight:600;margin-bottom:4px}
-    .intel-cta p{font-size:13px;color:var(--muted);font-family:var(--mono);margin:0}
-    @media(max-width:768px){.intel-wrap{padding:90px 20px 80px}.intel-header{padding:28px 24px}.intel-block{padding:28px 24px}.ind-grid{grid-template-columns:1fr}.intel-cta{padding:24px;flex-direction:column;align-items:flex-start}}
-  </style>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Vexeom",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web",
-  "url": "https://vexeom.com",
-  "description": "Career-risk intelligence for pilots and aviation firms. A 24-question pilot survey scoring nine pressure indicators, benchmarked against other pilots and tracked over time.",
-  "offers": [
-    {
-      "@type": "Offer",
-      "name": "Atlas",
-      "price": "99.99",
-      "priceCurrency": "GBP",
-      "priceSpecification": {
-        "@type": "UnitPriceSpecification",
-        "billingDuration": "P1M"
-      }
-    }
-  ],
-  "provider": {
-    "@type": "Organization",
-    "name": "Vexeom",
-    "url": "https://vexeom.com",
-    "email": "info@vexeom.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "GB"
-    }
-  }
-}
-</script>
-<link rel="stylesheet" href="site.css"/></head>
-<body>
-  <nav>
-    <div class="nav-inner">
-      <div class="logo"><a href="index.html">VEX<span>E</span>OM</a></div>
-      <div class="nav-tabs">
-        <a href="index.html" class="nav-tab">HOME</a>
-        <a href="platform.html" class="nav-tab">PLATFORM</a> <a href="account.html" class="nav-tab">ACCOUNT</a>
-        <a href="intelligence.html" class="nav-tab active">INTELLIGENCE</a>
-        <a href="survey.html" class="nav-tab">FREE ASSESSMENT</a>
-        <a href="access.html" class="nav-tab">ACCESS</a>
-        <a href="command.html" class="nav-tab command-tab">COMMAND</a>
-      </div>
-      <a href="access.html" class="nav-cta">REQUEST ACCESS</a>
-      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
-    </div>
-  </nav>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="index.html">HOME</a>
-    <a href="platform.html">PLATFORM</a> <a href="account.html">ACCOUNT</a>
-    <a href="intelligence.html">INTELLIGENCE</a>
-    <a href="survey.html">FREE ASSESSMENT</a>
-    <a href="access.html">ACCESS</a>
-    <a href="command.html" class="gold">COMMAND</a>
-    <a href="access.html" class="cta-mobile">REQUEST ACCESS</a>
-  </div>
-  <div class="intel-wrap">
-    <div class="intel-header">
-      <div class="intel-eyebrow">VEXEOM — INTELLIGENCE FRAMEWORK</div>
-      <h1>Nine indicators.<br/> One clear picture.</h1>
-      <p>The full pilot survey scores nine indicators of pressure from your own answers. Pressure in one area rarely stays there, so your result shows where it sits now and where it may spread. See the <a href="methodology.html">methodology</a> for exactly how scores are calculated.</p>
-    </div>
-    <div class="intel-block">
-      <div class="intel-block-label">THE NINE INDICATORS</div>
-      <h2>What Vexeom measures.</h2>
-      <div class="ind-grid">
-        <div class="ind-card"><div class="ind-card-num">01</div><div class="ind-card-title">Fatigue and sleep</div><div class="ind-card-sub">Whether rest keeps pace with the roster</div><div class="ind-card-body">Fatigue is a recognised safety risk. This indicator asks how often tiredness, broken sleep and short rest have affected you over the past month.</div><div class="ind-card-chain">→ Workload, Work-life balance, Morale and purpose</div></div>
-        <div class="ind-card"><div class="ind-card-num">02</div><div class="ind-card-title">Workload</div><div class="ind-card-sub">What is asked, and the time to do it well</div><div class="ind-card-body">Whether the demands of flying, study and duty leave enough time to do the job well.</div><div class="ind-card-chain">→ Fatigue and sleep, Work-life balance, Speaking up safely</div></div>
-        <div class="ind-card"><div class="ind-card-num">03</div><div class="ind-card-title">Financial pressure</div><div class="ind-card-sub">Money worries and cost strain</div><div class="ind-card-body">UK integrated ATPL programmes can cost well over £100,000, and costs continue after training. This indicator asks how often money has weighed on you.</div><div class="ind-card-chain">→ Fatigue and sleep, Job security, Intent to stay</div></div>
-        <div class="ind-card"><div class="ind-card-num">04</div><div class="ind-card-title">Job security</div><div class="ind-card-sub">Confidence in your place in the industry</div><div class="ind-card-body">How settled you feel in your role and your future in the industry.</div><div class="ind-card-chain">→ Financial pressure, Morale and purpose, Intent to stay</div></div>
-        <div class="ind-card"><div class="ind-card-num">05</div><div class="ind-card-title">Morale and purpose</div><div class="ind-card-sub">Motivation and meaning in the work</div><div class="ind-card-body">Whether the work still feels worthwhile. Morale rarely drops overnight. It usually erodes alongside other pressures.</div><div class="ind-card-chain">→ Intent to stay, Workload, Work-life balance</div></div>
-        <div class="ind-card"><div class="ind-card-num">06</div><div class="ind-card-title">Speaking up safely</div><div class="ind-card-sub">Freedom to raise concerns without blame</div><div class="ind-card-body">Whether you feel able to raise fatigue, safety or workload concerns without fear of blame.</div><div class="ind-card-chain">→ Workload, Morale and purpose, Job security</div></div>
-        <div class="ind-card"><div class="ind-card-num">07</div><div class="ind-card-title">Work-life balance</div><div class="ind-card-sub">Room for a life outside the schedule</div><div class="ind-card-body">Whether rosters and training leave room for home, relationships and rest.</div><div class="ind-card-chain">→ Fatigue and sleep, Morale and purpose, Intent to stay</div></div>
-        <div class="ind-card"><div class="ind-card-num">08</div><div class="ind-card-title">Intent to stay</div><div class="ind-card-sub">How seriously you are weighing leaving</div><div class="ind-card-body">How often you have thought about leaving your training, your employer or the profession.</div><div class="ind-card-chain">→ Morale and purpose, Financial pressure, Job security</div></div>
-        <div class="ind-card"><div class="ind-card-num">09</div><div class="ind-card-title">Pilot-specific pressure</div><div class="ind-card-sub">Training cost, rosters, checks, progression, support</div><div class="ind-card-body">Eight statements on pressures particular to a pilot career, from checks and progression to the support around you.</div><div class="ind-card-chain">→ All indicators</div></div>
-      </div>
-    </div>
-    <div class="intel-block intel-block-alt">
-      <div class="intel-block-label">COMMON PATTERNS</div>
-      <h2>How pressure spreads.</h2>
-      <div class="chain-lib-item"><div class="chain-lib-num">PATTERN 01 — MONEY TO FATIGUE</div><div class="chain-lib-title">Financial strain pushes rest aside.</div><div class="chain-lib-flow"><span class="r">Financial pressure</span> → Extra hours → Fatigue and sleep → Morale and purpose → <span class="o">Intent to stay</span></div></div>
-      <div class="chain-lib-item"><div class="chain-lib-num">PATTERN 02 — BURNOUT</div><div class="chain-lib-title">The slow decline that looks like dedication until it is not.</div><div class="chain-lib-flow"><span class="r">Workload</span> → Fatigue and sleep → Work-life balance → Morale and purpose → <span class="o">Intent to stay</span></div></div>
-      <div class="chain-lib-item"><div class="chain-lib-num">PATTERN 03 — SILENCE</div><div class="chain-lib-title">Concerns that go unraised do not go away.</div><div class="chain-lib-flow"><span class="r">Job security</span> → Speaking up safely → Workload → <span class="o">Morale and purpose</span></div></div>
-      <div class="chain-lib-item"><div class="chain-lib-num">PATTERN 04 — LIFE OUTSIDE</div><div class="chain-lib-title">Strain at home that builds quietly.</div><div class="chain-lib-flow"><span class="r">Work-life balance</span> → Fatigue and sleep → Morale and purpose → <span class="o">Intent to stay</span></div></div>
-      <p style="margin-top:24px;opacity:.75">Illustrative patterns, not predictions. Your own result shows which indicators are under the most pressure.</p>
-    </div>
-    <div class="intel-cta">
-      <div><h3>See where you stand.</h3><p>4 questions. About a minute. Instant score. Free.</p></div>
-      <a href="survey.html" class="btn-primary">TAKE THE FREE SNAPSHOT</a>
-    </div>
-  </div>
-  <footer>
-    <div class="footer-top">
-      <div class="footer-col"><div class="footer-brand-name">VEX<span>E</span>OM</div><div class="footer-brand-desc">Intelligence infrastructure for the human layer of aviation. Career-risk intelligence for pilots, and for the aviation firms that train and employ them. Spot pressure early, before it becomes loss.</div><a href="mailto:info@vexeom.com" class="footer-link">info@vexeom.com</a></div>
-      <div class="footer-col"><div class="footer-col-title">Platform</div><a href="platform.html" class="footer-link">What Vexeom Is</a>
-        <a href="blog-pilot-dropout.html" class="footer-link">Why Pilots Drop Out</a><a href="intelligence.html" class="footer-link">Intelligence Framework</a><a href="survey.html" class="footer-link">Pilot Survey</a></div>
-      <div class="footer-col"><div class="footer-col-title">Legal</div><a href="terms.html" class="footer-link">Terms &amp; Conditions</a><a href="privacy.html" class="footer-link">Privacy Requests</a><a href="mailto:info@vexeom.com" class="footer-link">Contact</a></div>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-bottom-left">© 2026 VEXEOM — AVIATION CAREER INTELLIGENCE — ENGLAND &amp; WALES</div>
-      <div class="footer-bottom-right"><a href="terms.html">Terms</a><a href="mailto:info@vexeom.com">Contact</a><a href="command.html">Command</a></div>
-    </div>
-  </footer>
-  <script>function toggleMenu(){var m=document.getElementById("mobileMenu");var h=document.querySelector(".hamburger");m.classList.toggle("open");h.classList.toggle("open");}</script>
-<script src="site.js" defer></script></body>
-</html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>The Nine Indicators — Vexeom</title><meta name="description" content="The nine indicators of pressure the Vexeom pilot survey scores, and how pressure in one area tends to spread to others."/>
+<link rel="canonical" href="https://vexeom.com/intelligence.html"/><meta property="og:type" content="website"/><meta property="og:site_name" content="Vexeom"/><meta property="og:url" content="https://vexeom.com/intelligence.html"/><meta property="og:title" content="The Nine Indicators — Vexeom"/><meta property="og:image" content="https://vexeom.com/og-image.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Vexeom: the pressure behind a flying career, measured."/><meta name="twitter:image" content="https://vexeom.com/og-image.png"/><meta property="og:description" content="The nine indicators of pressure the Vexeom pilot survey scores, and how pressure in one area tends to spread to others."/><meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,#050B14,#07121F);color:var(--t);font:17px/1.8 "Space Grotesk",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:80px 5vw 120px}
+a{color:var(--c)}
+.t{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);margin-bottom:16px}
+h1{font-weight:300;font-size:clamp(40px,7vw,78px);line-height:1.04;letter-spacing:-.035em;max-width:920px}
+.lead{color:var(--m);font-size:clamp(18px,2vw,22px);max-width:720px;margin:24px 0 56px}
+.r{display:grid;grid-template-columns:230px 1fr;gap:12px 48px;padding:40px 0;border-top:1px solid var(--b)}
+.r>h2{font:12px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);font-weight:400;margin-top:6px}
+.r h3{font-weight:500;font-size:20px;margin:0 0 8px}
+.r p,.r li{color:#B6C2CF;max-width:700px}.r p{margin-bottom:14px}.r p:last-child{margin-bottom:0}
+.r ul,.r ol{padding-left:20px;margin-bottom:14px}.r li{margin-bottom:6px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1px;background:var(--b);border:1px solid var(--b)}
+.g>div{background:#07121F;padding:22px 24px}.g b{display:block;font-weight:500;font-size:18px}.g small{display:block;font:11px "IBM Plex Mono",monospace;letter-spacing:1px;color:var(--c);margin:4px 0 10px}.g p{font-size:15px;color:#B6C2CF;margin:0}
+.fl{font:13px/1.9 "IBM Plex Mono",monospace;color:var(--m);background:var(--s);border:1px solid var(--b);border-left:2px solid var(--c);padding:14px 18px;margin:8px 0 22px;max-width:700px}.fl b{color:var(--t);font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn{display:inline-block;font:12px "IBM Plex Mono",monospace;letter-spacing:2px;padding:15px 24px;background:var(--c);color:#050B14;text-decoration:none}
+.btn.o{background:none;border:1px solid var(--b);color:var(--t)}
+.src{font-size:14px}.src li{color:var(--m)}
+sup a{text-decoration:none;font-size:12px}
+footer{border-top:1px solid var(--b);margin-top:40px;padding-top:28px;font:11px/2 "IBM Plex Mono",monospace;letter-spacing:1.5px;color:var(--m)}footer a{color:var(--m);text-decoration:none;margin-right:18px}footer a:hover{color:var(--c)}
+@media(max-width:760px){.r{grid-template-columns:1fr;gap:8px}}
+</style></head><body><main>
+
+<div class="t">THE NINE INDICATORS</div><h1>What Vexeom measures.</h1>
+<p class="lead">The full pilot survey scores nine indicators of pressure from your own answers. Each is scored from 0 to 100 and ranked, so you can see where pressure sits and what to act on first.</p>
+<div class="g"><div><small>01</small><b>Fatigue and sleep</b><small>WHETHER REST KEEPS PACE WITH THE ROSTER</small><p>Tiredness, broken sleep and short rest. Fatigue is a recognised safety risk, which is why duty and rest are regulated<sup><a href="#s1">[1]</a></sup>.</p></div><div><small>02</small><b>Workload</b><small>WHAT IS ASKED, AND THE TIME TO DO IT WELL</small><p>Whether the demands of flying, study and duty leave enough time to do the job to the standard you expect.</p></div><div><small>03</small><b>Financial pressure</b><small>MONEY WORRIES AND COST STRAIN</small><p>How often money has weighed on sleep, focus or decisions. UK integrated ATPL courses can cost well over £100,000<sup><a href="#s2">[2]</a></sup>.</p></div><div><small>04</small><b>Job security</b><small>CONFIDENCE IN YOUR PLACE IN THE INDUSTRY</small><p>How settled you feel about your role, contract and progression over the coming year.</p></div><div><small>05</small><b>Morale and purpose</b><small>MOTIVATION AND MEANING IN THE WORK</small><p>Whether the work still feels worthwhile. Morale rarely drops overnight; it tends to erode alongside other pressures.</p></div><div><small>06</small><b>Speaking up safely</b><small>FREEDOM TO RAISE CONCERNS WITHOUT BLAME</small><p>Whether you feel able to report an error or concern without negative consequences. Confidential routes such as CHIRP exist for this reason<sup><a href="#s3">[3]</a></sup>.</p></div><div><small>07</small><b>Work-life balance</b><small>ROOM FOR A LIFE OUTSIDE THE SCHEDULE</small><p>Whether rosters and training leave time to recover and to be present for the people and commitments that matter.</p></div><div><small>08</small><b>Intent to stay</b><small>HOW SERIOUSLY YOU ARE WEIGHING LEAVING</small><p>How often you have considered leaving your training, your employer or the profession.</p></div><div><small>09</small><b>Pilot-specific pressure</b><small>COST, ROSTERS, CHECKS, PROGRESSION, SUPPORT</small><p>Eight statements on pressures particular to a pilot career, from checks and licence renewals to the support around you.</p></div></div>
+<div class="r"><h2>HOW PRESSURE SPREADS</h2><div><p>Pressure rarely stays in one area. These are common patterns, shown for illustration rather than as predictions. Your own result shows which indicators are under the most pressure.</p><div class="fl"><b>Money to fatigue</b><br/>Financial pressure → extra hours → Fatigue and sleep → Morale and purpose → Intent to stay</div><div class="fl"><b>Burnout</b><br/>Workload → Fatigue and sleep → Work-life balance → Morale and purpose → Intent to stay</div><div class="fl"><b>Silence</b><br/>Job security → Speaking up safely → Workload → Morale and purpose</div><div class="fl"><b>Life outside</b><br/>Work-life balance → Fatigue and sleep → Morale and purpose → Intent to stay</div></div></div>
+<div class="r"><h2>HOW SCORES WORK</h2><div><p>Each indicator is the average of its ratings, converted to a 0 to 100 scale by a fixed formula. Full detail is in the <a href="methodology.html">methodology</a>.</p><div class="cta"><a class="btn" href="survey.html">TAKE THE FREE SNAPSHOT</a><a class="btn o" href="access.html">VIEW MEMBERSHIP</a></div></div></div>
+<div class="r"><h2>SOURCES</h2><div><ol class="src"><li id="s1">Commission Regulation (EU) No 83/2014, flight time limitations and rest requirements (UK retained version). <a href="https://www.legislation.gov.uk/eur/2014/83/contents" target="_blank" rel="noopener">legislation.gov.uk/eur/2014/83/contents</a></li><li id="s2">Skyborne Airline Academy, UK Integrated ATPL course: £124,950 including accommodation. <a href="https://skyborne.com/uk/integrated-atpl-course/" target="_blank" rel="noopener">skyborne.com/uk/integrated-atpl-course</a></li><li id="s3">UK Civil Aviation Authority, What is CHIRP (Confidential Human Factors Incident Reporting Programme). <a href="https://www.caa.co.uk/safety-initiatives-and-resources/working-with-industry/chirp/what-is-chirp/" target="_blank" rel="noopener">caa.co.uk/safety-initiatives-and-resources/working-with-industry/chirp/what-is-chirp</a></li></ol></div></div>
+<footer>© 2026 VEXEOM &nbsp;·&nbsp; <a href="methodology.html">METHODOLOGY</a><a href="privacy.html">PRIVACY</a><a href="terms.html">TERMS</a><a href="mailto:info@vexeom.com">INFO@VEXEOM.COM</a></footer>
+</main><link rel="stylesheet" href="site.css"/><script src="site.js" defer></script></body></html>
