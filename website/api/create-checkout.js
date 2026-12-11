@@ -7,15 +7,16 @@ const PLANS = {
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const { tier, embedded } = req.body || {};
+  const { tier, embedded, consent } = req.body || {};
   const plan = PLANS[tier];
   if (!plan) return res.status(400).json({ error: 'Invalid tier' });
+  if (consent !== true) return res.status(400).json({ error: 'Please confirm immediate access' });
   try {
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
     const base = ['https://vexeom.com', 'https://www.vexeom.com'].includes(req.headers.origin) ? req.headers.origin : 'https://vexeom.com';
     const recurring = plan.mode === 'subscription';
     const common = {
-      mode: plan.mode, metadata: { tier }, billing_address_collection: 'auto', allow_promotion_codes: true,
+      mode: plan.mode, metadata: { tier, immediate_access_consent: 'yes', consent_at: new Date().toISOString() }, billing_address_collection: 'auto', allow_promotion_codes: true,
       line_items: [{ quantity: 1, price_data: { currency: 'gbp', unit_amount: plan.amount, ...(recurring ? { recurring: { interval: 'month' } } : {}), product_data: { name: plan.name, description: plan.description } } }],
       ...(recurring ? {} : { customer_creation: 'always', invoice_creation: { enabled: true } }),
       custom_text: { submit: { message: recurring

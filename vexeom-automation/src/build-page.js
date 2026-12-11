@@ -127,7 +127,7 @@ const body = `<div class="intel-wrap">
       <p>${esc(brief.intro)}</p>
       ${bottom}
       ${chips}${sectionsHtml}
-      <p class="brief-note">Method: stories are selected and summarised by AI from published reporting by ${esc(FEEDS.map((f) => f.name).join(", "))}. Each item links to the original report, which remains the authoritative source. This brief is general information, not career, legal or investment advice.</p>
+      <p class="brief-note">Method: stories are summarised from published reporting by ${esc(FEEDS.map((f) => f.name).join(", "))}. Each item links to the original report, which remains the authoritative source. This brief is general information, not career, legal or investment advice.</p>
     </div>
     <div class="intel-block intel-block-alt">
       <h2>${esc(HERO.closing.title)}</h2>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Get Started — Vexeom</title>
+<title>Daily Aviation Brief — Vexeom</title><meta name="description" content="Get the Vexeom daily brief: aviation, aerospace and defence news each morning, with context for pilot careers. Free, unsubscribe any time."/>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
@@ -19,14 +19,14 @@ button.go{background:#050B14;color:#fff;border:0;font:inherit;font-size:14px;let
 #m{margin-top:18px;font-size:15px}
 </style></head><body>
 <div class="w">
-<div class="top"><h1>Get Started</h1><p>Interested in solving your career-risk problems with Vexeom intelligence?</p></div>
+<div class="top"><h1>Get the daily brief</h1><p>Aviation, aerospace and defence news each morning, with context for pilot careers. Free.</p></div>
 <form id="fm" novalidate>
 <label class="f"><span>First name <i>*</i></span><input id="fn" autocomplete="given-name"/></label>
-<label class="f"><span>Last name <i>*</i></span><input id="ln" autocomplete="family-name"/></label>
-<label class="f"><span>Business email address <i>*</i></span><input id="em" type="email" autocomplete="email"/></label>
+<label class="f"><span>Last name</span><input id="ln" autocomplete="family-name"/></label>
+<label class="f"><span>Email address <i>*</i></span><input id="em" type="email" autocomplete="email"/></label>
 <label class="f"><span>Phone number</span><input id="ph" type="tel" autocomplete="tel"/></label>
-<label class="f"><span>Job title <i>*</i></span><input id="jt" autocomplete="organization-title"/></label>
-<label class="f"><span>Company / institution <i>*</i></span><input id="co" autocomplete="organization"/></label>
+<label class="f"><span>Job title</span><input id="jt" autocomplete="organization-title"/></label>
+<label class="f"><span>Company / institution</span><input id="co" autocomplete="organization"/></label>
 <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true"/>
 <label class="c"><input type="checkbox" id="cs"/><span>I agree to receive daily emails from Vexeom. I can unsubscribe at any time using the link in every email.</span></label>
 <button class="go" type="submit" id="sb">SUBSCRIBE</button><div id="m" role="status"></div>
@@ -34,7 +34,7 @@ button.go{background:#050B14;color:#fff;border:0;font:inherit;font-size:14px;let
 <link rel="stylesheet" href="site.css"/><script src="site.js" defer></script>
 <script>
 document.getElementById("fm").onsubmit=function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim();},m=document.getElementById("m");
-if(!g("fn")||!g("ln")||!g("jt")||!g("co")||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g("em"))){m.textContent="Please complete the required fields with a valid email.";return;}
+if(!g("fn")||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g("em"))){m.textContent="Please complete the required fields with a valid email.";return;}
 if(!document.getElementById("cs").checked){m.textContent="Please tick the consent box.";return;}
 document.getElementById("sb").disabled=true;
 fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({first_name:g("fn"),last_name:g("ln"),email:g("em"),phone:g("ph"),job_title:g("jt"),company:g("co"),website:g("hp"),consent:true,source:"get-started"})}).then(function(r){return r.json().then(function(j){return[r.ok,j];});}).then(function(a){if(a[0]){document.getElementById("fm").innerHTML='<h1 style="font-size:44px">Thank you.</h1><p style="margin-top:12px;font-size:20px;font-weight:300">You are subscribed. Check your inbox.</p>';}else{document.getElementById("sb").disabled=false;m.textContent=a[1].error||"Something went wrong.";}}).catch(function(){document.getElementById("sb").disabled=false;m.textContent="Something went wrong.";});};

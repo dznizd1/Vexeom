@@ -7,10 +7,10 @@ export const HERO = {
   points: [
     { title: "Industry conditions change faster than career plans.", body: "Hiring cycles, fleet decisions, training requirements and safety findings shift continuously. Each can alter the cost, duration or stability of an aviation career." },
     { title: "Reporting describes events, not individual exposure.", body: "News establishes what has happened. It does not establish how a development bears on a particular candidate's finances, fatigue, stress load or training readiness." },
-    { title: "Vexeom links external developments to measurable indicators.", body: "The platform scores ten career-risk indicators and tracks them over time. The daily brief identifies which of those indicators current developments may affect." }
+    { title: "Vexeom links external developments to measurable indicators.", body: "The platform scores nine career-risk indicators and tracks them over time. The daily brief identifies which of those indicators current developments may affect." }
   ],
-  ctaPrimary: { text: "Start the free assessment", href: "assessment.html" },
-  ctaSecondary: { text: "Review the ten indicators", href: "intelligence.html" },
+  ctaPrimary: { text: "Start the free assessment", href: "survey.html" },
+  ctaSecondary: { text: "Review the nine indicators", href: "intelligence.html" },
   closing: {
     title: "From industry developments to individual exposure.",
     body: "The brief describes what is changing across the industry. The assessment identifies where an individual profile is most exposed. It consists of four questions and is free of charge."

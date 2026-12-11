@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Secure Checkout — Vexeom</title>
+<title>Secure Checkout — Vexeom</title><meta name="robots" content="noindex"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
@@ -35,15 +35,15 @@ li::before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;bor
     <div class="price"><span id="tprice"></span><small id="tper"></small></div>
     <p class="who" id="twho"></p>
     <ul id="tfeat"></ul>
-    <p class="note">BILLED MONTHLY IN GBP · PAYMENTS PROCESSED SECURELY BY STRIPE · CARD DETAILS NEVER TOUCH VEXEOM SERVERS</p>
+    <p class="note" id="tnote">BILLED MONTHLY IN GBP · PAYMENTS PROCESSED SECURELY BY STRIPE · CARD DETAILS NEVER TOUCH VEXEOM SERVERS</p>
   </section>
-  <section class="panel"><div id="checkout"></div><div id="err">Checkout is temporarily unavailable. Please try again shortly or contact info@vexeom.com.</div></section>
+  <section class="panel"><label id="consent" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:20px;color:var(--muted);font-size:14px;line-height:1.5;cursor:pointer"><input type="checkbox" id="agree" style="margin-top:4px;accent-color:var(--cyan)"/><span>I ask Vexeom to start my membership immediately and understand that my 14-day right to cancel ends once access begins. I agree to the <a href="terms.html" style="color:var(--cyan)">Terms</a>.</span></label><div id="checkout"></div><div id="err">Checkout is temporarily unavailable. Please try again shortly or contact info@vexeom.com.</div></section>
 </main>
 <script src="https://js.stripe.com/v3/"></script>
 <script>
 (function(){
   var PK="pk_live_51TktiCJIAO3tY6L9YeKHCvZZ80cYXErBjLQ5CnH9uSK8Klhy2eicm8QQ3e4MDLRzMAjT8y3LBlpwtHdtTCLx45bB00RgYNLaEU";
-  var T={citadel:{name:"CITADEL",price:"£329.99",per:" once",who:"One payment. Permanent member access. Just over three months of Atlas.",f:["Everything in Atlas, permanently","No monthly charge, ever","Downloadable PDF report of every result","Priority email support"]},
+  var T={citadel:{note:"ONE-TIME PAYMENT IN GBP · PAYMENTS PROCESSED SECURELY BY STRIPE · CARD DETAILS NEVER TOUCH VEXEOM SERVERS",name:"CITADEL",price:"£329.99",per:" once",who:"One payment. Permanent member access. Just over three months of Atlas.",f:["Everything in Atlas, permanently","No monthly charge, ever","Downloadable PDF report of every result","Priority email support"]},
     atlas:{name:"ATLAS",per:" / month",price:"£99.99",who:"For pilots who want to track pressure over time",f:["Full 24-question survey, all nine indicators","Benchmark against other pilots","Written guidance on your top pressure points","History and trend of every saved result","Retake as often as you like","Cancel any time from your account"]}
   };
   var tier=new URLSearchParams(location.search).get("tier");
@@ -52,12 +52,15 @@ li::before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;bor
   document.title=t.name+" — Secure Checkout — Vexeom";
   document.getElementById("tname").textContent=t.name;
   document.getElementById("tprice").textContent=t.price;document.getElementById("tper").textContent=t.per||"";
-  document.getElementById("twho").textContent=t.who;
+  document.getElementById("twho").textContent=t.who;if(t.note)document.getElementById("tnote").textContent=t.note;
   var ul=document.getElementById("tfeat");
   t.f.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});
   function fail(){document.getElementById("err").style.display="block";}
   if(PK.indexOf("REPLACE_ME")>-1){fail();return;}
-  fetch("/api/create-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tier:tier,embedded:true})})
+  var agree=document.getElementById("agree"),started=false;
+  agree.addEventListener("change",function(){if(!agree.checked||started)return;started=true;agree.disabled=true;start();});
+  function start(){
+  fetch("/api/create-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tier:tier,embedded:true,consent:true})})
     .then(function(r){return r.json();})
     .then(function(d){
       if(!d.clientSecret)throw new Error("no secret");
@@ -65,6 +68,7 @@ li::before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;bor
     })
     .then(function(c){c.mount("#checkout");})
     .catch(function(e){console.error(e);fail();});
+  }
 })();
 </script>
 <script src="site.js" defer></script></body></html>
