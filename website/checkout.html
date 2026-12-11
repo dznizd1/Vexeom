@@ -37,7 +37,7 @@ li::before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;bor
     <ul id="tfeat"></ul>
     <p class="note" id="tnote">BILLED MONTHLY IN GBP · PAYMENTS PROCESSED SECURELY BY STRIPE · CARD DETAILS NEVER TOUCH VEXEOM SERVERS</p>
   </section>
-  <section class="panel"><label id="consent" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:20px;color:#334155;font-size:14px;line-height:1.5;cursor:pointer"><input type="checkbox" id="agree" style="margin-top:4px;accent-color:var(--cyan)"/><span>I ask Vexeom to start my membership immediately and understand that my 14-day right to cancel ends once access begins. I agree to the <a href="terms.html" style="color:var(--cyan)">Terms</a>.</span></label><div id="checkout"></div><div id="err">Checkout is temporarily unavailable. Please try again shortly or contact info@vexeom.com.</div></section>
+  <section class="panel"><label id="consent" style="display:flex;gap:12px;align-items:flex-start;margin-bottom:20px;color:#334155;font-size:14px;line-height:1.5;cursor:pointer"><input type="checkbox" id="agree" style="margin-top:4px;accent-color:var(--cyan)"/><span>I ask Vexeom to start my membership immediately and understand that my 14-day right to cancel ends once access begins. I agree to the <a href="terms.html" style="color:var(--cyan)">Terms</a>.</span></label><div id="wrap" style="position:relative"><div id="checkout" inert></div><div id="lock" style="position:absolute;inset:0;background:rgba(255,255,255,.55);cursor:not-allowed;display:flex;justify-content:center;padding-top:14px"><span style="font-size:13px;color:#334155;background:#fff;border:1px solid #CBD5E1;padding:6px 12px;height:max-content">Tick the box above to continue to payment</span></div></div><div id="err">Checkout is temporarily unavailable. Please try again shortly or contact info@vexeom.com.</div></section>
 </main>
 <script src="https://js.stripe.com/v3/"></script>
 <script>
@@ -57,18 +57,23 @@ li::before{content:"";position:absolute;left:0;top:21px;width:8px;height:8px;bor
   t.f.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});
   function fail(){document.getElementById("err").style.display="block";}
   if(PK.indexOf("REPLACE_ME")>-1){fail();return;}
-  var agree=document.getElementById("agree"),started=false;
-  agree.addEventListener("change",function(){if(!agree.checked||started)return;started=true;agree.disabled=true;start();});
-  function start(){
-  fetch("/api/create-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tier:tier,embedded:true,consent:true})})
+  var agree=document.getElementById("agree"),box=document.getElementById("checkout"),lock=document.getElementById("lock"),sid=null,recorded=false;
+  function setLock(on){lock.style.display=on?"flex":"none";if(on)box.setAttribute("inert","");else box.removeAttribute("inert");}
+  agree.addEventListener("change",function(){
+    if(!agree.checked){setLock(true);return;}
+    setLock(false);
+    if(sid&&!recorded){recorded=true;fetch("/api/create-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"consent",id:sid})}).catch(function(){recorded=false;});}
+  });
+  fetch("/api/create-checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tier:tier,embedded:true})})
     .then(function(r){return r.json();})
     .then(function(d){
       if(!d.clientSecret)throw new Error("no secret");
+      sid=d.id||null;
+      if(agree.checked&&sid){agree.dispatchEvent(new Event("change"));}
       return Stripe(PK).initEmbeddedCheckout({clientSecret:d.clientSecret});
     })
     .then(function(c){c.mount("#checkout");})
     .catch(function(e){console.error(e);fail();});
-  }
 })();
 </script>
 <script src="site.js" defer></script></body></html>
