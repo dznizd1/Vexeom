@@ -94,7 +94,8 @@ async function access(req, sb) {
   return { org, member: m, unlocked: !!m || !!(org && org.active) };
 }
 export default async function handler(req, res) {
-$1  if (mode === 'quick') { // quick-bench: the snapshot never depends on payments or accounts
+  const mode = String((req.query && req.query.mode) || (req.body && req.body.mode) || 'full');
+  if (mode === 'quick') { // quick-bench: the snapshot never depends on payments or accounts
     if (req.method === 'GET') return res.status(200).json({ mode, questions: quickQ() });
     if (req.method === 'POST') {
       const ipq = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';

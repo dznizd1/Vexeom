@@ -2,7 +2,9 @@ const fs = require('fs'), { execSync } = require('child_process');
 let bad = 0;
 const fail = m => { console.error('✗ ' + m); bad++; }, ok = m => console.log('✓ ' + m);
 const api = fs.readdirSync('api').filter(f => f.endsWith('.js'));
-[...api.map(f => 'api/' + f), 'site.js'].forEach(f => { try { execSync('node --check ' + f, { stdio: 'pipe' }); } catch (e) { fail('syntax error in ' + f); } });
+const os = require('os'), path = require('path');
+api.forEach(f => { const t = path.join(os.tmpdir(), 'vx-check-' + f.replace(/\.js$/, '.mjs')); fs.copyFileSync('api/' + f, t); try { execSync('node --check ' + JSON.stringify(t), { stdio: 'pipe' }); } catch (e) { fail('syntax error in api/' + f + ': ' + String(e.stderr || '').split('\n').slice(0, 4).join(' ')); } finally { fs.unlinkSync(t); } });
+try { execSync('node --check site.js', { stdio: 'pipe' }); } catch (e) { fail('syntax error in site.js'); }
 ok('syntax checked');
 api.length > 12 ? fail('too many functions: ' + api.length + ' (limit 12)') : ok('functions ' + api.length + '/12');
 try { JSON.parse(fs.readFileSync('vercel.json', 'utf8')); ok('vercel.json valid'); } catch (e) { fail('vercel.json invalid'); }
