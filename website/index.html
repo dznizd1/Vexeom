@@ -1,56 +1,52 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Vexeom — Career-risk intelligence for pilots and aviation firms</title>
-<meta name="description" content="Vexeom is career-risk intelligence for pilots and the aviation firms that train and employ them. Spot pressure early. Act before it becomes loss."/>
+<meta name="description" content="Vexeom is career-risk intelligence for pilots and the aviation firms that train and employ them."/>
 <link rel="canonical" href="https://vexeom.com/"/><link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
 :root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 body{background:#050B14;color:var(--t);font:17px/1.7 "Space Grotesk",sans-serif}
-section{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 5vw 96px;border-bottom:1px solid var(--b);scroll-snap-align:start;overflow:hidden;background:radial-gradient(900px 480px at 85% 0,rgba(43,196,232,.09),transparent 60%),#050B14}
+section{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 5vw 96px;border-bottom:1px solid var(--b);scroll-snap-align:start;overflow:hidden;background:radial-gradient(900px 480px at 85% 0,rgba(43,196,232,.08),transparent 60%),#050B14}
 .in{position:relative;z-index:1;max-width:1100px;width:100%}
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.n{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--m);margin-bottom:28px}
-.tag{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);margin-bottom:18px}
+.tag{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);margin-bottom:22px}
 h1{font-weight:300;font-size:clamp(40px,7.4vw,92px);line-height:1.03;letter-spacing:-.035em}
-h2{font-weight:300;font-size:clamp(32px,5vw,60px);line-height:1.08;letter-spacing:-.025em;max-width:860px}
-p.l{color:var(--m);font-size:clamp(17px,2vw,21px);max-width:660px;margin-top:22px}
-.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+h2{font-weight:300;font-size:clamp(36px,6.4vw,84px);line-height:1.04;letter-spacing:-.035em;max-width:900px}
+p.l,p.a{color:var(--m);font-size:clamp(18px,2.2vw,24px);max-width:640px;margin-top:24px;line-height:1.5}
+p.list{color:var(--t);font-size:clamp(16px,1.8vw,20px);max-width:760px;margin-top:28px;line-height:2;opacity:.85}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:40px}
 .btn{display:inline-block;background:var(--c);color:#021018;font:12px "IBM Plex Mono",monospace;letter-spacing:3px;padding:17px 32px;text-decoration:none}
 .btn.g{background:0;color:var(--t);border:1px solid var(--b)}.btn.g:hover{border-color:var(--c)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;margin-top:48px}.cols div{border-top:1px solid var(--c);padding-top:16px}.cols b{display:block;font-weight:500;margin-bottom:6px;font-size:19px}.cols span{color:var(--m);font-size:15px}
-.ix{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));column-gap:56px}
-.ix div{display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid var(--b);transition:border-color .3s}.ix div:hover{border-color:var(--c)}
-.ix b{font-weight:400;font-size:19px;white-space:nowrap}.ix span{color:var(--m);font-size:14px;text-align:right;max-width:240px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}@media(max-width:860px){.two{grid-template-columns:1fr}.ix{grid-template-columns:1fr}.ix span{text-align:left}.ix div{flex-direction:column;gap:2px}}
-.rep{background:var(--s);border:1px solid var(--b);border-top:2px solid var(--c);padding:28px}
-.rep .h{font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m);margin-bottom:18px}
-.bar{margin:14px 0}.bar b{display:flex;justify-content:space-between;font-weight:400;font-size:15px}.bar i{display:block;height:5px;background:var(--b);margin-top:7px}.bar i u{display:block;height:100%;background:var(--c);width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
-.rep.v .bar i u{width:var(--w)}
-.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--b);border:1px solid var(--b);margin-top:40px;max-width:760px}.pr div{background:#07121F;padding:28px}.pr small{font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--c)}.pr b{display:block;font-weight:300;font-size:40px;margin:8px 0}.pr b em{font-style:normal;font-size:15px;color:var(--m)}.pr span{color:var(--m);font-size:14px}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}.v .rv,.rv.v{opacity:1;transform:none}
+.lk{font:12px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);text-decoration:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.rep{background:var(--s);border:1px solid var(--b);border-top:2px solid var(--c);padding:28px}.rep .h{font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m);margin-bottom:18px}
+.bar{margin:14px 0}.bar b{display:flex;justify-content:space-between;font-weight:400;font-size:15px}.bar i{display:block;height:5px;background:var(--b);margin-top:7px}.bar u{display:block;height:100%;width:0;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}.rep.v .bar u{width:var(--w)}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--b);border:1px solid var(--b);margin-top:40px;max-width:780px}.pr div{background:#07121F;padding:28px}.pr small{font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--c)}.pr b{display:block;font-weight:300;font-size:38px;margin:8px 0}.pr b em{font-style:normal;font-size:15px;color:var(--m)}.pr span{color:var(--m);font-size:14px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform .9s ease}.rv.v{opacity:1;transform:none}
 .dn{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:48px;height:48px;border:1px solid var(--b);background:0;color:var(--t);cursor:pointer;display:flex;align-items:center;justify-content:center;animation:bob 2.4s ease-in-out infinite;z-index:2}.dn:hover{border-color:var(--c);color:var(--c)}
 @keyframes bob{50%{transform:translate(-50%,6px)}}
 .ft{position:absolute;bottom:22px;left:5vw;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m)}
-@media(prefers-reduced-motion:reduce){.dn{animation:none}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.bar i u{transition:none}}
+@media(prefers-reduced-motion:reduce){.dn{animation:none}html{scroll-behavior:auto}.rv{opacity:1;transform:none}.bar u{transition:none}}
 </style></head><body>
-<section id="s1"><canvas id="fx"></canvas><div class="in"><div class="n">01 / 06</div><div class="tag">AVIATION CAREER INTELLIGENCE</div><h1>The human layer of aviation has never had an operating system.</h1><p class="l">Career-risk intelligence for pilots, and for the aviation firms that train and employ them.</p><div class="row"><a class="btn" href="survey.html">TAKE THE FREE SNAPSHOT</a><a class="btn g" href="command.html">FOR AVIATION FIRMS</a></div></div></section>
-<section id="s2"><div class="in"><div class="n">02 / 06</div><div class="tag">THE PROBLEM</div><h2 class="rv">Pilot careers are shaped by pressure almost nobody measures.</h2>
-<div class="cols"><div class="rv"><b>Rest</b><span>Rosters, early starts and disrupted sleep wear down judgement long before they show on a check.</span></div><div class="rv"><b>Money</b><span>Training debt and an uncertain route into the industry follow pilots into the cockpit.</span></div><div class="rv"><b>Voice</b><span>When raising a concern feels unsafe, problems stay hidden until they cannot be.</span></div></div></div></section>
-<section id="s3"><div class="in"><div class="n">03 / 06</div><div class="tag">WHAT VEXEOM READS</div><h2 class="rv">Nine signals. One clear picture.</h2>
-<div class="ix rv"><div><b>Fatigue and sleep</b><span>Whether rest keeps pace with the roster.</span></div><div><b>Workload</b><span>What is asked of you, and the time to do it well.</span></div><div><b>Financial pressure</b><span>Debt and cost, and how far they travel with you.</span></div><div><b>Job security</b><span>Confidence in your place in the industry.</span></div><div><b>Morale and purpose</b><span>Whether the work still carries meaning.</span></div><div><b>Speaking up safely</b><span>Whether you could raise a concern freely.</span></div><div><b>Work-life balance</b><span>Room for a life outside the schedule.</span></div><div><b>Intent to stay</b><span>How seriously you are weighing your options.</span></div><div><b>Pilot-specific pressure</b><span>Training cost, rosters, checks, progression.</span></div></div></div></section>
-<section id="s4"><div class="in two"><div><div class="n">04 / 06</div><div class="tag">WHAT YOU RECEIVE</div><h2 class="rv">A clear read on where your pressure sits.</h2><p class="l rv">Every indicator scored, ranked, and explained in plain language, with written guidance on the areas that matter most. Save results and watch them change over time.</p><div class="row"><a class="btn" href="survey.html">TAKE THE FREE SNAPSHOT</a></div></div>
-<div class="rep rv" id="rep"><div class="h">ILLUSTRATIVE SAMPLE — NOT REAL DATA</div><div class="bar"><b><span>Fatigue and sleep</span><span>72</span></b><i><u style="--w:72%"></u></i></div><div class="bar"><b><span>Financial pressure</span><span>64</span></b><i><u style="--w:64%"></u></i></div><div class="bar"><b><span>Workload</span><span>51</span></b><i><u style="--w:51%"></u></i></div><div class="bar"><b><span>Work-life balance</span><span>38</span></b><i><u style="--w:38%"></u></i></div><div class="bar"><b><span>Job security</span><span>27</span></b><i><u style="--w:27%"></u></i></div></div></div></section>
-<section id="s5"><div class="in"><div class="n">05 / 06</div><div class="tag">MEMBERSHIP</div><h2 class="rv">Choose how you want to work with it.</h2>
-<div class="pr rv"><div><small>MONTHLY</small><b>Atlas <em>£99.99 / month</em></b><span>Full survey, benchmarks, guidance and history. Cancel any time.</span></div><div><small>ONE-TIME</small><b>Citadel <em>£329.99 once</em></b><span>Everything in Atlas, permanently, plus PDF reports and priority support.</span></div></div><div class="row"><a class="btn" href="access.html">VIEW MEMBERSHIP</a></div></div></section>
-<section id="s6"><div class="in"><div class="n">06 / 06</div><div class="tag">COMMAND — ENTERPRISE</div><h2 class="rv">For airlines, flight schools and aviation firms.</h2><p class="l rv">Group insight across your pilots, delivered as anonymous averages for groups of ten or more. Individuals are never shown. Arranged privately.</p><div class="row"><a class="btn" href="command-apply.html">ENQUIRE</a><a class="btn g" href="command.html">LEARN MORE</a><a class="btn g" href="get-started.html">THE DAILY BRIEF</a></div></div><div class="ft">© 2026 VEXEOM</div></section>
+<section><canvas id="fx"></canvas><div class="in"><div class="tag">AVIATION CAREER INTELLIGENCE</div><h1>The human layer of aviation has never had an operating system.</h1><p class="l">Career-risk intelligence for pilots, and for the aviation firms that train and employ them.</p><div class="row"><a class="btn" href="survey.html">TAKE THE FREE SNAPSHOT</a><a class="btn g" href="command.html">FOR AVIATION FIRMS</a></div></div></section>
+<section><div class="in"><div class="tag">01</div><h2 class="rv">How much pressure are you really under?</h2><p class="a rv">Vexeom measures it. Four questions, one minute, one clear score.</p><div class="row rv"><a class="btn" href="survey.html">TAKE THE FREE SNAPSHOT</a></div></div></section>
+<section><div class="in"><div class="tag">02</div><h2 class="rv">What is driving it?</h2><p class="a rv">Nine indicators show exactly where your pressure sits.</p><p class="list rv">Fatigue&nbsp; · &nbsp;Workload&nbsp; · &nbsp;Money&nbsp; · &nbsp;Job security&nbsp; · &nbsp;Morale&nbsp; · &nbsp;Speaking up&nbsp; · &nbsp;Work-life balance&nbsp; · &nbsp;Intent to stay&nbsp; · &nbsp;Pilot-specific pressure</p><div class="row rv"><a class="lk" href="methodology.html">HOW IT WORKS →</a></div></div></section>
+<section><div class="in two"><div><div class="tag">03</div><h2 class="rv">How do you compare?</h2><p class="a rv">Every result is scored from red to green and set against other pilots on Vexeom. Comparisons switch on as pilots take part.</p></div>
+<div class="rep rv" id="rep"><div class="h">ILLUSTRATIVE SAMPLE — NOT REAL DATA</div>
+<div class="bar"><b><span>Fatigue and sleep</span><span>28</span></b><i><u style="--w:28%;background:#F59E42"></u></i></div><div class="bar"><b><span>Financial pressure</span><span>36</span></b><i><u style="--w:36%;background:#F59E42"></u></i></div><div class="bar"><b><span>Workload</span><span>49</span></b><i><u style="--w:49%;background:#F5C451"></u></i></div><div class="bar"><b><span>Work-life balance</span><span>62</span></b><i><u style="--w:62%;background:#9BD35A"></u></i></div><div class="bar"><b><span>Morale and purpose</span><span>84</span></b><i><u style="--w:84%;background:#3DDC97"></u></i></div></div></div></section>
+<section><div class="in"><div class="tag">04</div><h2 class="rv">What should you do about it?</h2><p class="a rv">Written guidance on your highest pressure points, and a history that shows whether things are improving.</p><div class="row rv"><a class="lk" href="access.html">SEE WHAT YOU RECEIVE →</a></div></div></section>
+<section><div class="in"><div class="tag">05</div><h2 class="rv">Ready to go deeper?</h2>
+<div class="pr rv"><div><small>MONTHLY</small><b>Atlas <em>£99.99 / month</em></b><span>Full survey, benchmarks, guidance and history. Cancel any time.</span></div><div><small>ONE-TIME</small><b>Citadel <em>£329.99 once</em></b><span>Everything in Atlas, permanently, plus PDF reports and priority support.</span></div></div>
+<div class="row rv"><a class="btn" href="access.html">VIEW MEMBERSHIP</a></div></div></section>
+<section><div class="in"><div class="tag">06</div><h2 class="rv">Leading a flight school or airline?</h2><p class="a rv">See group insight across your pilots, never individuals. Anonymous averages for groups of ten or more.</p><div class="row rv"><a class="btn" href="command-apply.html">ENQUIRE</a><a class="btn g" href="command.html">LEARN MORE</a></div></div><div class="ft">© 2026 VEXEOM</div></section>
 <link rel="stylesheet" href="site.css"/><script src="site.js" defer></script>
 <script>
 (function(){
 var S=[].slice.call(document.querySelectorAll("section"));
 S.forEach(function(s,i){if(i<S.length-1){var b=document.createElement("button");b.className="dn";b.setAttribute("aria-label","Next section");b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 9l7 7 7-7"/></svg>';b.onclick=function(){S[i+1].scrollIntoView({behavior:"smooth"});};s.appendChild(b);}});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("v");var r=e.target.querySelectorAll(".rv");[].forEach.call(r,function(x,i){setTimeout(function(){x.classList.add("v");},i*120);});if(e.target.id==="s4")document.getElementById("rep").classList.add("v");io.unobserve(e.target);}});},{threshold:.25});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){[].forEach.call(e.target.querySelectorAll(".rv"),function(x,i){setTimeout(function(){x.classList.add("v");},i*130);});io.unobserve(e.target);}});},{threshold:.25});
 S.forEach(function(s){io.observe(s);});
 var c=document.getElementById("fx");if(!c)return;var x=c.getContext("2d"),W,H,dpr=Math.min(2,window.devicePixelRatio||1);
 function size(){var s=c.parentNode;W=c.width=s.clientWidth*dpr;H=c.height=s.clientHeight*dpr;}size();addEventListener("resize",size);
@@ -62,5 +58,6 @@ x.strokeStyle="rgba(43,196,232,.09)";x.lineWidth=dpr;x.beginPath();for(var k=0;k
 var t=Math.min(1,r.t),q=pt(r,t);x.fillStyle="rgba(43,196,232,.95)";x.beginPath();x.arc(q[0],q[1],2.2*dpr,0,6.283);x.fill();
 for(var j=1;j<=14;j++){var pp=pt(r,Math.max(0,t-j*.012));x.fillStyle="rgba(43,196,232,"+(.5-j*.035)+")";x.beginPath();x.arc(pp[0],pp[1],1.5*dpr,0,6.283);x.fill();}});requestAnimationFrame(frame);}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)frame();
+var rep=document.getElementById("rep"),ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(function(){rep.classList.add("v");},500);ro.disconnect();}});},{threshold:.4});ro.observe(rep);
 })();
 </script></body></html>

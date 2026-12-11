@@ -1,6 +1,5 @@
 import Stripe from 'stripe';
 import { createClient } from '@supabase/supabase-js';
-import { lifetimeOrders } from './account.js';
 
 // [id, indicator, text, reversed]
 const CORE = [
@@ -73,7 +72,7 @@ async function member(req, sb) {
   if (!u || !u.email || !u.email_confirmed_at) return null;
   const email = u.email.toLowerCase();
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
-  if ((await lifetimeOrders(sb, email, stripe)).length) return { email, plan: 'citadel' };
+  try { const acc = await import('./account.js'); if (acc.lifetimeOrders && (await acc.lifetimeOrders(sb, email, stripe)).length) return { email, plan: 'citadel' }; } catch (e) { console.error('lifetime check error:', e.message); }
   const safe = email.replace(/[\\%_]/g, '\\$&');
   const { data: orders } = await sb.from('orders').select('stripe_customer_id').ilike('email', safe);
   const ids = [...new Set((orders || []).map(o => o.stripe_customer_id).filter(Boolean))];
@@ -95,7 +94,24 @@ async function access(req, sb) {
   return { org, member: m, unlocked: !!m || !!(org && org.active) };
 }
 export default async function handler(req, res) {
-  const mode = String((req.query && req.query.mode) || (req.body && req.body.mode) || 'full');
+$1  if (mode === 'quick') { // quick-bench: the snapshot never depends on payments or accounts
+    if (req.method === 'GET') return res.status(200).json({ mode, questions: quickQ() });
+    if (req.method === 'POST') {
+      const ipq = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
+      if (!lim(ipq, 40)) return res.status(429).json({ error: 'Too many requests' });
+      const ans = (req.body && req.body.answers) || {};
+      if (!valid(quickQ(), ans)) return res.status(400).json({ error: 'Please answer every question' });
+      const areasQ = {};
+      Object.keys(QUICK).forEach(id => { areasQ[QUICK[id]] = Math.round((ans[id] - 1) / 4 * 100); });
+      const overallQ = Math.round((Object.keys(QUICK).reduce((s, id) => s + ans[id], 0) / 4 - 1) / 4 * 100);
+      let bq = { ready: false, n: 0, min: 30 };
+      try {
+        const sbq = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY);
+        bq = await Promise.race([bench(sbq, 'quick', { ...areasQ, overall: overallQ }, ipq, !(req.body && req.body.bench === false)), new Promise(r => setTimeout(() => r(bq), 4000))]);
+      } catch (e) { console.error('quick benchmark error:', e.message); }
+      return res.status(200).json({ mode: 'quick', overall: overallQ, areas: areasQ, labels: LABELS, bench: bq });
+    }
+  }
   const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY);
   try {
     if (req.method === 'GET') {

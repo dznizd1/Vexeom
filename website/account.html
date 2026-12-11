@@ -87,25 +87,24 @@ $("bill").parentNode.classList.toggle("hide",!d.canManage);
 if(!d.canManage){var n=el("p","meta","Billing opens once you have a membership.");$("t-billing").appendChild(n);}
 }
 function loadAsm(){var b=$("asm");b.textContent="Loading…";
+var BD=[[80,"#3DDC97","Strong"],[60,"#9BD35A","Stable"],[40,"#F5C451","Strained"],[20,"#F59E42","High pressure"],[0,"#EF5B5B","Severe pressure"]];function bd(r){for(var i=0;i<5;i++)if(r>=BD[i][0])return BD[i];return BD[4];}
 fetch("/api/assessments",{headers:{Authorization:"Bearer "+token}}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){b.textContent="";var items=d.items||[];
-if(!items.length){var c0=el("div","card");c0.appendChild(el("div","big","No saved results yet"));c0.appendChild(el("p","meta","Take the pilot survey and choose Save to my account to track your pressure over time."));var a0=el("a","btn","TAKE THE SURVEY");a0.href="survey.html";a0.style.marginTop="14px";c0.appendChild(a0);b.appendChild(c0);return;}
-var asc=items.slice().reverse(),n=asc.length,c=el("div","card");c.appendChild(el("div","big","Your pressure over time"));
-var W=600,H=120,P=14,pts=asc.map(function(x,i){return[n===1?W/2:P+i*(W-2*P)/(n-1),H-P-(x.scores.overall/100)*(H-2*P)];});
+if(!items.length){var c0=el("div","card");c0.appendChild(el("div","big","No saved results yet"));c0.appendChild(el("p","meta","Take the pilot survey and choose to save your result to track resilience over time."));var a0=el("a","btn","TAKE THE SURVEY");a0.href="survey.html";a0.style.marginTop="14px";c0.appendChild(a0);b.appendChild(c0);return;}
+var asc=items.slice().reverse(),n=asc.length,c=el("div","card"),cur=100-asc[n-1].scores.overall,cb=bd(cur);
+c.appendChild(el("div","big","Your resilience over time"));var lv=el("div","big",String(cur));lv.style.cssText="font-size:54px;font-weight:300;color:"+cb[1];c.appendChild(lv);c.appendChild(el("p","meta",cb[2].toUpperCase()+" · HIGHER IS BETTER"));
+var W=600,H=120,P=14,pts=asc.map(function(x,i){var r=100-x.scores.overall;return[n===1?W/2:P+i*(W-2*P)/(n-1),H-P-(r/100)*(H-2*P),r];});
 var ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);svg.style.cssText="width:100%;height:auto;margin-top:12px";
-var pl=document.createElementNS(ns,"polyline");pl.setAttribute("points",pts.map(function(p){return p.join(",");}).join(" "));pl.setAttribute("fill","none");pl.setAttribute("stroke","#2BC4E8");pl.setAttribute("stroke-width","2");svg.appendChild(pl);
-pts.forEach(function(p){var ci=document.createElementNS(ns,"circle");ci.setAttribute("cx",p[0]);ci.setAttribute("cy",p[1]);ci.setAttribute("r","4");ci.setAttribute("fill","#2BC4E8");svg.appendChild(ci);});
-c.appendChild(svg);c.appendChild(el("p","meta","Overall pressure, 0 to 100. Higher means more pressure, so lower is better."));
-if(n>1){var dl=asc[n-1].scores.overall-asc[n-2].scores.overall;c.appendChild(el("p","meta","Change since last time: "+(dl>0?"+":"")+dl));}
-b.appendChild(c);
-items.forEach(function(i){var k=el("div","card"),r=el("div","row");r.appendChild(el("div","big","Overall "+i.scores.overall+" / 100"));r.appendChild(el("span","meta",fmt(Date.parse(i.created_at))));k.appendChild(r);
-var keys=Object.keys(i.scores).filter(function(x){return x!=="overall";}).sort(function(x,y){return i.scores[y]-i.scores[x];});
-k.appendChild(el("p","meta","Highest: "+keys.slice(0,3).map(function(x){return x+" "+i.scores[x];}).join("  ·  ")));b.appendChild(k);});
+var pl=document.createElementNS(ns,"polyline");pl.setAttribute("points",pts.map(function(p){return p[0]+","+p[1];}).join(" "));pl.setAttribute("fill","none");pl.setAttribute("stroke","#8296AB");pl.setAttribute("stroke-width","2");svg.appendChild(pl);
+pts.forEach(function(p){var ci=document.createElementNS(ns,"circle");ci.setAttribute("cx",p[0]);ci.setAttribute("cy",p[1]);ci.setAttribute("r","5");ci.setAttribute("fill",bd(p[2])[1]);svg.appendChild(ci);});c.appendChild(svg);
+if(n>1){var dl=(100-asc[n-1].scores.overall)-(100-asc[n-2].scores.overall);c.appendChild(el("p","meta","Change since last time: "+(dl>0?"+":"")+dl));}b.appendChild(c);
+items.forEach(function(i){var r=100-i.scores.overall,bb=bd(r),k=el("div","card"),row=el("div","row"),t=el("div","big","Resilience "+r);t.style.color=bb[1];row.appendChild(t);row.appendChild(el("span","meta",fmt(Date.parse(i.created_at))));k.appendChild(row);
+var keys=Object.keys(i.scores).filter(function(x){return x!=="overall";}).sort(function(x,y){return i.scores[y]-i.scores[x];});k.appendChild(el("p","meta","Most pressure: "+keys.slice(0,3).map(function(x){return x+" "+(100-i.scores[x]);}).join("  ·  ")));b.appendChild(k);});
 }).catch(function(){b.textContent="Unable to load your results right now.";});}
 function loadOrg(){fetch("/api/account?view=org",{headers:{Authorization:"Bearer "+token}}).then(function(r){return r.ok?r.json():{orgs:[]};}).then(function(d){if(!d.orgs||!d.orgs.length)return;$("orgtab").classList.remove("hide");var b=$("orgv");b.textContent="";
 d.orgs.forEach(function(o){var c=el("div","card");c.appendChild(el("div","big",o.name));c.appendChild(el("p","meta","Staff join code: "+o.code));
 c.appendChild(el("p","meta",o.responses===null?"Fewer than 10 responses so far. Group results appear once a group reaches 10 people.":o.responses+" anonymous responses"));
 var by={};o.stats.forEach(function(s){(by[s.role]=by[s.role]||[]).push(s);});
-Object.keys(by).forEach(function(r){c.appendChild(el("h2",null,r.toUpperCase()+" — "+by[r][0].n+" RESPONSES"));by[r].sort(function(x,y){return y.avg_score-x.avg_score;}).forEach(function(s){c.appendChild(el("div","meta",s.indicator+": "+s.avg_score+" / 100"));});});
+Object.keys(by).forEach(function(r){c.appendChild(el("h2",null,r.toUpperCase()+" — "+by[r][0].n+" RESPONSES"));by[r].sort(function(x,y){return y.avg_score-x.avg_score;}).forEach(function(s){c.appendChild(el("div","meta",s.indicator+": "+(100-s.avg_score).toFixed(0)+" resilience"));});});
 c.appendChild(el("p","meta","Individuals are never shown. Averages only appear for groups of 10 or more."));b.appendChild(c);});}).catch(function(){});}
 function H(){return{Authorization:"Bearer "+token};}
 function loadExtras(){
