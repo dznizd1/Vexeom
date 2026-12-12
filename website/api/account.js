@@ -84,11 +84,12 @@ export default async function handler(req, res) {
     const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
     const memberships = [];
     for (const customer of customers) {
-      const subs = await stripe.subscriptions.list({ customer, status: 'all', limit: 10, expand: ['data.items.data.price.product'] });
+      const subs = await stripe.subscriptions.list({ customer, status: 'all', limit: 10 }); // Stripe allows 4 expand levels max; product fetched below
       for (const s of subs.data) {
         const item = s.items.data[0];
         const price = item && item.price;
-        const product = price && price.product;
+        let product = price && price.product;
+        if (typeof product === 'string') { try { product = await stripe.products.retrieve(product); } catch (e) { product = null; } }
         memberships.push({
           plan: (product && product.name) || 'Membership',
           status: s.status,
