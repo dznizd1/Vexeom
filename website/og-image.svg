@@ -1,20 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="#050B14"/>
-  <rect x="0" y="0" width="1200" height="3" fill="#0F8FB3"/>
-  <rect x="60" y="60" width="1080" height="510" fill="none" stroke="#12263A" stroke-width="1"/>
-  <line x1="60" y1="60" x2="84" y2="60" stroke="#F26B21" stroke-width="1.5"/>
-  <line x1="60" y1="60" x2="60" y2="84" stroke="#F26B21" stroke-width="1.5"/>
-  <line x1="1140" y1="60" x2="1116" y2="60" stroke="#F26B21" stroke-width="1.5"/>
-  <line x1="1140" y1="60" x2="1140" y2="84" stroke="#F26B21" stroke-width="1.5"/>
-  <line x1="60" y1="570" x2="84" y2="570" stroke="#F26B21" stroke-width="1.5"/>
-  <line x1="60" y1="570" x2="60" y2="546" stroke="#F26B21" stroke-width="1.5"/>
-  <line x1="1140" y1="570" x2="1116" y2="570" stroke="#F26B21" stroke-width="1.5"/>
-  <line x1="1140" y1="570" x2="1140" y2="546" stroke="#F26B21" stroke-width="1.5"/>
-  <text x="100" y="200" font-family="'IBM Plex Mono', monospace" font-size="72" font-weight="500" letter-spacing="8" fill="#E8EDF2">VEX<tspan fill="#0F8FB3">E</tspan>OM</text>
-  <text x="100" y="250" font-family="'IBM Plex Mono', monospace" font-size="14" letter-spacing="4" fill="#3A5A7A">AVIATION CAREER INTELLIGENCE</text>
-  <line x1="100" y1="280" x2="400" y2="280" stroke="#12263A" stroke-width="1"/>
-  <text x="100" y="340" font-family="'Space Grotesk', sans-serif" font-size="36" font-weight="600" fill="#E8EDF2">The intelligence infrastructure</text>
-  <text x="100" y="390" font-family="'Space Grotesk', sans-serif" font-size="36" font-weight="600" fill="#E8EDF2">for the human layer of aviation.</text>
-  <text x="100" y="450" font-family="'IBM Plex Mono', monospace" font-size="14" fill="#8296AB" letter-spacing="1">10 indicators. Failure chain mapping. 12-month outlook.</text>
-  <text x="100" y="530" font-family="'IBM Plex Mono', monospace" font-size="13" fill="#3A5A7A" letter-spacing="2">vexeom.com</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#050B14"/><rect x="0" y="0" width="1200" height="630" fill="none" stroke="#12263A" stroke-width="2"/>
+<g transform="translate(90,92)"><rect width="64" height="64" rx="12" fill="#0A1320" stroke="#12263A" stroke-width="2"/><circle cx="32" cy="32" r="19" fill="none" stroke="#2BC4E8" stroke-opacity=".35" stroke-width="2.2"/><circle cx="32" cy="32" r="6.5" fill="#2BC4E8"/></g>
+<text x="180" y="136" fill="#E8EDF2" font-family="IBM Plex Mono, Menlo, monospace" font-size="30" letter-spacing="14">VEX<tspan fill="#2BC4E8">E</tspan>OM</text>
+<text x="90" y="320" fill="#E8EDF2" font-family="Space Grotesk, Helvetica Neue, Arial, sans-serif" font-size="64" font-weight="300" letter-spacing="-1.5">The pressure behind an</text>
+<text x="90" y="400" fill="#E8EDF2" font-family="Space Grotesk, Helvetica Neue, Arial, sans-serif" font-size="64" font-weight="300" letter-spacing="-1.5">aviation career, measured.</text>
+<text x="90" y="530" fill="#8296AB" font-family="IBM Plex Mono, Menlo, monospace" font-size="18" letter-spacing="5">CAREER-RISK INTELLIGENCE FOR AVIATION</text>
+<text x="1110" y="530" text-anchor="end" fill="#2BC4E8" font-family="IBM Plex Mono, Menlo, monospace" font-size="18" letter-spacing="4">VEXEOM.COM</text></svg>
