@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Free Pilot Pressure Survey — Vexeom</title><meta name="description" content="How much pressure are you under? Take the free four-question snapshot in about a minute, or the full 58-question pilot survey across nine indicators, with priority actions and a 90-day plan."/><link rel="canonical" href="https://vexeom.com/survey.html"/><link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<title>Free Aviation Pressure Survey — Vexeom</title><meta name="description" content="How much pressure are you under? Take the free four-question snapshot in about a minute, or the full 58-question survey across nine indicators, with priority areas and a 90-day plan."/><link rel="canonical" href="https://vexeom.com/survey.html"/><link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
 :root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8}
@@ -11,7 +11,7 @@ main{max-width:820px;margin:0 auto;padding:56px 5vw 112px}
 h1{font-weight:300;font-size:clamp(34px,6vw,60px);line-height:1.07;letter-spacing:-.025em;margin-bottom:12px}
 h2{font-weight:300;font-size:clamp(28px,4vw,40px);line-height:1.1;margin-bottom:10px}
 .sub{color:var(--m);margin-bottom:24px}
-.opts{display:grid;gap:14px}
+.rl{display:block;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m);margin:0 0 18px}.rl select{display:block;margin-top:8px;background:#050B14;border:1px solid var(--b);color:var(--t);font:15px "Space Grotesk",sans-serif;letter-spacing:0;padding:12px 14px;width:100%;max-width:560px}.opts{display:grid;gap:14px}
 .opt{text-align:left;background:var(--s);border:1px solid var(--b);color:var(--t);font:inherit;padding:26px;cursor:pointer;transition:border-color .2s}.opt:hover{border-color:var(--c)}
 .opt b{display:block;font-weight:500;font-size:21px;margin-bottom:4px}.opt span{color:var(--m);font-size:15px}
 .q{padding:22px 0;border-bottom:1px solid var(--b)}.q p{margin-bottom:12px}
@@ -37,11 +37,11 @@ input[type=text]{background:#050B14;border:1px solid var(--b);color:var(--t);fon
 .plan{display:grid;gap:1px;background:var(--b);border:1px solid var(--b);max-width:680px}.plan div{background:var(--s);padding:14px 18px;display:grid;grid-template-columns:110px 1fr;gap:14px;font-size:15px}.plan b{font:11px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--c);font-weight:400;padding-top:3px}
 @media print{.act,.plan div{background:#fff;border-color:#ccc}.act p,.plan span{color:#333}.pg{display:none}.act,.row,.plan,.bn,.rw{break-inside:avoid}.radar text{fill:#444}body{background:#fff;color:#111}#vx-bar,.noprint,#vx-ck,.vx-mod{display:none!important}.row,.note,.bn{border-color:#ccc}.row p,.note,.sub,.bn span{color:#444}.bar{background:#ddd}.gn b{color:#111}}
 </style></head><body><main>
-<div class="tag">PILOT SURVEY</div>
+<div class="tag">AVIATION PRESSURE SURVEY</div>
 <section id="s0"><h1>How resilient are you under pressure?</h1><p class="sub">Private by design. Every result is a resilience score from 0 to 100: higher means pressure is better contained.</p>
-<div class="opts"><button class="opt" id="oq"><b>Free snapshot</b><span>4 questions · about a minute · your resilience score across four areas</span></button>
-<button class="opt" id="of"><b>Full pilot survey</b><span>58 questions · about ten minutes · all nine indicators · priority actions · 90-day plan · saved history<br/>For members, and pilots covered by their firm</span></button></div></section>
-<section id="sa" class="hide"><h2>Full pilot survey</h2><p class="sub">Included with membership, and available to pilots whose firm has covered them with an organisation code.</p>
+<label class="rl">YOUR ROLE<select id="role"><option value="pilot">Pilot or student pilot</option><option value="other">Other aviation or aerospace role: air traffic, engineering, cabin crew, operations, management</option></select></label><div class="opts"><button class="opt" id="oq"><b>Free snapshot</b><span>4 questions · about a minute · your resilience score across four areas</span></button>
+<button class="opt" id="of"><b>Full survey</b><span>58 questions · about ten minutes · all nine indicators · priority areas · 90-day plan · saved history<br/>For members, and anyone covered by their organisation</span></button></div></section>
+<section id="sa" class="hide"><h2>Full survey</h2><p class="sub">Included with membership, and available to anyone whose organisation has provided a code.</p>
 <input type="text" id="oc" placeholder="Organisation code" maxlength="12"/><br/><button class="btn" id="ob" style="margin-top:8px">CONTINUE</button><div class="msg" id="am"></div>
 <p class="sub" style="margin-top:22px"><a href="account.html?next=survey.html" style="color:var(--c)">Sign in</a> &nbsp;·&nbsp; <a href="access.html" style="color:var(--c)">View membership</a></p></section>
 <section id="sq" class="hide"><h2 id="qt"></h2><p class="sub">Over the past month, how often has each statement applied to you?</p><div class="lg"><span>1 — NEVER</span><span>3 — SOMETIMES</span><span>5 — ALWAYS</span></div><div class="pg" id="pg"></div><div id="qs"></div>
@@ -55,7 +55,7 @@ input[type=text]{background:#050B14;border:1px solid var(--b);color:var(--t);fon
 function $(i){return document.getElementById(i);}function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 var tok=null,code="",mode="quick",Q=[],ans={},ready=null,NS="http://www.w3.org/2000/svg";
 var BD=[[80,"#3DDC97","Strong"],[60,"#9BD35A","Stable"],[40,"#F5C451","Strained"],[20,"#F59E42","High pressure"],[0,"#EF5B5B","Severe pressure"]];
-var READ={"Strong":"Pressure looks well managed in the areas measured.","Stable":"Mostly steady, with a few areas worth watching.","Strained":"Pressure is building. It is worth acting on before it compounds.","High pressure":"Pressure is high. Consider acting on it now.","Severe pressure":"Pressure is severe. Prioritise rest and support, and speak to someone you trust."};
+var READ={"Strong":"Pressure looks well managed in the areas measured.","Stable":"Mostly steady, with a few areas worth watching.","Strained":"Pressure is building. Worth being aware of before it compounds.","High pressure":"Pressure is high and worth close attention.","Severe pressure":"Pressure is severe. Prioritise rest and support, and speak to someone you trust."};
 function bd(r){for(var i=0;i<5;i++)if(r>=BD[i][0])return BD[i];return BD[4];}
 function wait(){if(ready)return ready;ready=new Promise(function(res){var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js";s.onload=function(){supabase.createClient("https://dxhxvfthfmxujtmjtslx.supabase.co","sb_publishable_gz-WbwTzjj7wRe5YAYy57g_QPYWEx_u").auth.getSession().then(function(x){tok=x.data.session&&x.data.session.access_token;res();}).catch(res);};s.onerror=res;document.head.appendChild(s);});return ready;}
 function H(){var h={"Content-Type":"application/json"};if(tok)h.Authorization="Bearer "+tok;if(code)h["x-org-code"]=code;return h;}
@@ -80,6 +80,7 @@ ks.forEach(function(k,i){var q=pt(i,100);mk("line",{x1:cx,y1:cy,x2:q[0],y2:q[1],
 mk("polygon",{points:ks.map(function(k,i){return pt(i,100-d.scores[k]).join(",");}).join(" "),fill:"rgba(43,196,232,.18)",stroke:"#2BC4E8","stroke-width":"2"});
 ks.forEach(function(k,i){var r=100-d.scores[k],q=pt(i,r);mk("circle",{cx:q[0],cy:q[1],r:"3.5",fill:bd(r)[1]});var L=pt(i,116),t=mk("text",{x:L[0],y:L[1],"text-anchor":Math.abs(L[0]-cx)<6?"middle":(L[0]>cx?"start":"end"),"dominant-baseline":"middle","font-size":"9","letter-spacing":"1",fill:"#8296AB","font-family":"IBM Plex Mono, monospace"});t.textContent=(SH[k]||k.toUpperCase())+" "+r;});
 var w=el("div","rw");w.appendChild(s);c.appendChild(w);}
+function role(){var r=$("role");return r&&r.value==="other"?"other":"pilot";}
 function list(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];}
 function prog(){$("pg").textContent=Object.keys(ans).length+" / "+Q.length+" ANSWERED";}
 function build(d){Q=d.questions;ans={};var c=$("qs");c.textContent="";
@@ -87,25 +88,25 @@ Q.forEach(function(q,i){var w=el("div","q");w.appendChild(el("p",null,(i+1)+". "
 var ex=$("ex");ex.textContent="";var nb=el("label","chk"),ni=el("input");ni.type="checkbox";ni.id="nb";nb.appendChild(ni);nb.appendChild(document.createTextNode(" Do not include my anonymous scores in Vexeom benchmarks."));ex.appendChild(nb);
 if(mode==="full"){if(tok){var a=el("label","chk"),i2=el("input");i2.type="checkbox";i2.id="sv";a.appendChild(i2);a.appendChild(document.createTextNode(" Save this result to my account so I can track change over time."));ex.appendChild(a);}
 if(code){var b=el("label","chk"),j=el("input");j.type="checkbox";j.id="sh";b.appendChild(j);b.appendChild(document.createTextNode(" Add my anonymous scores to my firm's group results. Nobody sees individuals."));ex.appendChild(b);}}
-$("qt").textContent=mode==="quick"?"Free snapshot":"Full pilot survey";$("qe").textContent="";prog();show("sq");}
+$("qt").textContent=mode==="quick"?"Free snapshot":"Full survey";$("qe").textContent="";prog();show("sq");}
 function startQuick(){mode="quick";fetch("/api/survey?mode=quick").then(function(r){if(!r.ok)throw new Error("error "+r.status);return r.json();}).then(build).catch(function(e){alert("The snapshot could not load ("+((e&&e.message)||"network")+"). Please refresh and try again.");});}
-function startFull(){mode="full";wait().then(function(){return fetch("/api/survey?mode=full",{headers:H()});}).then(function(r){return r.json().then(function(j){return[r.status,j];});}).then(function(a){if(a[0]===200)return build(a[1]);show("sa");$("am").textContent=a[0]===402?(code?"That code is not active.":""):(a[1].error||"");}).catch(function(){show("sa");$("am").textContent="Something went wrong. Please try again.";});}
+function startFull(){mode="full";wait().then(function(){return fetch("/api/survey?mode=full&role="+role(),{headers:H()});}).then(function(r){return r.json().then(function(j){return[r.status,j];});}).then(function(a){if(a[0]===200)return build(a[1]);show("sa");$("am").textContent=a[0]===402?(code?"That code is not active.":""):(a[1].error||"");}).catch(function(){show("sa");$("am").textContent="Something went wrong. Please try again.";});}
 $("oq").onclick=startQuick;$("of").onclick=startFull;
 $("ob").onclick=function(){code=$("oc").value.trim().toUpperCase();if(!code){$("am").textContent="Enter your organisation code, or sign in as a member.";return;}startFull();};
 $("go").onclick=function(){if(Object.keys(ans).length<Q.length){$("qe").textContent="Please answer every question.";return;}$("go").disabled=true;
-var body={mode:mode,answers:ans,bench:!$("nb").checked};if(mode==="full"){if(code)body.org_code=code;if($("sv"))body.save=$("sv").checked;if($("sh"))body.share=$("sh").checked;}
+var body={mode:mode,role:role(),answers:ans,bench:!$("nb").checked};if(mode==="full"){if(code)body.org_code=code;if($("sv"))body.save=$("sv").checked;if($("sh"))body.share=$("sh").checked;}
 fetch("/api/survey",{method:"POST",headers:H(),body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return[r.ok,j];});}).then(function(a){$("go").disabled=false;if(!a[0]){$("qe").textContent=a[1].error||"Something went wrong.";return;}
 var d=a[1],c=$("res");c.textContent="";
 if(d.mode==="quick"){var r=100-d.overall;$("rt").textContent="YOUR RESILIENCE SNAPSHOT";head(c,r);benchBox(c,d,"overall");c.appendChild(el("h3",null,"THE FOUR AREAS YOU ANSWERED"));
 ["fatigue","workload","finance","retention"].forEach(function(k){irow(c,d,k,d.areas[k]);});
-c.appendChild(el("h3",null,"LOCKED IN THE FULL SURVEY"));[["security","Job security"],["morale","Morale and purpose"],["voice","Speaking up safely"],["balance","Work-life balance"],["role","Pilot-specific pressure"]].forEach(function(k){var row=el("div","row lk"),t=el("div","t");t.appendChild(el("div",null,k[1]));t.appendChild(el("span",null,"LOCKED"));row.appendChild(t);c.appendChild(row);});
-var u=el("button","btn","UNLOCK ALL NINE INDICATORS");u.onclick=startFull;c.appendChild(u);var m=el("a","btn g","VIEW MEMBERSHIP");m.href="access.html";c.appendChild(m);if(window.vxShare){var sq=el("div");sq.style.marginTop="18px";sq.appendChild(window.vxShare({label:"SHARE MY SCORE",text:"My Vexeom pilot resilience snapshot: "+r+"/100. How resilient are you under pressure?",url:location.origin+"/survey.html"}));c.appendChild(sq);}}
+c.appendChild(el("h3",null,"LOCKED IN THE FULL SURVEY"));[["security","Job security"],["morale","Morale and purpose"],["voice","Speaking up safely"],["balance","Work-life balance"],["role","Role-specific pressure"]].forEach(function(k){var row=el("div","row lk"),t=el("div","t");t.appendChild(el("div",null,k[1]));t.appendChild(el("span",null,"LOCKED"));row.appendChild(t);c.appendChild(row);});
+var u=el("button","btn","UNLOCK ALL NINE INDICATORS");u.onclick=startFull;c.appendChild(u);var m=el("a","btn g","VIEW MEMBERSHIP");m.href="access.html";c.appendChild(m);if(window.vxShare){var sq=el("div");sq.style.marginTop="18px";sq.appendChild(window.vxShare({label:"SHARE MY SCORE",text:"My Vexeom resilience snapshot: "+r+"/100. How resilient are you under pressure?",url:location.origin+"/survey.html"}));c.appendChild(sq);}}
 else{var rr=100-d.scores.overall,bb=bd(rr);var ref="VX-"+Date.now().toString(36).toUpperCase().slice(-6);$("rt").textContent="CONFIDENTIAL · REPORT "+ref+" · "+new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}).toUpperCase()+" · INSTRUMENT V"+(d.version||"2.0");head(c,rr);
 var ks=Object.keys(d.scores).filter(function(k){return k!=="overall";}).sort(function(x,y){return d.scores[y]-d.scores[x];}),G=d.guidance||[],SG=d.strengths||[];
 var top=G.map(function(g){return d.labels[g.key].toLowerCase();}),st=SG.map(function(g){return d.labels[g.key].toLowerCase();});
 var sum="Your overall resilience is "+rr+" out of 100, in the "+bb[2].toLowerCase()+" band. "+(top.length?"Your highest pressure is in "+list(top)+". ":"No indicator reached the level where action is suggested. ")+(st.length?"Your strongest "+(st.length>1?"areas are ":"area is ")+list(st)+".":"");
 c.appendChild(el("h3",null,"EXECUTIVE SUMMARY"));c.appendChild(el("p","read",sum));c.appendChild(el("h3",null,"PRESSURE PROFILE"));radar(c,d);benchBox(c,d,"overall");
-if(G.length){c.appendChild(el("h3",null,"PRIORITY ACTIONS"));G.forEach(function(g,i){var bx=el("div","act"),hd=el("div","ah");hd.appendChild(el("b",null,(i+1)+". "+d.labels[g.key]));hd.appendChild(el("span",null,g.level||""));bx.appendChild(hd);bx.appendChild(el("p",null,g.text));var ol=el("ol");(g.steps||[]).forEach(function(x){ol.appendChild(el("li",null,x));});bx.appendChild(ol);c.appendChild(bx);});
+if(G.length){c.appendChild(el("h3",null,"PRIORITY AREAS"));G.forEach(function(g,i){var bx=el("div","act"),hd=el("div","ah");hd.appendChild(el("b",null,(i+1)+". "+d.labels[g.key]));hd.appendChild(el("span",null,g.level||""));bx.appendChild(hd);bx.appendChild(el("p",null,g.text));var ol=el("ol");(g.steps||[]).forEach(function(x){ol.appendChild(el("li",null,x));});bx.appendChild(ol);c.appendChild(bx);});
 if(G[0].steps){c.appendChild(el("h3",null,"YOUR NEXT 90 DAYS"));var pl=el("div","plan");[["WEEKS 1–2",G[0].steps[0]],["WEEKS 3–6",G[1]?G[1].steps[0]:G[0].steps[1]],["WEEKS 7–10",G[2]?G[2].steps[0]:G[0].steps[2]],["WEEK 12","Retake the full survey and compare it with today's result to see what has changed."]].forEach(function(p){var r=el("div");r.appendChild(el("b",null,p[0]));r.appendChild(el("span",null,p[1]));pl.appendChild(r);});c.appendChild(pl);}}
 if(SG.length){c.appendChild(el("h3",null,"STRENGTHS TO PROTECT"));SG.forEach(function(x){var b=el("div","bn");b.appendChild(el("b",null,d.labels[x.key]));b.appendChild(el("span",null,x.text));c.appendChild(b);});}
 c.appendChild(el("h3",null,"ALL NINE INDICATORS, LOWEST RESILIENCE FIRST"));ks.forEach(function(k){irow(c,d,k,d.scores[k],"");});

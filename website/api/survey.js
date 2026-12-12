@@ -29,15 +29,15 @@ const CORE = [
   ['s5', 'security', 'I have felt that my skills and experience are valued.', 1],
   ['s6', 'security', 'I have had a clear picture of my next career step.', 1],
   ['o1', 'morale', 'I have felt discouraged about my career.', 0],
-  ['o2', 'morale', 'I have felt proud of, and motivated by, my work as a pilot.', 1],
+  ['o2', 'morale', 'I have felt proud of, and motivated by, my work in aviation.', 1],
   ['o3', 'morale', 'I have felt emotionally drained by my work or training.', 0],
   ['o4', 'morale', 'I have felt cynical about my organisation or the industry.', 0],
-  ['o5', 'morale', 'I have felt a sense of achievement from my flying.', 1],
+  ['o5', 'morale', 'I have felt a sense of achievement from my work.', 1],
   ['o6', 'morale', 'I have looked forward to my next duty or training session.', 1],
   ['v1', 'voice', 'I have held back from reporting an error, concern or near miss.', 0],
   ['v2', 'voice', 'I believe I could raise a safety concern without negative consequences.', 1],
   ['v3', 'voice', 'I have worried that admitting a mistake would count against me.', 0],
-  ['v4', 'voice', 'I have stayed silent when I disagreed with a decision in the cockpit or classroom.', 0],
+  ['v4', 'voice', 'I have stayed silent when I disagreed with a decision at work or in training.', 0],
   ['v5', 'voice', 'Instructors, captains or managers have welcomed questions and challenge.', 1],
   ['v6', 'voice', 'When I have raised a concern, it has been taken seriously.', 1],
   ['b1', 'balance', 'My schedule has stopped me being present for family, friends or commitments that matter to me.', 0],
@@ -46,7 +46,7 @@ const CORE = [
   ['b4', 'balance', 'I have cancelled personal plans because of work or training demands.', 0],
   ['b5', 'balance', 'I have had time for exercise, interests or rest that I value.', 1],
   ['b6', 'balance', 'I have been able to plan my personal life with confidence.', 1],
-  ['r1', 'retention', 'I have considered leaving flying, or my current employer.', 0],
+  ['r1', 'retention', 'I have considered leaving the industry, or my current employer.', 0],
   ['r2', 'retention', 'I can see myself still pursuing this career in three years.', 1],
   ['r3', 'retention', 'I have looked into jobs or courses outside aviation.', 0],
   ['r4', 'retention', 'I have felt that the costs of this career outweigh the rewards.', 0],
@@ -65,13 +65,25 @@ const PILOT = [
   ['p9', 'I have felt I needed to keep a health, sleep or personal issue to myself to protect my licence or medical.', 0],
   ['p10', 'I have felt well prepared for my next check, test or assessment.', 1]
 ];
+const SECTOR = [ // general aviation module for roles other than pilot
+  ['a1', 'I have felt pressure to complete or sign off work I was not fully satisfied with.', 0],
+  ['a2', 'Shift patterns or irregular hours have disrupted my sleep.', 0],
+  ['a3', 'I have worried about an audit, check, licence or certification.', 0],
+  ['a4', 'I have felt pressure to work when I was not fully fit to.', 0],
+  ['a5', 'Staffing levels have left too little margin for error in my work.', 0],
+  ['a6', 'I have been uncertain about my progression or next role in the industry.', 0],
+  ['a7', 'I have felt supported by my organisation when things went wrong.', 1],
+  ['a8', 'I have faced schedule changes or disruption that I could not plan around.', 0],
+  ['a9', 'I have felt I needed to keep a health, sleep or personal issue to myself to protect my job or licence.', 0],
+  ['a10', 'I have felt well prepared for the safety-critical parts of my role.', 1]
+];
 const QUICK = { f1: 'fatigue', w1: 'workload', m1: 'finance', r1: 'retention' };
 const LABELS = { fatigue: 'Fatigue and sleep', workload: 'Workload', finance: 'Financial pressure', security: 'Job security', morale: 'Morale and purpose', voice: 'Speaking up safely', balance: 'Work-life balance', retention: 'Intent to stay', role: 'Pilot-specific pressure' };
 const VERSION = '2.0';
-const LEVELS = ['WATCH', 'ACT', 'PRIORITY'];
+const LEVELS = ['MONITOR', 'ATTENTION', 'PRIORITY'];
 // text by level [watch 35-49, act 50-64, priority 65+], then three concrete steps
 const GUIDE = {
-  fatigue: { text: ['Tiredness is starting to build. Small changes to your sleep routine now prevent bigger problems later.', 'Fatigue is affecting you regularly. Treat sleep as part of your preparation, not what is left over.', 'Fatigue is high and can affect safety and judgement. Act on it now and avoid safety-critical work when you are not fit.'],
+  fatigue: { text: ['Tiredness is starting to build. Small changes to your sleep routine now prevent bigger problems later.', 'Fatigue is affecting you regularly. Treat sleep as part of your preparation, not what is left over.', 'Fatigue is high, and fatigue is a recognised safety risk. Seeing it clearly is the first step; avoid safety-critical work when you are not fit.'],
     steps: ['Protect a fixed sleep window before every early duty or lesson, and plan backwards from report time.', 'Keep a simple two-week sleep and duty log so you can see patterns and show them to someone if needed.', 'Use your organisation\'s fatigue or safety reporting route when rest is squeezed, and see your GP if poor sleep persists.'] },
   workload: { text: ['Your workload is stretching you. Getting ahead of it now keeps it sustainable.', 'Workload is regularly above what you can comfortably sustain.', 'Workload is at a level that is hard to sustain and can erode performance and safety margins.'],
     steps: ['List everything on your plate this month and agree with your manager or instructor what can wait.', 'Block preparation time for checks, lessons and study as if it were a duty.', 'If demands stay high, raise it formally with your manager or safety representative, with specifics on hours and tasks.'] },
@@ -87,8 +99,8 @@ const GUIDE = {
     steps: ['Protect one fixed block of personal time each week and treat it as non-negotiable.', 'Tell the people close to you what your schedule looks like for the next month so they can plan with you.', 'Discuss roster, bidding or scheduling options with your employer or training provider.'] },
   retention: { text: ['You are weighing your options. That is normal, and worth doing deliberately.', 'You are regularly thinking about leaving your organisation or the profession.', 'You are seriously considering leaving. Make sure the decision is yours and well informed.'],
     steps: ['Write down what would need to change for you to stay, and what you would lose by leaving.', 'Raise the specific causes with your employer or training provider before deciding.', 'Talk to a mentor, experienced pilot or careers adviser about the options in and outside your current route.'] },
-  role: { text: ['Pressures specific to flying are building.', 'Pilot-specific pressures such as rostering, checks or training costs are affecting you regularly.', 'Pilot-specific pressures are high. Document them so they can be addressed.'],
-    steps: ['Pick the single pilot-specific pressure that affects you most and focus on that first.', 'Keep a record of specifics such as dates, duty hours and incidents.', 'Raise it formally with your manager, safety representative or union, and use CHIRP if you need confidentiality.'] }
+  role: { text: ['Pressures specific to your role are building.', 'Role-specific pressures such as rostering, checks, staffing or costs are affecting you regularly.', 'Role-specific pressures are high. A written record makes them easier to raise.'],
+    steps: ['Pick the single role-specific pressure that affects you most and focus on that first.', 'Keep a record of specifics such as dates, duty hours and incidents.', 'Raise it formally with your manager, safety representative or union, and use CHIRP if you need confidentiality.'] }
 };
 const STRENGTH = {
   fatigue: 'You are managing rest and alertness well relative to your demands.',
@@ -99,24 +111,26 @@ const STRENGTH = {
   voice: 'You feel able to speak up, which supports both you and safety.',
   balance: 'You are protecting time for recovery and life outside flying.',
   retention: 'You are committed to your path and can see a future in it.',
-  role: 'Pilot-specific pressures are relatively contained for you.'
+  role: 'Pressures specific to your role are relatively contained.'
 };
 const lim = (k, n) => { const h = (globalThis.__vxSv = globalThis.__vxSv || new Map()); const now = Date.now(); const r = (h.get(k) || []).filter(t => now - t < 3600000); if (r.length >= n) return false; h.set(k, r.concat(now)); return true; };
-const fullQ = () => { // interleave domains so items from one area are not answered in a block
+const roleSet = r => (r === 'other' ? SECTOR : PILOT);
+const roleLabels = r => (r === 'other' ? { ...LABELS, role: 'Role-specific pressure' } : LABELS);
+const fullQ = (role) => { // interleave domains so items from one area are not answered in a block
   const groups = {};
   CORE.forEach(([id, ind, t]) => (groups[ind] = groups[ind] || []).push({ id, text: t }));
-  groups.role = PILOT.map(([id, t]) => ({ id, text: t }));
+  groups.role = roleSet(role).map(([id, t]) => ({ id, text: t }));
   const keys = Object.keys(groups), out = [];
-  for (let i = 0; out.length < CORE.length + PILOT.length; i++) keys.forEach(k => { if (groups[k][i]) out.push(groups[k][i]); });
+  for (let i = 0; out.length < CORE.length + roleSet(role).length; i++) keys.forEach(k => { if (groups[k][i]) out.push(groups[k][i]); });
   return out;
 };
 const quickQ = () => Object.keys(QUICK).map(id => ({ id, text: CORE.find(x => x[0] === id)[2] }));
 const valid = (qs, a) => qs.every(q => Number.isInteger(a[q.id]) && a[q.id] >= 1 && a[q.id] <= 5);
-function score(a) {
+function score(a, role) {
   const sums = {}, cnt = {};
   const add = (k, v) => { sums[k] = (sums[k] || 0) + v; cnt[k] = (cnt[k] || 0) + 1; };
   CORE.forEach(([id, ind, , rev]) => add(ind, rev ? 6 - a[id] : a[id]));
-  PILOT.forEach(([id, , rev]) => add('role', rev ? 6 - a[id] : a[id]));
+  roleSet(role).forEach(([id, , rev]) => add('role', rev ? 6 - a[id] : a[id]));
   const out = {};
   Object.keys(sums).forEach(k => { out[k] = Math.round(((sums[k] / cnt[k]) - 1) / 4 * 100); });
   const v = Object.values(out);
@@ -160,6 +174,7 @@ async function access(req, sb) {
 }
 export default async function handler(req, res) {
   const mode = String((req.query && req.query.mode) || (req.body && req.body.mode) || 'full');
+  const role = String((req.query && req.query.role) || (req.body && req.body.role) || 'pilot') === 'other' ? 'other' : 'pilot';
   if (mode === 'quick') { // quick-bench: the snapshot never depends on payments or accounts
     if (req.method === 'GET') return res.status(200).json({ mode, questions: quickQ() });
     if (req.method === 'POST') {
@@ -185,7 +200,7 @@ export default async function handler(req, res) {
       const a = await access(req, sb);
       if (a.error) return res.status(400).json({ error: a.error });
       if (!a.unlocked) return res.status(402).json({ error: 'The full survey is for members and pilots covered by their firm.' });
-      return res.status(200).json({ mode: 'full', version: VERSION, questions: fullQ(), labels: LABELS });
+      return res.status(200).json({ mode: 'full', version: VERSION, questions: fullQ(role), labels: roleLabels(role), role });
     }
     if (req.method !== 'POST') return res.status(405).end();
     const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
@@ -203,8 +218,8 @@ export default async function handler(req, res) {
     const a = await access(req, sb);
     if (a.error) return res.status(400).json({ error: a.error });
     if (!a.unlocked) return res.status(402).json({ error: 'The full survey is for members and pilots covered by their firm.' });
-    if (!valid(fullQ(), answers)) return res.status(400).json({ error: 'Please answer every question' });
-    const scores = score(answers);
+    if (!valid(fullQ(role), answers)) return res.status(400).json({ error: 'Please answer every question' });
+    const scores = score(answers, role);
     let saved = false, shared = false;
     if (a.member && req.body.save === true) {
       const { error } = await sb.from('member_results').insert({ email: a.member.email, scores });
@@ -224,7 +239,7 @@ export default async function handler(req, res) {
       return { key: k, level: LEVELS[lv], text: GUIDE[k].text[lv], steps: GUIDE[k].steps };
     });
     const strengths = ranked.slice(-2).reverse().filter(k => scores[k] < 50).map(k => ({ key: k, text: STRENGTH[k] }));
-    return res.status(200).json({ mode: 'full', version: VERSION, items: CORE.length + PILOT.length, scores, labels: LABELS, guidance, strengths, saved, shared, bench: b, plan: a.member ? a.member.plan : 'firm' });
+    return res.status(200).json({ mode: 'full', version: VERSION, items: CORE.length + roleSet(role).length, role, scores, labels: roleLabels(role), guidance, strengths, saved, shared, bench: b, plan: a.member ? a.member.plan : 'firm' });
   } catch (e) {
     console.error('survey error:', e.message);
     return res.status(500).json({ error: 'Could not process your request' });
