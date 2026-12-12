@@ -36,3 +36,6 @@ body{padding-top:64px!important}
 .vx-cr.dn{width:26px;height:26px}
 .vx-cur-on:not(.vx-cur-native) .vx-cd,.vx-cur-on:not(.vx-cur-native) .vx-cr{opacity:1}
 .vx-cur-on:not(.vx-cur-native),.vx-cur-on:not(.vx-cur-native) *{cursor:none!important}
+
+/* vx-no-cursor */
+html,body,body *{cursor:auto!important}a,a *,button,button *,label,select,input[type=radio],input[type=checkbox]{cursor:pointer!important}input[type=text],input[type=email],textarea{cursor:text!important}[id*="cursor" i],[class*="cursor" i]{display:none!important}
