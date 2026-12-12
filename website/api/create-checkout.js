@@ -1,7 +1,7 @@
 import Stripe from 'stripe';
 
 const PLANS = {
-  atlas: { amount: 9999, mode: 'subscription', name: 'Vexeom Atlas', description: 'Monthly membership: full 20-question survey, all nine indicators, benchmark comparison, priority areas and 90-day plan, saved history and trend. Renews monthly until cancelled.' },
+  atlas: { amount: 9999, mode: 'subscription', name: 'Vexeom Atlas', description: 'Monthly membership: full 20-question survey, all nine indicators, benchmark comparison, priority areas and 90-day plan, saved history, trend and confidential PDF reports. Renews monthly until cancelled.' },
   citadel: { amount: 74999, mode: 'payment', name: 'Vexeom Citadel', description: 'One-time payment. Permanent member access to the full 20-question survey, confidential PDF reports, pressure profile and priority email support. No renewals.' }
 };
 
