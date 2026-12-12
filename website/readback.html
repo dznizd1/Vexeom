@@ -66,6 +66,7 @@ $("ri").textContent=idx;$("ri").style.color=bd[1];$("rb").textContent="READBACK 
 $("rt").textContent=pf?(pf/1000).toFixed(1)+" s":"—";$("ra").textContent=Math.round(acc*100)+"%";$("rf").textContent=st.mx?st.mx+" items":"—";$("rp").textContent=pb;
 $("rx").textContent="Readback errors rise with clearance length, workload and fatigue. "+(st.mx?"Your longest perfect readback was "+st.mx+" items.":"Aim for one perfect readback next run.");
 show("res");pbline("vxread");}
+var paused=false;document.addEventListener("visibilitychange",function(){if(document.hidden){if($("game").style.display==="block"&&$("listen").style.display!=="none"){clearTimeout(timer);paused=true;}}else if(paused){paused=false;nextRound();}});
 $("start").onclick=start;$("again").onclick=start;
 })();
 </script></body></html>
