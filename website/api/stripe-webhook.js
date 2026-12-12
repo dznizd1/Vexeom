@@ -33,7 +33,7 @@ export default async function handler(req, res) {
     const tier = session.metadata?.tier || session.success_url?.match(/tier=([^&]+)/)?.[1] || 'atlas';
 
     const tierNames = { atlas: 'Atlas', citadel: 'Citadel' };
-    const tierPrices = { atlas: '£99.99/month', citadel: '£329.99 one-time' };
+    const tierPrices = { atlas: '£99.99/month', citadel: '£749.99 one-time' };
     const tierName = tierNames[tier] || 'Atlas';
     const tierPrice = tierPrices[tier] || '£99.99/month';
 
