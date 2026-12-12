@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Vexeom Scan — Awareness Simulation</title><meta name="description" content="A 90-second flight awareness simulation. Scan the scope and instruments, respond to events as workload rises, and get your Awareness Index and reaction time."/><link rel="canonical" href="https://vexeom.com/scan.html"/><link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8;--a:#F5C451}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,#050B14,#07121F);color:var(--t);font:17px/1.7 "Space Grotesk",sans-serif;min-height:100vh}
+main{max-width:1000px;margin:0 auto;padding:56px 5vw 100px}
+.tag{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);margin-bottom:14px}
+h1{font-weight:300;font-size:clamp(38px,6.5vw,72px);line-height:1.04;letter-spacing:-.03em;margin-bottom:14px}
+.sub{color:var(--m);max-width:640px;margin-bottom:28px}
+.btn{background:var(--c);color:#021018;border:0;font:12px "IBM Plex Mono",monospace;letter-spacing:3px;padding:16px 28px;cursor:pointer;text-decoration:none;display:inline-block;margin:0 12px 12px 0}
+.btn.g{background:0;color:var(--t);border:1px solid var(--b)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--b);border:1px solid var(--b);margin:8px 0 28px}
+.rules div{background:#07121F;padding:18px 20px}.rules b{display:block;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--c);margin-bottom:6px;font-weight:400}.rules span{color:var(--m);font-size:14px}
+.k{display:inline-block;border:1px solid #2A4058;padding:0 7px;font:12px "IBM Plex Mono",monospace;color:var(--t)}
+#game,#res{display:none}
+.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m);margin-bottom:10px}.hud b{color:var(--c);font-weight:400}
+.wrap{display:grid;grid-template-columns:1fr 220px;gap:16px}@media(max-width:760px){.wrap{grid-template-columns:1fr}}
+canvas{width:100%;max-width:72vh;aspect-ratio:1/1;margin:0 auto;background:#040A12;border:1px solid var(--b);display:block;touch-action:manipulation}
+.panel{display:grid;gap:10px;align-content:start}@media(max-width:760px){.panel{grid-template-columns:repeat(3,1fr)}}
+.ins{background:var(--s);border:1px solid var(--b);padding:14px;text-align:left;color:var(--t);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.ins small{display:block;font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m)}.ins b{display:block;font:300 22px "Space Grotesk",sans-serif;margin-top:2px}
+.ins.alert{border-color:var(--a);background:rgba(245,196,81,.08);animation:bl .6s steps(2) infinite}.ins.alert b{color:var(--a)}@keyframes bl{50%{border-color:var(--b)}}
+.fb{height:22px;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;margin-top:10px}
+.big{font-weight:300;font-size:96px;line-height:1;letter-spacing:-.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--b);border:1px solid var(--b);margin:22px 0}
+.grid div{background:#07121F;padding:18px}.grid small{display:block;font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m)}.grid b{font-weight:300;font-size:28px}
+.ins2{border-left:2px solid var(--c);background:var(--s);padding:16px 20px;margin:0 0 22px;max-width:680px;color:var(--t)}
+.note{font-size:13px;color:var(--m);margin-top:30px;padding-top:18px;border-top:1px solid var(--b);max-width:720px}
+.hist{font:12px "IBM Plex Mono",monospace;letter-spacing:1px;color:var(--m);margin-top:8px}
+</style></head><body><main>
+<div class="tag" id="scn">AWARENESS SIMULATION</div>
+<section id="intro"><h1>Vexeom Scan.</h1><p class="sub">Ninety seconds on the scope. Traffic, altitude, fuel and systems compete for your attention as the workload rises in three phases. Spot each event and respond before it times out.</p>
+<div class="rules"><div><b>TRAFFIC</b><span>A contact turns amber and closes on you. Tap it, or press <span class="k">T</span></span></div><div><b>ALTITUDE</b><span>The altitude readout flashes. Tap ALT, or press <span class="k">A</span></span></div><div><b>FUEL</b><span>A fuel imbalance warning. Tap FUEL, or press <span class="k">F</span></span></div><div><b>SYSTEMS</b><span>A system caution. Tap SYS, or press <span class="k">S</span></span></div></div>
+<p class="sub" style="font-size:15px">Responding to anything that is not an alert counts as a false alarm. Your Awareness Index combines accuracy, speed and discipline.</p>
+<button class="btn" id="start">BEGIN SCAN</button><a class="btn g" href="survey.html">TAKE THE SURVEY</a><div class="hist" id="pb"></div></section>
+<section id="game"><div class="hud"><span>PHASE <b id="ph">1</b> / 3</span><span>TIME <b id="tm">90</b></span><span>RESOLVED <b id="hh">0</b> · MISSED <b id="mm">0</b></span></div>
+<div class="wrap"><canvas id="cv" width="800" height="800"></canvas><div class="panel"><button class="ins" id="iA" type="button"><small>ALT</small><b id="vA">FL350</b></button><button class="ins" id="iF" type="button"><small>FUEL</small><b id="vF">BAL</b></button><button class="ins" id="iS" type="button"><small>SYS</small><b id="vS">NORM</b></button></div></div><div class="fb" id="fb"></div></section>
+<section id="res"><div class="tag">YOUR RESULT</div><div class="big" id="ri">0</div><div class="tag" id="rb" style="margin-top:10px"></div>
+<div class="grid"><div><small>MEAN REACTION</small><b id="rt">0</b></div><div><small>ACCURACY</small><b id="ra">0</b></div><div><small>FALSE ALARMS</small><b id="rf">0</b></div><div><small>PERSONAL BEST</small><b id="rp">0</b></div></div>
+<div class="ins2" id="rx"></div>
+<button class="btn" id="again">RUN AGAIN</button><a class="btn g" href="survey.html">TAKE THE SURVEY</a>
+<p class="note">Vexeom Scan is a training-style awareness exercise. It is not an aptitude test, a selection tool, or a clinical, aeromedical or fitness-to-fly assessment. Results stay on this device.</p></section>
+</main>
+<link rel="stylesheet" href="site.css"/><script src="site.js" defer></script>
+<script>
+(function(){
+function $(i){return document.getElementById(i);}
+var now=new Date(),MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],seed=now.getFullYear()*100+now.getMonth()+1;
+$("scn").textContent="AWARENESS SIMULATION · SCENARIO "+MON[now.getMonth()]+" "+now.getFullYear();
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
+var R,cv=$("cv"),x=cv.getContext("2d"),W=800,C=400,GAP=[2600,1900,1300],WIN=[3200,2700,2200],run=false,t0,last,next,blips,ev,stats,raf;
+function showPB(){var h=ls("vxscan")||[];if(h.length){var b=Math.max.apply(null,h.map(function(z){return z.i;}));$("pb").textContent="PERSONAL BEST "+b+" · LAST RUNS "+h.slice(-5).map(function(z){return z.i;}).join(" · ");}}
+showPB();
+function phase(s){return s<30?0:s<60?1:2;}
+function newBlip(){return{a:R()*Math.PI*2,r:180+R()*170,va:(R()-.5)*.0006,vr:0,conf:false};}
+function fb(t,c){var f=$("fb");f.textContent=t;f.style.color=c;clearTimeout(fb.t);fb.t=setTimeout(function(){f.textContent="";},900);}
+function start(){var n=ls("vxscanN")||0;ls("vxscanN",n+1);R=rng(seed*1000+n);blips=[];for(var i=0;i<6;i++)blips.push(newBlip());ev=[];stats={h:0,m:0,f:0,rt:[],ph:[[0,0],[0,0],[0,0]]};
+$("intro").style.display="none";$("res").style.display="none";$("game").style.display="block";$("fb").textContent="";$("hh").textContent="0";$("mm").textContent="0";
+["A","F","S"].forEach(function(k){$("i"+k).classList.remove("alert");});$("vA").textContent="FL350";$("vF").textContent="BAL";$("vS").textContent="NORM";
+t0=performance.now();last=t0;next=t0+1500;run=true;raf=requestAnimationFrame(loop);}
+function spawn(n,ph){var act={};ev.forEach(function(e){act[e.k]=(act[e.k]||0)+1;});var opts=["T","A","F","S"].filter(function(k){return k==="T"?(act.T||0)<2:!act[k];});if(!opts.length)return;
+var k=opts[Math.floor(R()*opts.length)],e={k:k,t:n,win:WIN[ph],ph:ph};
+if(k==="T"){var b=newBlip();b.r=330;b.conf=true;b.va=0;b.vr=-(330-70)/WIN[ph];blips.push(b);e.b=b;}
+else{$("i"+k).classList.add("alert");if(k==="A")$("vA").textContent=R()<.5?"FL343 ▼":"FL357 ▲";if(k==="F")$("vF").textContent="IMBAL";if(k==="S")$("vS").textContent="CAUTION";}
+ev.push(e);}
+function clear(e){ev.splice(ev.indexOf(e),1);if(e.k==="T"){blips.splice(blips.indexOf(e.b),1);}else{$("i"+e.k).classList.remove("alert");if(e.k==="A")$("vA").textContent="FL350";if(e.k==="F")$("vF").textContent="BAL";if(e.k==="S")$("vS").textContent="NORM";}}
+function hit(e,n){stats.h++;stats.rt.push(n-e.t);stats.ph[e.ph][0]++;clear(e);$("hh").textContent=stats.h;fb("RESOLVED · "+Math.round(n-e.t)+" MS","#3DDC97");}
+function miss(e){stats.m++;stats.ph[e.ph][1]++;clear(e);$("mm").textContent=stats.m;fb("MISSED","#EF5B5B");}
+function fa(){stats.f++;fb("FALSE ALARM","#F5C451");}
+function respond(k,n){for(var i=0;i<ev.length;i++){if(ev[i].k===k){hit(ev[i],n);return;}}fa();}
+function pos(b){return[C+Math.cos(b.a)*b.r,C+Math.sin(b.a)*b.r];}
+function loop(n){if(!run)return;var s=(n-t0)/1000;if(s>=90){end();return;}var ph=phase(s),dt=n-last;last=n;$("ph").textContent=ph+1;$("tm").textContent=Math.ceil(90-s);
+if(n>=next){spawn(n,ph);next=n+GAP[ph]*(.75+R()*.5);}
+ev.slice().forEach(function(e){if(n-e.t>e.win)miss(e);});
+blips.forEach(function(b){b.a+=b.va*dt;b.r+=b.vr*dt;});draw(n,ph);raf=requestAnimationFrame(loop);}
+function draw(n,ph){x.fillStyle="#040A12";x.fillRect(0,0,W,W);x.strokeStyle="#12263A";x.lineWidth=2;
+[90,180,270,360].forEach(function(r){x.beginPath();x.arc(C,C,r,0,6.283);x.stroke();});
+x.beginPath();x.moveTo(C-370,C);x.lineTo(C+370,C);x.moveTo(C,C-370);x.lineTo(C,C+370);x.stroke();
+x.strokeStyle="rgba(239,91,91,.35)";x.setLineDash([6,8]);x.beginPath();x.arc(C,C,70,0,6.283);x.stroke();x.setLineDash([]);
+x.save();x.translate(C,C);x.rotate((n/1000*1.6)%6.283);var g=x.createLinearGradient(0,0,360,0);g.addColorStop(0,"rgba(43,196,232,.3)");g.addColorStop(1,"rgba(43,196,232,0)");x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.arc(0,0,360,-.35,0);x.closePath();x.fill();x.restore();
+x.fillStyle="#E8EDF2";x.beginPath();x.moveTo(C,C-12);x.lineTo(C+9,C+10);x.lineTo(C,C+5);x.lineTo(C-9,C+10);x.closePath();x.fill();
+blips.forEach(function(b){var p=pos(b);x.fillStyle=b.conf?"#F5C451":"#2BC4E8";x.beginPath();x.arc(p[0],p[1],b.conf?11:7,0,6.283);x.fill();if(b.conf){x.strokeStyle="rgba(245,196,81,.5)";x.lineWidth=2;x.beginPath();x.arc(p[0],p[1],20+6*Math.sin(n/120),0,6.283);x.stroke();}});
+x.fillStyle="#8296AB";x.font="20px IBM Plex Mono, monospace";x.fillText("PHASE "+(ph+1),24,40);}
+cv.addEventListener("pointerdown",function(e2){if(!run)return;var r=cv.getBoundingClientRect(),px=(e2.clientX-r.left)*W/r.width,py=(e2.clientY-r.top)*W/r.height,n=performance.now(),best=null,bd=1e9;
+ev.forEach(function(z){if(z.k!=="T")return;var p=pos(z.b),d=Math.hypot(p[0]-px,p[1]-py);if(d<bd){bd=d;best=z;}});
+if(best&&bd<60){hit(best,n);return;}
+if(blips.some(function(b){if(b.conf)return false;var p=pos(b);return Math.hypot(p[0]-px,p[1]-py)<40;}))fa();});
+["A","F","S"].forEach(function(k){$("i"+k).addEventListener("pointerdown",function(e2){e2.preventDefault();if(run)respond(k,performance.now());});});
+document.addEventListener("keydown",function(e2){if(!run||e2.key.length!==1)return;var k=e2.key.toUpperCase();if("TAFS".indexOf(k)>-1){e2.preventDefault();respond(k,performance.now());}});
+function end(){run=false;cancelAnimationFrame(raf);ev.slice().forEach(function(e){miss(e);});
+var tot=stats.h+stats.m,acc=tot?stats.h/tot:0,mrt=stats.rt.length?stats.rt.reduce(function(a,b){return a+b;},0)/stats.rt.length:0,spd=stats.rt.length?Math.max(0,Math.min(1,(2500-mrt)/1700)):0,idx=Math.max(0,Math.min(100,Math.round(100*(.65*acc+.35*spd)-3*stats.f)));
+var h=ls("vxscan")||[],pb=Math.max.apply(null,[idx].concat(h.map(function(z){return z.i;})));h.push({i:idx,d:Date.now()});ls("vxscan",h.slice(-20));
+var bd=idx>=85?["EXCEPTIONAL","#3DDC97"]:idx>=70?["SHARP","#9BD35A"]:idx>=55?["STEADY","#F5C451"]:idx>=40?["STRETCHED","#F59E42"]:["OVERLOADED","#EF5B5B"];
+$("ri").textContent=idx;$("ri").style.color=bd[1];$("rb").textContent="AWARENESS INDEX · "+bd[0];$("rb").style.color=bd[1];
+$("rt").textContent=mrt?Math.round(mrt)+" ms":"—";$("ra").textContent=Math.round(acc*100)+"%";$("rf").textContent=stats.f;$("rp").textContent=pb;
+var pa=stats.ph.map(function(p){var t=p[0]+p[1];return t?Math.round(100*p[0]/t):null;}),msg;
+if(pa[0]!=null&&pa[2]!=null&&pa[0]-pa[2]>=15)msg="Your accuracy fell from "+pa[0]+"% in phase 1 to "+pa[2]+"% in phase 3 as workload rose. That drop is the point: under load, scanning narrows, and fatigue and sustained pressure make it narrow sooner.";
+else if(pa[2]!=null)msg="You held "+pa[2]+"% accuracy in phase 3, the highest workload. Strong scanning discipline under load.";
+else msg="Complete a full run to see how your accuracy changes as workload rises.";
+$("rx").textContent=msg+" The Vexeom pressure survey shows what may be loading you day to day.";
+$("game").style.display="none";$("res").style.display="block";window.scrollTo(0,0);showPB();}
+$("start").onclick=start;$("again").onclick=start;
+})();
+</script></body></html>
