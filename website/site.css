@@ -39,3 +39,5 @@ body{padding-top:64px!important}
 
 /* vx-no-cursor */
 html,body,body *{cursor:auto!important}a,a *,button,button *,label,select,input[type=radio],input[type=checkbox]{cursor:pointer!important}input[type=text],input[type=email],textarea{cursor:text!important}[id*="cursor" i],[class*="cursor" i]{display:none!important}
+
+.vx-cr{display:none!important}.vx-cd{display:none!important}

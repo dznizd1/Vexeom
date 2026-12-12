@@ -74,7 +74,7 @@ if(d.body)init();else d.addEventListener("DOMContentLoaded",init);
 var x=0,y=0,rx=0,ry=0,on=false,raf=0;
 function put(el,px,py){el.style.transform="translate3d("+px+"px,"+py+"px,0) translate(-50%,-50%)";}
 function loop(){rx+=(x-rx)*.2;ry+=(y-ry)*.2;put(ring,rx,ry);raf=(Math.abs(x-rx)>.2||Math.abs(y-ry)>.2)?requestAnimationFrame(loop):0;}
-d.addEventListener("mousemove",function(e){x=e.clientX;y=e.clientY;put(dot,x,y);if(!on){on=true;rx=x;ry=y;put(ring,x,y);H.classList.add("vx-cur-on");}
+d.addEventListener("mousemove",function(e){x=e.clientX;y=e.clientY;put(dot,x,y);if(!on){on=true;rx=x;ry=y;put(ring,x,y);}
 var t=e.target,nat=!!(t&&t.closest&&t.closest("input,textarea,select,iframe,[contenteditable],.vx-nocur"));H.classList.toggle("vx-cur-native",nat);ring.classList.toggle("hov",!nat&&!!(t&&t.closest&&t.closest("a,button,label,summary,[role=button]")));if(!raf)raf=requestAnimationFrame(loop);},{passive:true});
 d.addEventListener("mouseover",function(e){if(e.target&&e.target.tagName==="IFRAME")H.classList.add("vx-cur-native");},{passive:true});
 H.addEventListener("mouseleave",function(){on=false;H.classList.remove("vx-cur-on");});
