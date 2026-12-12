@@ -182,6 +182,10 @@ export default async function handler(req, res) {
     if (!a.unlocked) return res.status(402).json({ error: 'The full survey is for members and pilots covered by their firm.' });
     if (!valid(fullQ(role), answers)) return res.status(400).json({ error: 'Please answer every question' });
     const scores = score(answers, role);
+    let previous = null;
+    if (a.member) {
+      try { const { data: pr } = await sb.from('member_results').select('scores,created_at').eq('email', a.member.email).order('created_at', { ascending: false }).limit(1); if (pr && pr[0] && pr[0].scores) previous = { scores: pr[0].scores, at: pr[0].created_at }; } catch (e) { console.error('previous result error:', e.message); }
+    }
     let saved = false, shared = false;
     if (a.member && req.body.save === true) {
       const { error } = await sb.from('member_results').insert({ email: a.member.email, scores });
@@ -201,7 +205,7 @@ export default async function handler(req, res) {
       return { key: k, level: LEVELS[lv], text: GUIDE[k].text[lv], steps: GUIDE[k].steps };
     });
     const strengths = ranked.slice(-2).reverse().filter(k => scores[k] < 50).map(k => ({ key: k, text: STRENGTH[k] }));
-    return res.status(200).json({ mode: 'full', version: VERSION, items: CORE.length + roleSet(role).length, role, scores, labels: roleLabels(role), guidance, strengths, saved, shared, bench: b, plan: a.member ? a.member.plan : 'firm' });
+    return res.status(200).json({ mode: 'full', version: VERSION, items: CORE.length + roleSet(role).length, role, scores, labels: roleLabels(role), guidance, strengths, previous, saved, shared, bench: b, plan: a.member ? a.member.plan : 'firm' });
   } catch (e) {
     console.error('survey error:', e.message);
     return res.status(500).json({ error: 'Could not process your request' });
