@@ -37,6 +37,7 @@ canvas{width:100%;max-width:72vh;aspect-ratio:1/1;margin:0 auto;background:#040A
 .leg{width:100%;border-collapse:collapse;border:1px solid var(--b)}.leg td{padding:14px 16px;border-bottom:1px solid var(--b);vertical-align:middle;background:#07121F}.leg td:first-child{width:44px;text-align:center}.leg b{display:block;font-weight:500;font-size:16px}.leg span{color:var(--m);font-size:14px}.leg .ky{text-align:right;white-space:nowrap;font:12px "IBM Plex Mono",monospace;color:var(--m)}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%}.dot.b{background:#2BC4E8}.dot.a{background:#F5C451;box-shadow:0 0 0 5px rgba(245,196,81,.25)}.sq{display:inline-block;width:14px;height:14px;border:1px solid #F5C451;background:rgba(245,196,81,.12)}
 @media(max-width:600px){.leg .ky{white-space:normal;font-size:11px}}
+.shr{margin:4px 0 0}.shn{font-size:13px;color:var(--m);margin:2px 0 20px;max-width:620px}
 </style><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3"/><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"/><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3"/><link rel="shortcut icon" href="/favicon.ico?v=3"/></head><body><main>
 <div class="tag" id="scn">AWARENESS SIMULATION</div>
 <section id="intro"><h1>Vexeom Scan.</h1><p class="sub">A 90-second awareness simulation. You monitor a traffic scope and three instruments while the workload rises. Your task is to notice what matters, respond fast, and ignore what does not.</p>
@@ -57,7 +58,7 @@ canvas{width:100%;max-width:72vh;aspect-ratio:1/1;margin:0 auto;background:#040A
 <div class="wrap"><canvas id="cv" width="800" height="800"></canvas><div class="panel"><button class="ins" id="iA" type="button"><small>ALT</small><b id="vA">FL350</b></button><button class="ins" id="iF" type="button"><small>FUEL</small><b id="vF">BAL</b></button><button class="ins" id="iS" type="button"><small>SYS</small><b id="vS">NORM</b></button></div></div><div class="fb" id="fb"></div></section>
 <section id="res"><div class="tag">YOUR RESULT</div><div class="big" id="ri">0</div><div class="tag" id="rb" style="margin-top:10px"></div>
 <div class="grid"><div><small>MEAN REACTION</small><b id="rt">0</b></div><div><small>ACCURACY</small><b id="ra">0</b></div><div><small>FALSE ALARMS</small><b id="rf">0</b></div><div><small>PERSONAL BEST</small><b id="rp">0</b></div></div>
-<div class="ins2" id="rx"></div>
+<div class="ins2" id="rx"></div><div id="sh" class="shr"></div><p class="shn">LinkedIn shares the link. Copy your result first and paste it into your post.</p>
 <button class="btn" id="again">RUN AGAIN</button><a class="btn g" href="games.html">ALL MINI GAMES</a><a class="btn g" href="survey.html">TAKE THE SURVEY</a>
 <p class="note">Vexeom Scan is a training-style awareness exercise. It is not an aptitude test, a selection tool, or a clinical, aeromedical or fitness-to-fly assessment. Results stay on this device.</p></section>
 </main>
@@ -120,7 +121,12 @@ if(pa[0]!=null&&pa[2]!=null&&pa[0]-pa[2]>=15)msg="Your accuracy fell from "+pa[0
 else if(pa[2]!=null)msg="You held "+pa[2]+"% accuracy in phase 3, the highest workload. Strong scanning discipline under load.";
 else msg="Complete a full run to see how your accuracy changes as workload rises.";
 $("rx").textContent=msg+" The Vexeom pressure survey shows what may be loading you day to day.";
-$("game").style.display="none";$("res").style.display="block";window.scrollTo(0,0);showPB();}
+shareRow("My Vexeom Scan Awareness Index: "+idx+"/100. Can you beat it?","https://vexeom.com/scan.html");$("game").style.display="none";$("res").style.display="block";window.scrollTo(0,0);showPB();}
+function shareRow(text,url){var c=$("sh");if(!c)return;c.textContent="";var full=text+" "+url;
+function b(l,f,cls){var x=document.createElement("button");x.type="button";x.className="btn"+(cls===undefined?" g":cls);x.textContent=l;x.onclick=f;c.appendChild(x);return x;}
+b("SHARE ON LINKEDIN",function(){window.open("https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(url),"_blank","noopener,width=600,height=640");},"");
+if(navigator.share)b("SHARE",function(){navigator.share({title:"Vexeom",text:text,url:url}).catch(function(){});});
+var cp=b("COPY RESULT",function(){try{navigator.clipboard.writeText(full).then(function(){cp.textContent="COPIED";setTimeout(function(){cp.textContent="COPY RESULT";},1600);});}catch(e){}});}
 $("start").onclick=start;$("again").onclick=start;
 })();
 </script></body></html>
