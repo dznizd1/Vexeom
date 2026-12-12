@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Mini Games — Vexeom</title><meta name="description" content="Short awareness simulations for pilots and aviation professionals: scanning, instrument monitoring and readback accuracy."/><link rel="canonical" href="https://vexeom.com/games.html"/><link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8;--a:#F5C451}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(180deg,#050B14,#07121F);color:var(--t);font:17px/1.7 "Space Grotesk",sans-serif;min-height:100vh}
+main{max-width:1000px;margin:0 auto;padding:56px 5vw 100px}
+.tag{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);margin-bottom:14px}
+h1{font-weight:300;font-size:clamp(38px,6.5vw,72px);line-height:1.04;letter-spacing:-.03em;margin-bottom:14px}
+.sub{color:var(--m);max-width:660px;margin-bottom:26px}
+.btn{background:var(--c);color:#021018;border:0;font:12px "IBM Plex Mono",monospace;letter-spacing:3px;padding:16px 28px;cursor:pointer;text-decoration:none;display:inline-block;margin:0 12px 12px 0}
+.btn.g{background:0;color:var(--t);border:1px solid var(--b)}.btn:disabled{opacity:.6}
+.h3{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--m);font-weight:400;margin:34px 0 14px}
+.brief{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b);border:1px solid var(--b)}@media(max-width:700px){.brief{grid-template-columns:1fr}}
+.brief div{background:#07121F;padding:20px 22px}.brief .n{font:11px "IBM Plex Mono",monospace;color:var(--c);letter-spacing:2px}.brief b{display:block;font-weight:500;font-size:19px;margin:4px 0 6px}.brief p{color:var(--m);font-size:14px}
+#game,#res{display:none}
+.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m);margin-bottom:12px}.hud b{color:var(--c);font-weight:400}
+.fb{min-height:22px;font:11px "IBM Plex Mono",monospace;letter-spacing:1.5px;margin-top:12px;white-space:pre-wrap;line-height:1.9}
+.big{font-weight:300;font-size:96px;line-height:1;letter-spacing:-.04em}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--b);border:1px solid var(--b);margin:22px 0}
+.rg div{background:#07121F;padding:18px}.rg small{display:block;font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m)}.rg b{font-weight:300;font-size:28px}
+.ins2{border-left:2px solid var(--c);background:var(--s);padding:16px 20px;margin:0 0 22px;max-width:680px}
+.note{font-size:13px;color:var(--m);margin-top:30px;padding-top:18px;border-top:1px solid var(--b);max-width:720px}
+.hist{font:12px "IBM Plex Mono",monospace;letter-spacing:1px;color:var(--m);margin-top:8px}
+.gm{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--b);border:1px solid var(--b);margin-top:10px}
+.gm a{background:#07121F;padding:28px;text-decoration:none;color:var(--t);display:block;transition:background .2s}.gm a:hover{background:#0B1A2B}
+.gm small{font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--c)}.gm b{display:block;font-weight:300;font-size:28px;margin:8px 0}.gm p{color:var(--m);font-size:15px}
+.gm .pb{font:11px "IBM Plex Mono",monospace;letter-spacing:1px;color:var(--m);margin-top:16px}
+</style></head><body><main>
+<div class="tag">MINI GAMES</div><h1>Train the awareness the survey measures.</h1><p class="sub">Three short simulations built around the skills pressure erodes first: scanning, monitoring and accurate communication. Each takes under two minutes, and results stay on your device.</p><div class="gm"><a href="scan.html"><small>01 · SITUATIONAL AWARENESS</small><b>Vexeom Scan</b><p>Monitor a traffic scope and three instruments as workload rises over 90 seconds.</p><div class="pb" data-k="vxscan"></div></a><a href="instruments.html"><small>02 · MONITORING</small><b>Instrument Check</b><p>Six instruments. One starts to drift out of limits. Find it before it matters.</p><div class="pb" data-k="vxinst"></div></a><a href="readback.html"><small>03 · COMMUNICATION</small><b>Readback</b><p>Hold a clearance in memory and read it back exactly as it grows longer.</p><div class="pb" data-k="vxread"></div></a></div><p class="note">A training-style awareness exercise. Not an aptitude test, a selection tool, or a clinical, aeromedical or fitness-to-fly assessment. Results stay on this device.</p>
+</main>
+<link rel="stylesheet" href="site.css"/><script src="site.js" defer></script>
+<script>
+[].forEach.call(document.querySelectorAll(".pb"),function(e){try{var h=JSON.parse(localStorage.getItem(e.getAttribute("data-k"))||"[]");e.textContent=h.length?"PERSONAL BEST "+Math.max.apply(null,h.map(function(z){return z.i;})):"NOT YET PLAYED";}catch(x){}});
+</script></body></html>

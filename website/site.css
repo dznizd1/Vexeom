@@ -54,3 +54,5 @@ html,body,body *{cursor:auto!important}a,a *,button,button *,label,select,input[
 .vx-p{background:#2BC4E8;color:#021018}.vx-o{border:1px solid var(--vx-line);color:var(--vx-text)}.vx-o:hover{border-color:#2BC4E8}
 .vx-ut{display:flex;flex-wrap:wrap;gap:24px;margin-top:40px;padding-top:20px;border-top:1px solid var(--vx-line)}
 .vx-ut a{font:11px "IBM Plex Mono",monospace;letter-spacing:2px;text-transform:uppercase;color:#8296AB;text-decoration:none}.vx-ut a:hover{color:#2BC4E8}
+
+@media(min-width:861px){.vx-cols{grid-template-columns:repeat(5,1fr);gap:32px}}
