@@ -34,7 +34,7 @@ const SECTOR = [ // general aviation module for roles other than pilot
   ['a9', 'I have felt I needed to keep a health, sleep or personal issue to myself to protect my job or licence.', 0],
 ];
 const QUICK = { f1: 'fatigue', w1: 'workload', m1: 'finance', r1: 'retention' };
-const LABELS = { fatigue: 'Fatigue and sleep', workload: 'Workload', finance: 'Financial pressure', security: 'Job security', morale: 'Morale and purpose', voice: 'Speaking up safely', balance: 'Work-life balance', retention: 'Intent to stay', role: 'Pilot-specific pressure' };
+const LABELS = { fatigue: 'Fatigue and sleep', workload: 'Workload', finance: 'Financial pressure', security: 'Job security', morale: 'Morale and purpose', voice: 'Speaking up safely', balance: 'Work-life balance', retention: 'Intent to stay', role: 'Operational pressure' };
 const VERSION = '3.0';
 const LEVELS = ['MONITOR', 'ATTENTION', 'PRIORITY'];
 // text by level [watch 35-49, act 50-64, priority 65+], then three concrete steps
@@ -55,8 +55,8 @@ const GUIDE = {
     steps: ['Protect one fixed block of personal time each week and treat it as non-negotiable.', 'Tell the people close to you what your schedule looks like for the next month so they can plan with you.', 'Discuss roster, bidding or scheduling options with your employer or training provider.'] },
   retention: { text: ['You are weighing your options. That is normal, and worth doing deliberately.', 'You are regularly thinking about leaving your organisation or the profession.', 'You are seriously considering leaving. Make sure the decision is yours and well informed.'],
     steps: ['Write down what would need to change for you to stay, and what you would lose by leaving.', 'Raise the specific causes with your employer or training provider before deciding.', 'Talk to a mentor, experienced pilot or careers adviser about the options in and outside your current route.'] },
-  role: { text: ['Pressures specific to your role are building.', 'Role-specific pressures such as rostering, checks, staffing or costs are affecting you regularly.', 'Role-specific pressures are high. A written record makes them easier to raise.'],
-    steps: ['Pick the single role-specific pressure that affects you most and focus on that first.', 'Keep a record of specifics such as dates, duty hours and incidents.', 'Raise it formally with your manager, safety representative or union, and use CHIRP if you need confidentiality.'] }
+  role: { text: ['Operational pressures are building.', 'Operational pressures such as recovery time, fitness to work or support are affecting you regularly.', 'Operational pressures are high. A written record makes them easier to raise.'],
+    steps: ['Pick the single operational pressure that affects you most and focus on that first.', 'Keep a record of specifics such as dates, duty hours and incidents.', 'Raise it formally with your manager, safety representative or union, and use CHIRP if you need confidentiality.'] }
 };
 const STRENGTH = {
   fatigue: 'You are managing rest and alertness well relative to your demands.',
@@ -67,11 +67,17 @@ const STRENGTH = {
   voice: 'You feel able to speak up, which supports both you and safety.',
   balance: 'You are protecting time for recovery and life outside flying.',
   retention: 'You are committed to your path and can see a future in it.',
-  role: 'Pressures specific to your role are relatively contained.'
+  role: 'Operational pressures are relatively contained for you.'
 };
 const lim = (k, n) => { const h = (globalThis.__vxSv = globalThis.__vxSv || new Map()); const now = Date.now(); const r = (h.get(k) || []).filter(t => now - t < 3600000); if (r.length >= n) return false; h.set(k, r.concat(now)); return true; };
-const roleSet = r => (r === 'other' ? SECTOR : PILOT);
-const roleLabels = r => (r === 'other' ? { ...LABELS, role: 'Role-specific pressure' } : LABELS);
+const OPS = [ // operational pressure, common to safety-critical aviation roles
+  ['u1', 'I have felt pressure to work or fly when I was not fully fit to.', 0],
+  ['u2', 'I have felt I needed to keep a health, sleep or personal issue to myself to protect my job, licence or medical.', 0],
+  ['u3', 'My roster or shift pattern has left too little recovery time between duties.', 0],
+  ['u4', 'I have felt supported by my organisation or training provider when things went wrong.', 1]
+];
+const roleSet = () => OPS;
+const roleLabels = () => LABELS;
 const fullQ = (role) => { // interleave domains so items from one area are not answered in a block
   const groups = {};
   CORE.forEach(([id, ind, t]) => (groups[ind] = groups[ind] || []).push({ id, text: t }));
