@@ -81,3 +81,6 @@ d.addEventListener("mouseover",function(e){if(e.target&&e.target.tagName==="IFRA
 H.addEventListener("mouseleave",function(){on=false;H.classList.remove("vx-cur-on");});
 d.addEventListener("mousedown",function(){ring.classList.add("dn");});d.addEventListener("mouseup",function(){ring.classList.remove("dn");});
 })();
+
+/* vx-no-cursor-guard */
+(function(){function k(){[].forEach.call(document.querySelectorAll(".vx-cd,.vx-cr"),function(e){if(e.parentNode)e.parentNode.removeChild(e);});document.documentElement.classList.remove("vx-cur-on");}k();document.addEventListener("DOMContentLoaded",k);try{new MutationObserver(k).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});if(document.body)new MutationObserver(k).observe(document.body,{childList:true});}catch(e){}})();
