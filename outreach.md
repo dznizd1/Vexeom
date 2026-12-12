@@ -4,7 +4,7 @@ Goal for the first 60 days: 30 full-survey responses (benchmarks switch on), 100
 
 Facts you can say (all true on the site today):
 - Free 4-question snapshot, about a minute, no account.
-- Full survey: 58 questions, nine indicators, about ten minutes.
+- Full survey: 20 questions, nine indicators, about four minutes.
 - Report: executive summary, priority actions, 90-day plan, strengths.
 - Answers are scored and discarded. Never shared with an employer, school, regulator or AME.
 - Firms only see anonymous averages for groups of ten or more.
@@ -30,7 +30,7 @@ Training records show hours, checks and grades.
 They don't show the student who is £90k in debt and sleeping five hours a night.
 Or the first officer who stopped reporting near misses because it never went anywhere.
 
-I've spent the last few months building Vexeom: a 58-question survey that measures the pressure behind a flying career across nine areas, from fatigue and money to speaking up and intent to stay.
+I've spent the last few months building Vexeom: a 20-question survey that measures the pressure behind a flying career across nine areas, from fatigue and money to speaking up and intent to stay.
 
 Every pilot gets a private report with priority actions and a 90-day plan. Answers are scored and discarded. No employer, school or regulator ever sees them.
 
@@ -41,7 +41,7 @@ Comment or DM "founding" and I'll send you a code.
 ### Post 2: one indicator, one question
 Question for pilots and students:
 Have you ever held back from reporting an error or concern because you weren't sure what would happen to you?
-That is one of the 58 statements in the Vexeom survey. "Speaking up safely" is the indicator flight schools ask about most.
+That is one of the 20 statements in the Vexeom survey. "Speaking up safely" is the indicator flight schools ask about most.
 Free 1-minute snapshot: vexeom.com
 
 ### Post 3: for flight schools and airlines
@@ -57,7 +57,7 @@ Share 2-3 anonymous, aggregate findings from the pool. Never individual data. On
 ## 3. LINKEDIN DMs
 
 ### To a student or pilot (after connecting)
-Hi [Name], thanks for connecting. I'm building Vexeom, a survey that measures career pressure for pilots (fatigue, money, morale, speaking up and so on). I'm giving the first 30 pilots the full survey free in return for honest feedback. It takes about ten minutes and you get a private report. Would you be up for it? No pressure either way.
+Hi [Name], thanks for connecting. I'm building Vexeom, a survey that measures career pressure for pilots (fatigue, money, morale, speaking up and so on). I'm giving the first 30 pilots the full survey free in return for honest feedback. It takes about four minutes and you get a private report. Would you be up for it? No pressure either way.
 
 ### To a Head of Training / Chief Flying Instructor / HR at an ATO
 Hi [Name], I'm the founder of Vexeom. We measure the pressure behind pilot training (fatigue, finance, morale, speaking up, intent to stay) and give schools anonymous cohort results, never individuals. I'm offering two ATOs a free pilot on one cohort this winter. Would a 15-minute call be useful? Overview: vexeom.com/command

@@ -6,80 +6,36 @@ import { createClient } from '@supabase/supabase-js';
 const CORE = [
   ['f1', 'fatigue', "I have felt too tired to perform at my best, even after a full night's rest.", 0],
   ['f2', 'fatigue', 'I have felt alert and able to concentrate throughout my duties.', 1],
-  ['f3', 'fatigue', 'I have struggled to stay alert during duties, lessons or study.', 0],
-  ['f4', 'fatigue', 'I have started a duty or training session already feeling tired.', 0],
-  ['f5', 'fatigue', 'My sleep has left me feeling refreshed.', 1],
-  ['f6', 'fatigue', 'I have been able to get the sleep I need on most nights.', 1],
   ['w1', 'workload', 'The demands of my duties have exceeded what I can sustain.', 0],
   ['w2', 'workload', 'I have had enough time to prepare and complete my work to the standard I expect.', 1],
-  ['w3', 'workload', 'I have had to work or study at a pace that felt rushed.', 0],
-  ['w4', 'workload', 'I have felt mentally overloaded by the number of things I need to track.', 0],
-  ['w5', 'workload', 'I have had enough say over how and when I complete my work.', 1],
-  ['w6', 'workload', 'My overall workload has felt manageable.', 1],
   ['m1', 'finance', 'Money worries have affected my sleep, focus or decisions.', 0],
-  ['m2', 'finance', 'I could comfortably absorb an unexpected major expense.', 1],
-  ['m3', 'finance', 'I have worried about how I will repay training loans or other debts.', 0],
-  ['m4', 'finance', 'I have cut back on essentials such as food, rest or travel to cover costs.', 0],
-  ['m5', 'finance', 'I have felt in control of my finances.', 1],
   ['m6', 'finance', 'I have known how I will fund the next stage of my training or career.', 1],
   ['s1', 'security', 'I have worried that my role, contract or progression could be taken away.', 0],
   ['s2', 'security', 'I feel confident about my position in the industry over the next year.', 1],
-  ['s3', 'security', 'I have worried that a single failed check or assessment could end my career.', 0],
-  ['s4', 'security', 'Industry news, hiring freezes or redundancies have made me anxious about my future.', 0],
-  ['s5', 'security', 'I have felt that my skills and experience are valued.', 1],
-  ['s6', 'security', 'I have had a clear picture of my next career step.', 1],
-  ['o1', 'morale', 'I have felt discouraged about my career.', 0],
   ['o2', 'morale', 'I have felt proud of, and motivated by, my work in aviation.', 1],
   ['o3', 'morale', 'I have felt emotionally drained by my work or training.', 0],
-  ['o4', 'morale', 'I have felt cynical about my organisation or the industry.', 0],
-  ['o5', 'morale', 'I have felt a sense of achievement from my work.', 1],
-  ['o6', 'morale', 'I have looked forward to my next duty or training session.', 1],
   ['v1', 'voice', 'I have held back from reporting an error, concern or near miss.', 0],
   ['v2', 'voice', 'I believe I could raise a safety concern without negative consequences.', 1],
-  ['v3', 'voice', 'I have worried that admitting a mistake would count against me.', 0],
-  ['v4', 'voice', 'I have stayed silent when I disagreed with a decision at work or in training.', 0],
-  ['v5', 'voice', 'Instructors, captains or managers have welcomed questions and challenge.', 1],
-  ['v6', 'voice', 'When I have raised a concern, it has been taken seriously.', 1],
   ['b1', 'balance', 'My schedule has stopped me being present for family, friends or commitments that matter to me.', 0],
   ['b2', 'balance', 'I have had enough time away from work to properly recover.', 1],
-  ['b3', 'balance', 'Work or training has caused tension in my personal relationships.', 0],
-  ['b4', 'balance', 'I have cancelled personal plans because of work or training demands.', 0],
-  ['b5', 'balance', 'I have had time for exercise, interests or rest that I value.', 1],
-  ['b6', 'balance', 'I have been able to plan my personal life with confidence.', 1],
   ['r1', 'retention', 'I have considered leaving the industry, or my current employer.', 0],
   ['r2', 'retention', 'I can see myself still pursuing this career in three years.', 1],
-  ['r3', 'retention', 'I have looked into jobs or courses outside aviation.', 0],
-  ['r4', 'retention', 'I have felt that the costs of this career outweigh the rewards.', 0],
-  ['r5', 'retention', 'I would recommend this career to someone I care about.', 1],
-  ['r6', 'retention', 'I intend to stay with my current organisation or course for the foreseeable future.', 1]
 ];
 const PILOT = [
-  ['p1', 'Training, type-rating or licence costs have caused me financial strain.', 0],
   ['p2', 'My roster has left too little recovery time between duties.', 0],
-  ['p3', 'I have worried about a check, assessment or licence renewal.', 0],
   ['p4', 'I have felt pressure to operate when I was not fully fit to.', 0],
-  ['p5', 'I have been uncertain about my route into, or progression within, an airline.', 0],
-  ['p6', 'Irregular duty times have disrupted my sleep.', 0],
   ['p7', 'I have felt supported by my training organisation or employer.', 1],
-  ['p8', 'I have faced changes or disruption to my schedule that I could not plan around.', 0],
   ['p9', 'I have felt I needed to keep a health, sleep or personal issue to myself to protect my licence or medical.', 0],
-  ['p10', 'I have felt well prepared for my next check, test or assessment.', 1]
 ];
 const SECTOR = [ // general aviation module for roles other than pilot
   ['a1', 'I have felt pressure to complete or sign off work I was not fully satisfied with.', 0],
-  ['a2', 'Shift patterns or irregular hours have disrupted my sleep.', 0],
-  ['a3', 'I have worried about an audit, check, licence or certification.', 0],
   ['a4', 'I have felt pressure to work when I was not fully fit to.', 0],
-  ['a5', 'Staffing levels have left too little margin for error in my work.', 0],
-  ['a6', 'I have been uncertain about my progression or next role in the industry.', 0],
   ['a7', 'I have felt supported by my organisation when things went wrong.', 1],
-  ['a8', 'I have faced schedule changes or disruption that I could not plan around.', 0],
   ['a9', 'I have felt I needed to keep a health, sleep or personal issue to myself to protect my job or licence.', 0],
-  ['a10', 'I have felt well prepared for the safety-critical parts of my role.', 1]
 ];
 const QUICK = { f1: 'fatigue', w1: 'workload', m1: 'finance', r1: 'retention' };
 const LABELS = { fatigue: 'Fatigue and sleep', workload: 'Workload', finance: 'Financial pressure', security: 'Job security', morale: 'Morale and purpose', voice: 'Speaking up safely', balance: 'Work-life balance', retention: 'Intent to stay', role: 'Pilot-specific pressure' };
-const VERSION = '2.0';
+const VERSION = '3.0';
 const LEVELS = ['MONITOR', 'ATTENTION', 'PRIORITY'];
 // text by level [watch 35-49, act 50-64, priority 65+], then three concrete steps
 const GUIDE = {

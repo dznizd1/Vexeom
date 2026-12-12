@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Free Aviation Pressure Survey — Vexeom</title><meta name="description" content="How much pressure are you under? Take the free four-question snapshot in about a minute, or the full 58-question survey across nine indicators, with priority areas and a 90-day plan."/><link rel="canonical" href="https://vexeom.com/survey.html"/><link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<title>Free Aviation Pressure Survey — Vexeom</title><meta name="description" content="How much pressure are you under? Take the free four-question snapshot in about a minute, or the full 20-question survey across nine indicators, with priority areas and a 90-day plan."/><link rel="canonical" href="https://vexeom.com/survey.html"/><link rel="icon" href="favicon.svg" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
 :root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8}
@@ -14,7 +14,7 @@ h2{font-weight:300;font-size:clamp(28px,4vw,40px);line-height:1.1;margin-bottom:
 .rl{display:block;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m);margin:0 0 18px}.rl select{display:block;margin-top:8px;background:#050B14;border:1px solid var(--b);color:var(--t);font:15px "Space Grotesk",sans-serif;letter-spacing:0;padding:12px 14px;width:100%;max-width:560px}.opts{display:grid;gap:14px}
 .opt{text-align:left;background:var(--s);border:1px solid var(--b);color:var(--t);font:inherit;padding:26px;cursor:pointer;transition:border-color .2s}.opt:hover{border-color:var(--c)}
 .opt b{display:block;font-weight:500;font-size:21px;margin-bottom:4px}.opt span{color:var(--m);font-size:15px}
-.q{padding:22px 0;border-bottom:1px solid var(--b)}.q p{margin-bottom:12px}
+.q{display:none;padding:40px 0 8px}.q.on{display:block;animation:qf .35s ease}@keyframes qf{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.q p{font-size:clamp(21px,2.8vw,28px);font-weight:300;line-height:1.35;letter-spacing:-.01em;margin-bottom:26px;max-width:680px}.sc label{padding:16px 4px;font-size:15px}
 .sc{display:flex;gap:6px;flex-wrap:wrap}.sc label{flex:1;min-width:58px;text-align:center;border:1px solid var(--b);padding:12px 4px;cursor:pointer;font-size:13px;color:var(--m)}
 .sc input{position:absolute;opacity:0}.sc label:has(input:checked){border-color:var(--c);color:var(--t);background:var(--s)}
 .lg{display:flex;justify-content:space-between;font:10px "IBM Plex Mono",monospace;letter-spacing:1px;color:var(--m);margin:6px 0}
@@ -40,11 +40,11 @@ input[type=text]{background:#050B14;border:1px solid var(--b);color:var(--t);fon
 <div class="tag">AVIATION PRESSURE SURVEY</div>
 <section id="s0"><h1>How resilient are you under pressure?</h1><p class="sub">Private by design. Every result is a resilience score from 0 to 100: higher means pressure is better contained.</p>
 <label class="rl">YOUR ROLE<select id="role"><option value="pilot">Pilot or student pilot</option><option value="other">Other aviation or aerospace role: air traffic, engineering, cabin crew, operations, management</option></select></label><div class="opts"><button class="opt" id="oq"><b>Free snapshot</b><span>4 questions · about a minute · your resilience score across four areas</span></button>
-<button class="opt" id="of"><b>Full survey</b><span>58 questions · about ten minutes · all nine indicators · priority areas · 90-day plan · saved history<br/>For members, and anyone covered by their organisation</span></button></div></section>
+<button class="opt" id="of"><b>Full survey</b><span>20 questions · about four minutes · all nine indicators · priority areas · 90-day plan · saved history<br/>For members, and anyone covered by their organisation</span></button></div></section>
 <section id="sa" class="hide"><h2>Full survey</h2><p class="sub">Included with membership, and available to anyone whose organisation has provided a code.</p>
 <input type="text" id="oc" placeholder="Organisation code" maxlength="12"/><br/><button class="btn" id="ob" style="margin-top:8px">CONTINUE</button><div class="msg" id="am"></div>
 <p class="sub" style="margin-top:22px"><a href="account.html?next=survey.html" style="color:var(--c)">Sign in</a> &nbsp;·&nbsp; <a href="access.html" style="color:var(--c)">View membership</a></p></section>
-<section id="sq" class="hide"><h2 id="qt"></h2><p class="sub">Over the past month, how often has each statement applied to you?</p><div class="lg"><span>1 — NEVER</span><span>3 — SOMETIMES</span><span>5 — ALWAYS</span></div><div class="pg" id="pg"></div><div id="qs"></div>
+<section id="sq" class="hide"><h2 id="qt"></h2><p class="sub">Over the past month, how often has each statement applied to you?</p><div class="lg"><span>1 — NEVER</span><span>3 — SOMETIMES</span><span>5 — ALWAYS</span></div><div class="pg" id="pg"></div><div id="qs"></div><button class="btn g" id="bk" type="button" style="margin:18px 0 0;visibility:hidden">← BACK</button>
 <div id="ex"></div><div class="msg" id="qe" style="color:#8296AB"></div><button class="btn" id="go" style="margin-left:0">SEE MY RESULT</button></section>
 <section id="sr" class="hide"><div class="tag" id="rt"></div><div id="res"></div>
 <p class="note">Vexeom scores are self-reported indicators designed to prompt reflection and conversation. They are not a clinical, psychological or medical assessment and do not replace professional advice. If you are concerned about your wellbeing, speak with your GP or an employer support service. In the UK, Samaritans offer free support on 116 123, day or night.</p></section>
@@ -81,17 +81,19 @@ mk("polygon",{points:ks.map(function(k,i){return pt(i,100-d.scores[k]).join(",")
 ks.forEach(function(k,i){var r=100-d.scores[k],q=pt(i,r);mk("circle",{cx:q[0],cy:q[1],r:"3.5",fill:bd(r)[1]});var L=pt(i,116),t=mk("text",{x:L[0],y:L[1],"text-anchor":Math.abs(L[0]-cx)<6?"middle":(L[0]>cx?"start":"end"),"dominant-baseline":"middle","font-size":"9","letter-spacing":"1",fill:"#8296AB","font-family":"IBM Plex Mono, monospace"});t.textContent=(SH[k]||k.toUpperCase())+" "+r;});
 var w=el("div","rw");w.appendChild(s);c.appendChild(w);}
 function role(){var r=$("role");return r&&r.value==="other"?"other":"pilot";}
+var cur=0;function step(i){var qs=$("qs").children;if(!qs.length)return;if(i<0)i=0;if(i>qs.length-1)i=qs.length-1;cur=i;for(var k=0;k<qs.length;k++)qs[k].classList.toggle("on",k===i);var done=Object.keys(ans).length>=Q.length,end=done||i===qs.length-1;$("ex").style.display=end?"":"none";$("go").style.display=end?"":"none";$("bk").style.visibility=i>0?"visible":"hidden";}
+document.addEventListener("keydown",function(e){if($("sq").classList.contains("hide"))return;var n=parseInt(e.key,10);if(n>=1&&n<=5&&Q[cur]){var r=document.querySelector('input[name="'+Q[cur].id+'"][value="'+n+'"]');if(r){r.checked=true;r.onchange();}}});
 function list(a){return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];}
 function prog(){$("pg").textContent=Object.keys(ans).length+" / "+Q.length+" ANSWERED";}
 function build(d){Q=d.questions;ans={};var c=$("qs");c.textContent="";
-Q.forEach(function(q,i){var w=el("div","q");w.appendChild(el("p",null,(i+1)+". "+q.text));var s=el("div","sc");[1,2,3,4,5].forEach(function(n){var l=el("label"),r=el("input");r.type="radio";r.name=q.id;r.value=n;r.onchange=function(){ans[q.id]=n;prog();};l.appendChild(r);l.appendChild(document.createTextNode(n));s.appendChild(l);});w.appendChild(s);c.appendChild(w);});
+Q.forEach(function(q,i){var w=el("div","q");w.appendChild(el("p",null,(i+1)+". "+q.text));var s=el("div","sc");[1,2,3,4,5].forEach(function(n){var l=el("label"),r=el("input");r.type="radio";r.name=q.id;r.value=n;r.onchange=function(){ans[q.id]=n;prog();setTimeout(function(){step(i+1);},280);};l.appendChild(r);l.appendChild(document.createTextNode(n));s.appendChild(l);});w.appendChild(s);c.appendChild(w);});
 var ex=$("ex");ex.textContent="";var nb=el("label","chk"),ni=el("input");ni.type="checkbox";ni.id="nb";nb.appendChild(ni);nb.appendChild(document.createTextNode(" Do not include my anonymous scores in Vexeom benchmarks."));ex.appendChild(nb);
 if(mode==="full"){if(tok){var a=el("label","chk"),i2=el("input");i2.type="checkbox";i2.id="sv";a.appendChild(i2);a.appendChild(document.createTextNode(" Save this result to my account so I can track change over time."));ex.appendChild(a);}
 if(code){var b=el("label","chk"),j=el("input");j.type="checkbox";j.id="sh";b.appendChild(j);b.appendChild(document.createTextNode(" Add my anonymous scores to my firm's group results. Nobody sees individuals."));ex.appendChild(b);}}
-$("qt").textContent=mode==="quick"?"Free snapshot":"Full survey";$("qe").textContent="";prog();show("sq");}
+$("qt").textContent=mode==="quick"?"Free snapshot":"Full survey";$("qe").textContent="";prog();show("sq");step(0);}
 function startQuick(){mode="quick";fetch("/api/survey?mode=quick").then(function(r){if(!r.ok)throw new Error("error "+r.status);return r.json();}).then(build).catch(function(e){alert("The snapshot could not load ("+((e&&e.message)||"network")+"). Please refresh and try again.");});}
 function startFull(){mode="full";wait().then(function(){return fetch("/api/survey?mode=full&role="+role(),{headers:H()});}).then(function(r){return r.json().then(function(j){return[r.status,j];});}).then(function(a){if(a[0]===200)return build(a[1]);show("sa");$("am").textContent=a[0]===402?(code?"That code is not active.":""):(a[1].error||"");}).catch(function(){show("sa");$("am").textContent="Something went wrong. Please try again.";});}
-$("oq").onclick=startQuick;$("of").onclick=startFull;
+$("oq").onclick=startQuick;$("bk").onclick=function(){step(cur-1);};$("of").onclick=startFull;
 $("ob").onclick=function(){code=$("oc").value.trim().toUpperCase();if(!code){$("am").textContent="Enter your organisation code, or sign in as a member.";return;}startFull();};
 $("go").onclick=function(){if(Object.keys(ans).length<Q.length){$("qe").textContent="Please answer every question.";return;}$("go").disabled=true;
 var body={mode:mode,role:role(),answers:ans,bench:!$("nb").checked};if(mode==="full"){if(code)body.org_code=code;if($("sv"))body.save=$("sv").checked;if($("sh"))body.share=$("sh").checked;}
