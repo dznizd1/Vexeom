@@ -3,29 +3,29 @@
 <title>Mini Games — Vexeom</title><meta name="description" content="Short awareness simulations for pilots and aviation professionals: scanning, instrument monitoring and reaction time."/><link rel="canonical" href="https://vexeom.com/games"/><link rel="icon" href="favicon.svg?v=3" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
-:root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8;--a:#F5C451}
+:root{--b:#1F3854;--s:#11243B;--t:#EEF3F8;--m:#9AB0C6;--c:#2BC4E8;--a:#F5C451}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:linear-gradient(180deg,#050B14,#07121F);color:var(--t);font:17px/1.7 "Space Grotesk",sans-serif;min-height:100vh}
+body{background:linear-gradient(180deg,#0C1B2E,#0F2136);color:var(--t);font:17px/1.7 "Space Grotesk",sans-serif;min-height:100vh}
 main{max-width:1000px;margin:0 auto;padding:56px 5vw 100px}
 .tag{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);margin-bottom:14px}
 h1{font-weight:300;font-size:clamp(38px,6.5vw,72px);line-height:1.04;letter-spacing:-.03em;margin-bottom:14px}
 .sub{color:var(--m);max-width:660px;margin-bottom:26px}
-.btn{background:var(--c);color:#021018;border:0;font:12px "IBM Plex Mono",monospace;letter-spacing:3px;padding:16px 28px;cursor:pointer;text-decoration:none;display:inline-block;margin:0 12px 12px 0}
+.btn{background:var(--c);color:#0C1B2E;border:0;font:12px "IBM Plex Mono",monospace;letter-spacing:3px;padding:16px 28px;cursor:pointer;text-decoration:none;display:inline-block;margin:0 12px 12px 0}
 .btn.g{background:0;color:var(--t);border:1px solid var(--b)}.btn:disabled{opacity:.6}
 .h3{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--m);font-weight:400;margin:34px 0 14px}
 .brief{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b);border:1px solid var(--b)}@media(max-width:700px){.brief{grid-template-columns:1fr}}
-.brief div{background:#07121F;padding:20px 22px}.brief .n{font:11px "IBM Plex Mono",monospace;color:var(--c);letter-spacing:2px}.brief b{display:block;font-weight:500;font-size:19px;margin:4px 0 6px}.brief p{color:var(--m);font-size:14px}
+.brief div{background:#0F2136;padding:20px 22px}.brief .n{font:11px "IBM Plex Mono",monospace;color:var(--c);letter-spacing:2px}.brief b{display:block;font-weight:500;font-size:19px;margin:4px 0 6px}.brief p{color:var(--m);font-size:14px}
 #game,#res{display:none}
 .hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m);margin-bottom:12px}.hud b{color:var(--c);font-weight:400}
 .fb{min-height:22px;font:11px "IBM Plex Mono",monospace;letter-spacing:1.5px;margin-top:12px;white-space:pre-wrap;line-height:1.9}
 .big{font-weight:300;font-size:96px;line-height:1;letter-spacing:-.04em}
 .rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--b);border:1px solid var(--b);margin:22px 0}
-.rg div{background:#07121F;padding:18px}.rg small{display:block;font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m)}.rg b{font-weight:300;font-size:28px}
+.rg div{background:#0F2136;padding:18px}.rg small{display:block;font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m)}.rg b{font-weight:300;font-size:28px}
 .ins2{border-left:2px solid var(--c);background:var(--s);padding:16px 20px;margin:0 0 22px;max-width:680px}
 .note{font-size:13px;color:var(--m);margin-top:30px;padding-top:18px;border-top:1px solid var(--b);max-width:720px}
 .hist{font:12px "IBM Plex Mono",monospace;letter-spacing:1px;color:var(--m);margin-top:8px}
 .gm{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--b);border:1px solid var(--b);margin-top:10px}
-.gm a{background:#07121F;padding:28px;text-decoration:none;color:var(--t);display:block;transition:background .2s}.gm a:hover{background:#0B1A2B}
+.gm a{background:#0F2136;padding:28px;text-decoration:none;color:var(--t);display:block;transition:background .2s}.gm a:hover{background:#13283F}
 .gm small{font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--c)}.gm b{display:block;font-weight:300;font-size:28px;margin:8px 0}.gm p{color:var(--m);font-size:15px}
 .gm .pb{font:11px "IBM Plex Mono",monospace;letter-spacing:1px;color:var(--m);margin-top:16px}
 </style><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3"/><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"/><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3"/><link rel="shortcut icon" href="/favicon.ico?v=3"/><meta property="og:type" content="website"/>
@@ -36,6 +36,7 @@ h1{font-weight:300;font-size:clamp(38px,6.5vw,72px);line-height:1.04;letter-spac
 <meta property="og:image" content="https://vexeom.com/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://vexeom.com/og-image.png"/>
+<link rel="stylesheet" href="/vx-pro.css?v=5"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/300.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/700.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css" media="print" onload="this.media='all'"><script src="/vx-pro.js?v=2" defer></script>
 </head><body><main>
 <div class="tag">MINI GAMES</div><h1>Train the awareness the survey measures.</h1><p class="sub">Three short simulations built around the skills pressure erodes first: scanning, monitoring and reaction. Each takes two minutes or less, and results stay on your device.</p><div class="gm"><a href="scan.html"><small>01 · SITUATIONAL AWARENESS</small><b>Vexeom Scan</b><p>Monitor a traffic scope and three instruments as workload rises over 90 seconds.</p><div class="pb" data-k="vxscan"></div></a><a href="instruments.html"><small>02 · MONITORING</small><b>Instrument Check</b><p>Six instruments. One starts to drift out of limits. Find it before it matters.</p><div class="pb" data-k="vxinst"></div></a><a href="caution.html"><small>03 · REACTION</small><b>Master Caution</b><p>The light comes on. How fast do you react? Five lights, about thirty seconds.</p><div class="pb" data-k="vxcaut" data-u="ms"></div></a></div><p class="note">A training-style awareness exercise. Not an aptitude test, a selection tool, or a clinical, aeromedical or fitness-to-fly assessment. Results stay on this device.</p>
 </main>
