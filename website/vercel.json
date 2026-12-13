@@ -88,6 +88,36 @@
       "source": "/get-started.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/assessment",
+      "destination": "/survey",
+      "permanent": true
+    },
+    {
+      "source": "/assessment.html",
+      "destination": "/survey",
+      "permanent": true
+    },
+    {
+      "source": "/full-assessment",
+      "destination": "/survey",
+      "permanent": true
+    },
+    {
+      "source": "/full-assessment.html",
+      "destination": "/survey",
+      "permanent": true
+    },
+    {
+      "source": "/organisations",
+      "destination": "/command",
+      "permanent": true
+    },
+    {
+      "source": "/organisations.html",
+      "destination": "/command",
+      "permanent": true
     }
   ]
 }

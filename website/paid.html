@@ -6,7 +6,7 @@
 :root{--text:#EEF3F8;--muted:#9AB0C6;--cyan:#2BC4E8;--orange:#2BC4E8;--mono:"IBM Plex Mono",monospace;--sans:"IBM Plex Sans",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{overflow:hidden;color:var(--text);font-family:var(--sans);line-height:1.6;background:radial-gradient(1200px 600px at 85% -10%,rgba(43,196,232,.2),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(43,196,232,.14),transparent 60%),linear-gradient(180deg,#0C1B2E,#0F2136)}
+body{overflow-x:hidden;color:var(--text);font-family:var(--sans);line-height:1.6;background:radial-gradient(1200px 600px at 85% -10%,rgba(43,196,232,.2),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(43,196,232,.14),transparent 60%),linear-gradient(180deg,#0C1B2E,#0F2136)}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(43,196,232,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(43,196,232,.05) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 45%,#000 20%,transparent 75%)}
 .stage{position:relative;min-height:100%;display:flex;align-items:center;justify-content:center;padding:5vw}
 .craft{position:absolute;top:30%;left:0;display:flex;align-items:center;width:max-content;transform:translate(-110%,40px) rotate(-4deg);animation:fly 3.2s cubic-bezier(.4,.1,.2,1) .3s forwards;filter:drop-shadow(0 0 18px rgba(43,196,232,.45))}
@@ -22,7 +22,8 @@ h1 span{color:var(--cyan)}
 p{color:var(--muted)}
 .btn{display:inline-block;margin-top:28px;background:var(--cyan);color:#0C1B2E;font-family:var(--mono);font-size:11px;letter-spacing:3px;padding:16px 36px;text-decoration:none}
 @media(prefers-reduced-motion:reduce){.craft{display:none}.msg{animation:none;opacity:1;transform:none}}
-</style><link rel="stylesheet" href="/site.css?v=9"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3"/><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"/><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3"/><link rel="shortcut icon" href="/favicon.ico?v=3"/><link rel="stylesheet" href="/vx-pro.css?v=5"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/300.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/700.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/300.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css" media="print" onload="this.media='all'"><script src="/vx-pro.js?v=2" defer></script>
+.nx{list-style:none;text-align:left;margin:24px auto 0;max-width:420px;counter-reset:n}.nx li{counter-increment:n;position:relative;padding:9px 0 9px 34px;border-top:1px solid rgba(154,176,198,.2);color:#9AB0C6;font-size:15px}.nx li::before{content:"0" counter(n);position:absolute;left:0;top:11px;font:12px "IBM Plex Mono",monospace;color:#2BC4E8;font-feature-settings:"zero" 1}.nx b{color:#EEF3F8;font-weight:500}
+</style><link rel="stylesheet" href="/site.css?v=10"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3"/><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"/><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3"/><link rel="shortcut icon" href="/favicon.ico?v=3"/><link rel="stylesheet" href="/vx-pro.css?v=5"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/300.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/700.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/300.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css" media="print" onload="this.media='all'"><script src="/vx-pro.js?v=2" defer></script>
 </head>
 <body>
 <div class="stage">
@@ -31,17 +32,17 @@ p{color:var(--muted)}
     <svg class="jet" viewBox="0 0 220 64" xmlns="http://www.w3.org/2000/svg">
       <path d="M30 24 L10 4 L32 4 L56 24Z" fill="#2BC4E8"/>
       <path d="M100 24 L72 4 L96 4 L134 24Z" fill="#2BC4E8" opacity=".75"/>
-      <path d="M10 32 Q10 24 32 24 L172 24 Q206 26 216 32 Q206 38 172 40 L32 40 Q10 40 10 32Z" fill="#E8EDF2"/>
+      <path d="M10 32 Q10 24 32 24 L172 24 Q206 26 216 32 Q206 38 172 40 L32 40 Q10 40 10 32Z" fill="#EEF3F8"/>
       <path d="M100 40 L68 62 L96 62 L138 40Z" fill="#2BC4E8"/>
-      <path d="M186 27 L206 31 L186 31Z" fill="#050B14"/>
+      <path d="M186 27 L206 31 L186 31Z" fill="#0C1B2E"/>
       <rect x="40" y="30" width="110" height="3" rx="1.5" fill="#2BC4E8" opacity=".7"/>
     </svg>
   </div>
   <div class="msg">
     <div class="tag">PAYMENT CONFIRMED</div>
     <h1><span id="tier">ATLAS</span> access activated.</h1>
-    <p>Your <span id="name">Atlas</span> membership is now active. We have emailed you a link to set your password and open your account.</p>
-    <a class="btn" id="go" href="full-assessment.html">SIGN IN TO YOUR ACCOUNT →</a>
+    <p>Your <span id="name">Atlas</span> membership is now active. We have emailed you a link to set your password and open your account.</p><ol class="nx"><li><b>Check your inbox</b> for the email from Vexeom, and your spam folder.</li><li><b>Set your password</b> using the link in that email.</li><li><b>Take your full assessment</b> and download your confidential report.</li></ol>
+    <a class="btn" id="go" href="account.html">SIGN IN TO YOUR ACCOUNT →</a>
   </div>
 </div>
 <script>
@@ -56,4 +57,4 @@ p{color:var(--muted)}
   document.getElementById("go").href="account.html";
 })();
 </script>
-<script src="/site.js?v=9" defer></script></body></html>
+<script src="/site.js?v=10" defer></script></body></html>

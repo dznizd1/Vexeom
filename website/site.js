@@ -79,7 +79,7 @@ function loop(){rx+=(x-rx)*.2;ry+=(y-ry)*.2;put(ring,rx,ry);raf=(Math.abs(x-rx)>
 d.addEventListener("mousemove",function(e){x=e.clientX;y=e.clientY;put(dot,x,y);if(!on){on=true;rx=x;ry=y;put(ring,x,y);H.classList.add("vx-cur-on");}
 var t=e.target,n=!!(t&&t.closest&&t.closest("input,textarea,select,iframe,[contenteditable],.vx-nocur"));if(n!==nat){nat=n;H.classList.toggle("vx-cur-native",n);}
 ring.classList.toggle("hov",!n&&!!(t&&t.closest&&t.closest("a,button,label,summary,[role=button]")));if(!raf)raf=requestAnimationFrame(loop);},{passive:true});
-H.addEventListener("mouseleave",function(){on=false;H.classList.remove("vx-cur-on");});
+H.addEventListener("mouseleave",function(){on=false;H.classList.remove("vx-cur-on");});d.addEventListener("mouseover",function(e){if(e.target&&e.target.tagName==="IFRAME"){on=false;H.classList.remove("vx-cur-on");}},{passive:true});
 d.addEventListener("mousedown",function(){ring.classList.add("dn");});d.addEventListener("mouseup",function(){ring.classList.remove("dn");});
 })();
 
