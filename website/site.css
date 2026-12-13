@@ -37,10 +37,7 @@ body{padding-top:64px!important}
 .vx-cur-on:not(.vx-cur-native) .vx-cd,.vx-cur-on:not(.vx-cur-native) .vx-cr{opacity:1}
 .vx-cur-on:not(.vx-cur-native),.vx-cur-on:not(.vx-cur-native) *{cursor:none!important}
 
-/* vx-no-cursor */
-html,body,body *{cursor:auto!important}a,a *,button,button *,label,select,input[type=radio],input[type=checkbox]{cursor:pointer!important}input[type=text],input[type=email],textarea{cursor:text!important}[id*="cursor" i],[class*="cursor" i]{display:none!important}
 
-.vx-cr{display:none!important}.vx-cd{display:none!important}
 
 /* clean menu */
 .vx-m2{max-width:1000px;margin:0 auto;padding:96px 5vw 48px;width:100%}
