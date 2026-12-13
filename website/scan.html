@@ -3,22 +3,22 @@
 <title>Vexeom Scan — Awareness Simulation</title><meta name="description" content="A 90-second flight awareness simulation. Scan the scope and instruments, respond to events as workload rises, and get your Awareness Index and reaction time."/><link rel="canonical" href="https://vexeom.com/scan.html"/><link rel="icon" href="favicon.svg?v=3" type="image/svg+xml"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
-:root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8;--a:#F5C451}
+:root{--b:#1F3854;--s:#11243B;--t:#EEF3F8;--m:#9AB0C6;--c:#2BC4E8;--a:#F5C451}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:linear-gradient(180deg,#050B14,#07121F);color:var(--t);font:17px/1.7 "Space Grotesk",sans-serif;min-height:100vh}
+body{background:linear-gradient(180deg,#0C1B2E,#0F2136);color:var(--t);font:17px/1.7 "Space Grotesk",sans-serif;min-height:100vh}
 main{max-width:1000px;margin:0 auto;padding:56px 5vw 100px}
 .tag{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);margin-bottom:14px}
 h1{font-weight:300;font-size:clamp(38px,6.5vw,72px);line-height:1.04;letter-spacing:-.03em;margin-bottom:14px}
 .sub{color:var(--m);max-width:640px;margin-bottom:28px}
-.btn{background:var(--c);color:#021018;border:0;font:12px "IBM Plex Mono",monospace;letter-spacing:3px;padding:16px 28px;cursor:pointer;text-decoration:none;display:inline-block;margin:0 12px 12px 0}
+.btn{background:var(--c);color:#0C1B2E;border:0;font:12px "IBM Plex Mono",monospace;letter-spacing:3px;padding:16px 28px;cursor:pointer;text-decoration:none;display:inline-block;margin:0 12px 12px 0}
 .btn.g{background:0;color:var(--t);border:1px solid var(--b)}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--b);border:1px solid var(--b);margin:8px 0 28px}
-.rules div{background:#07121F;padding:18px 20px}.rules b{display:block;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--c);margin-bottom:6px;font-weight:400}.rules span{color:var(--m);font-size:14px}
+.rules div{background:#0F2136;padding:18px 20px}.rules b{display:block;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--c);margin-bottom:6px;font-weight:400}.rules span{color:var(--m);font-size:14px}
 .k{display:inline-block;border:1px solid #2A4058;padding:0 7px;font:12px "IBM Plex Mono",monospace;color:var(--t)}
 #game,#res{display:none}
 .hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m);margin-bottom:10px}.hud b{color:var(--c);font-weight:400}
 .wrap{display:grid;grid-template-columns:1fr 220px;gap:16px}@media(max-width:760px){.wrap{grid-template-columns:1fr}}
-canvas{width:100%;max-width:72vh;aspect-ratio:1/1;margin:0 auto;background:#040A12;border:1px solid var(--b);display:block;touch-action:manipulation}
+canvas{width:100%;max-width:72vh;aspect-ratio:1/1;margin:0 auto;background:#09192E;border:1px solid var(--b);display:block;touch-action:manipulation}
 .panel{display:grid;gap:10px;align-content:start}@media(max-width:760px){.panel{grid-template-columns:repeat(3,1fr)}}
 .ins{background:var(--s);border:1px solid var(--b);padding:14px;text-align:left;color:var(--t);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
 .ins small{display:block;font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m)}.ins b{display:block;font:300 22px "Space Grotesk",sans-serif;margin-top:2px}
@@ -26,15 +26,15 @@ canvas{width:100%;max-width:72vh;aspect-ratio:1/1;margin:0 auto;background:#040A
 .fb{height:22px;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;margin-top:10px}
 .big{font-weight:300;font-size:96px;line-height:1;letter-spacing:-.04em}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--b);border:1px solid var(--b);margin:22px 0}
-.grid div{background:#07121F;padding:18px}.grid small{display:block;font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m)}.grid b{font-weight:300;font-size:28px}
+.grid div{background:#0F2136;padding:18px}.grid small{display:block;font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m)}.grid b{font-weight:300;font-size:28px}
 .ins2{border-left:2px solid var(--c);background:var(--s);padding:16px 20px;margin:0 0 22px;max-width:680px;color:var(--t)}
 .note{font-size:13px;color:var(--m);margin-top:30px;padding-top:18px;border-top:1px solid var(--b);max-width:720px}
 .hist{font:12px "IBM Plex Mono",monospace;letter-spacing:1px;color:var(--m);margin-top:8px}
 .h3{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--m);font-weight:400;margin:34px 0 14px}
 .brief,.phs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b);border:1px solid var(--b)}@media(max-width:700px){.brief,.phs{grid-template-columns:1fr}}
-.brief div,.phs div{background:#07121F;padding:20px 22px}.brief .n{font:11px "IBM Plex Mono",monospace;color:var(--c);letter-spacing:2px}.brief b{display:block;font-weight:500;font-size:19px;margin:4px 0 6px}.brief p{color:var(--m);font-size:14px}
+.brief div,.phs div{background:#0F2136;padding:20px 22px}.brief .n{font:11px "IBM Plex Mono",monospace;color:var(--c);letter-spacing:2px}.brief b{display:block;font-weight:500;font-size:19px;margin:4px 0 6px}.brief p{color:var(--m);font-size:14px}
 .phs b{display:block;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--c);font-weight:400;margin-bottom:4px}.phs span{color:var(--m);font-size:14px}
-.leg{width:100%;border-collapse:collapse;border:1px solid var(--b)}.leg td{padding:14px 16px;border-bottom:1px solid var(--b);vertical-align:middle;background:#07121F}.leg td:first-child{width:44px;text-align:center}.leg b{display:block;font-weight:500;font-size:16px}.leg span{color:var(--m);font-size:14px}.leg .ky{text-align:right;white-space:nowrap;font:12px "IBM Plex Mono",monospace;color:var(--m)}
+.leg{width:100%;border-collapse:collapse;border:1px solid var(--b)}.leg td{padding:14px 16px;border-bottom:1px solid var(--b);vertical-align:middle;background:#0F2136}.leg td:first-child{width:44px;text-align:center}.leg b{display:block;font-weight:500;font-size:16px}.leg span{color:var(--m);font-size:14px}.leg .ky{text-align:right;white-space:nowrap;font:12px "IBM Plex Mono",monospace;color:var(--m)}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%}.dot.b{background:#2BC4E8}.dot.a{background:#F5C451;box-shadow:0 0 0 5px rgba(245,196,81,.25)}.sq{display:inline-block;width:14px;height:14px;border:1px solid #F5C451;background:rgba(245,196,81,.12)}
 @media(max-width:600px){.leg .ky{white-space:normal;font-size:11px}}
 .shr{margin:4px 0 0}.shn{font-size:13px;color:var(--m);margin:2px 0 20px;max-width:620px}
@@ -46,6 +46,7 @@ canvas{width:100%;max-width:72vh;aspect-ratio:1/1;margin:0 auto;background:#040A
 <meta property="og:image" content="https://vexeom.com/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://vexeom.com/og-image.png"/>
+<link rel="stylesheet" href="/vx-pro.css?v=4"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/300.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/700.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css" media="print" onload="this.media='all'"><script src="/vx-pro.js?v=2" defer></script>
 </head><body><main>
 <div class="tag" id="scn">AWARENESS SIMULATION</div>
 <section id="intro"><h1>Vexeom Scan.</h1><p class="sub">A 90-second awareness simulation. You monitor a traffic scope and three instruments while the workload rises. Your task is to notice what matters, respond fast, and ignore what does not.</p>
@@ -99,19 +100,19 @@ function miss(e){stats.m++;stats.ph[e.ph][1]++;clear(e);$("mm").textContent=stat
 function fa(){stats.f++;fb("FALSE ALARM","#F5C451");}
 function respond(k,n){for(var i=0;i<ev.length;i++){if(ev[i].k===k){hit(ev[i],n);return;}}fa();}
 function pos(b){return[C+Math.cos(b.a)*b.r,C+Math.sin(b.a)*b.r];}
-function cd(n){x.fillStyle="rgba(4,10,18,.62)";x.fillRect(0,0,W,W);x.textAlign="center";x.fillStyle="#E8EDF2";x.font="300 160px Space Grotesk, sans-serif";x.fillText(String(Math.ceil((t0-n)/1000)),C,C+55);x.fillStyle="#2BC4E8";x.font="20px IBM Plex Mono, monospace";x.fillText("SCAN THE SCOPE AND THE INSTRUMENTS",C,C+130);x.textAlign="left";}
+function cd(n){x.fillStyle="rgba(9,25,46,.62)";x.fillRect(0,0,W,W);x.textAlign="center";x.fillStyle="#EEF3F8";x.font="300 160px Space Grotesk, sans-serif";x.fillText(String(Math.ceil((t0-n)/1000)),C,C+55);x.fillStyle="#2BC4E8";x.font="20px IBM Plex Mono, monospace";x.fillText("SCAN THE SCOPE AND THE INSTRUMENTS",C,C+130);x.textAlign="left";}
 function loop(n){if(!run)return;if(n<t0){draw(n,0);cd(n);raf=requestAnimationFrame(loop);return;}var s=(n-t0)/1000;if(s>=90){end();return;}var ph=phase(s),dt=n-last;last=n;$("ph").textContent=ph+1;$("tm").textContent=Math.ceil(90-s);
 if(n>=next){spawn(n,ph);next=n+GAP[ph]*(.75+R()*.5);}
 ev.slice().forEach(function(e){if(n-e.t>e.win)miss(e);});
 blips.forEach(function(b){b.a+=b.va*dt;b.r+=b.vr*dt;});draw(n,ph);raf=requestAnimationFrame(loop);}
-function draw(n,ph){x.fillStyle="#040A12";x.fillRect(0,0,W,W);x.strokeStyle="#12263A";x.lineWidth=2;
+function draw(n,ph){x.fillStyle="#09192E";x.fillRect(0,0,W,W);x.strokeStyle="#1F3854";x.lineWidth=2;
 [90,180,270,360].forEach(function(r){x.beginPath();x.arc(C,C,r,0,6.283);x.stroke();});
 x.beginPath();x.moveTo(C-370,C);x.lineTo(C+370,C);x.moveTo(C,C-370);x.lineTo(C,C+370);x.stroke();
 x.strokeStyle="rgba(239,91,91,.35)";x.setLineDash([6,8]);x.beginPath();x.arc(C,C,70,0,6.283);x.stroke();x.setLineDash([]);
 x.save();x.translate(C,C);x.rotate((n/1000*1.6)%6.283);var g=x.createLinearGradient(0,0,360,0);g.addColorStop(0,"rgba(43,196,232,.3)");g.addColorStop(1,"rgba(43,196,232,0)");x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.arc(0,0,360,-.35,0);x.closePath();x.fill();x.restore();
-x.fillStyle="#E8EDF2";x.beginPath();x.moveTo(C,C-12);x.lineTo(C+9,C+10);x.lineTo(C,C+5);x.lineTo(C-9,C+10);x.closePath();x.fill();
+x.fillStyle="#EEF3F8";x.beginPath();x.moveTo(C,C-12);x.lineTo(C+9,C+10);x.lineTo(C,C+5);x.lineTo(C-9,C+10);x.closePath();x.fill();
 blips.forEach(function(b){var p=pos(b);x.fillStyle=b.conf?"#F5C451":"#2BC4E8";x.beginPath();x.arc(p[0],p[1],b.conf?11:7,0,6.283);x.fill();if(b.conf){x.strokeStyle="rgba(245,196,81,.5)";x.lineWidth=2;x.beginPath();x.arc(p[0],p[1],20+6*Math.sin(n/120),0,6.283);x.stroke();}});
-x.fillStyle="#8296AB";x.font="20px IBM Plex Mono, monospace";x.fillText("PHASE "+(ph+1),24,40);}
+x.fillStyle="#9AB0C6";x.font="20px IBM Plex Mono, monospace";x.fillText("PHASE "+(ph+1),24,40);}
 cv.addEventListener("pointerdown",function(e2){if(!run||performance.now()<t0)return;var r=cv.getBoundingClientRect(),px=(e2.clientX-r.left)*W/r.width,py=(e2.clientY-r.top)*W/r.height,n=performance.now(),best=null,bd=1e9;
 ev.forEach(function(z){if(z.k!=="T")return;var p=pos(z.b),d=Math.hypot(p[0]-px,p[1]-py);if(d<bd){bd=d;best=z;}});
 if(best&&bd<60){hit(best,n);return;}

@@ -5,36 +5,37 @@
 <link rel="canonical" href="https://vexeom.com/caution.html"/><link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml"/><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
-:root{--b:#12263A;--s:#0A1320;--t:#E8EDF2;--m:#8296AB;--c:#2BC4E8}
+:root{--b:#1F3854;--s:#11243B;--t:#EEF3F8;--m:#9AB0C6;--c:#2BC4E8}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:linear-gradient(180deg,#050B14,#07121F);color:var(--t);font:17px/1.7 "Space Grotesk",sans-serif;min-height:100vh}
+body{background:linear-gradient(180deg,#0C1B2E,#0F2136);color:var(--t);font:17px/1.7 "Space Grotesk",sans-serif;min-height:100vh}
 main{max-width:1000px;margin:0 auto;padding:56px 5vw 100px}
 .tag{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);margin-bottom:14px}
 h1{font-weight:300;font-size:clamp(38px,6.5vw,72px);line-height:1.04;letter-spacing:-.03em;margin-bottom:14px}
 .sub{color:var(--m);max-width:660px;margin-bottom:26px}
-.btn{background:var(--c);color:#021018;border:0;font:12px "IBM Plex Mono",monospace;letter-spacing:3px;padding:16px 28px;cursor:pointer;text-decoration:none;display:inline-block;margin:0 12px 12px 0}
+.btn{background:var(--c);color:#0C1B2E;border:0;font:12px "IBM Plex Mono",monospace;letter-spacing:3px;padding:16px 28px;cursor:pointer;text-decoration:none;display:inline-block;margin:0 12px 12px 0}
 .btn.g{background:0;color:var(--t);border:1px solid var(--b)}
 .h3{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--m);font-weight:400;margin:34px 0 14px}
 .brief{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b);border:1px solid var(--b)}@media(max-width:700px){.brief{grid-template-columns:1fr}}
-.brief div{background:#07121F;padding:20px 22px}.brief .n{font:11px "IBM Plex Mono",monospace;color:var(--c);letter-spacing:2px}.brief b{display:block;font-weight:500;font-size:19px;margin:4px 0 6px}.brief p{color:var(--m);font-size:14px}
+.brief div{background:#0F2136;padding:20px 22px}.brief .n{font:11px "IBM Plex Mono",monospace;color:var(--c);letter-spacing:2px}.brief b{display:block;font-weight:500;font-size:19px;margin:4px 0 6px}.brief p{color:var(--m);font-size:14px}
 #game,#res{display:none}
 .hud{display:flex;justify-content:space-between;align-items:center;gap:8px;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m);margin-bottom:12px}
 .big{font-weight:300;font-size:96px;line-height:1;letter-spacing:-.04em}
 .rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--b);border:1px solid var(--b);margin:22px 0}
-.rg div{background:#07121F;padding:18px}.rg small{display:block;font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m)}.rg b{font-weight:300;font-size:28px}
+.rg div{background:#0F2136;padding:18px}.rg small{display:block;font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m)}.rg b{font-weight:300;font-size:28px}
 .ins2{border-left:2px solid var(--c);background:var(--s);padding:16px 20px;margin:0 0 18px;max-width:680px}
 .note{font-size:13px;color:var(--m);margin-top:30px;padding-top:18px;border-top:1px solid var(--b);max-width:720px}
 .hist{font:12px "IBM Plex Mono",monospace;letter-spacing:1px;color:var(--m);margin-top:8px}
-.stage{background:#040A12;border:1px solid var(--b);height:min(56vh,440px);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.stage{background:#09192E;border:1px solid var(--b);height:min(56vh,440px);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .mc{width:min(72%,320px);aspect-ratio:2/1;border:2px solid #3a2f10;background:#120E04;display:flex;align-items:center;justify-content:center;text-align:center;font:500 clamp(18px,3vw,26px)/1.2 "IBM Plex Mono",monospace;letter-spacing:4px;color:#4a3c14}
 .mc.on{background:#F5C451;border-color:#F5C451;color:#1a1200;box-shadow:0 0 70px rgba(245,196,81,.55)}
 .st{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--m);margin-top:24px;min-height:20px;text-align:center;padding:0 16px}
 .st.big2{font:300 44px "Space Grotesk",sans-serif;letter-spacing:-.02em;color:var(--t)}
-.dots{display:flex;gap:8px}.dots i{width:9px;height:9px;border-radius:50%;background:#12263A}.dots i.d{background:var(--c)}
+.dots{display:flex;gap:8px}.dots i{width:9px;height:9px;border-radius:50%;background:#1F3854}.dots i.d{background:var(--c)}
 .shr{margin:4px 0 0}.shn{font-size:13px;color:var(--m);margin:2px 0 20px;max-width:620px}
 </style><meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Vexeom"/>
 <meta name="twitter:image" content="https://vexeom.com/og-image.png"/>
+<link rel="stylesheet" href="/vx-pro.css?v=4"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/300.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/700.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css" media="print" onload="this.media='all'"><script src="/vx-pro.js?v=2" defer></script>
 </head><body><main>
 <div class="tag">MINI GAMES · MASTER CAUTION</div>
 <section id="intro"><h1>Master Caution.</h1><p class="sub">In the cockpit, the master caution light demands an immediate response. When it comes on, hit it. Five lights, about thirty seconds. Don't jump the gun.</p>
