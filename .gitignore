@@ -2,3 +2,5 @@
 .env*
 .vx-backup/
 vx-audit.txt
+.DS_Store
+node_modules/
