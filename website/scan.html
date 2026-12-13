@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Vexeom Scan — Awareness Simulation</title><meta name="description" content="A 90-second flight awareness simulation. Scan the scope and instruments, respond to events as workload rises, and get your Awareness Index and reaction time."/><link rel="canonical" href="https://vexeom.com/scan"/><link rel="icon" href="favicon.svg?v=3" type="image/svg+xml"/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet"/>
 <style>
 :root{--b:#1F3854;--s:#11243B;--t:#EEF3F8;--m:#9AB0C6;--c:#2BC4E8;--a:#F5C451}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:linear-gradient(180deg,#0C1B2E,#0F2136);color:var(--t);font:17px/1.7 "Space Grotesk",sans-serif;min-height:100vh}
+body{background:linear-gradient(180deg,#0C1B2E,#0F2136);color:var(--t);font:17px/1.7 "IBM Plex Sans",sans-serif;min-height:100vh}
 main{max-width:1000px;margin:0 auto;padding:56px 5vw 100px}
 .tag{font:11px "IBM Plex Mono",monospace;letter-spacing:3px;color:var(--c);margin-bottom:14px}
 h1{font-weight:300;font-size:clamp(38px,6.5vw,72px);line-height:1.04;letter-spacing:-.03em;margin-bottom:14px}
@@ -21,7 +20,7 @@ h1{font-weight:300;font-size:clamp(38px,6.5vw,72px);line-height:1.04;letter-spac
 canvas{width:100%;max-width:72vh;aspect-ratio:1/1;margin:0 auto;background:#09192E;border:1px solid var(--b);display:block;touch-action:manipulation}
 .panel{display:grid;gap:10px;align-content:start}@media(max-width:760px){.panel{grid-template-columns:repeat(3,1fr)}}
 .ins{background:var(--s);border:1px solid var(--b);padding:14px;text-align:left;color:var(--t);font:inherit;cursor:pointer;transition:border-color .15s,background .15s}
-.ins small{display:block;font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m)}.ins b{display:block;font:300 22px "Space Grotesk",sans-serif;margin-top:2px}
+.ins small{display:block;font:10px "IBM Plex Mono",monospace;letter-spacing:2px;color:var(--m)}.ins b{display:block;font:300 22px "IBM Plex Sans",sans-serif;margin-top:2px}
 .ins.alert{border-color:var(--a);background:rgba(245,196,81,.08);animation:bl .6s steps(2) infinite}.ins.alert b{color:var(--a)}@keyframes bl{50%{border-color:var(--b)}}
 .fb{height:22px;font:11px "IBM Plex Mono",monospace;letter-spacing:2px;margin-top:10px}
 .big{font-weight:300;font-size:96px;line-height:1;letter-spacing:-.04em}
@@ -46,7 +45,7 @@ canvas{width:100%;max-width:72vh;aspect-ratio:1/1;margin:0 auto;background:#0919
 <meta property="og:image" content="https://vexeom.com/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://vexeom.com/og-image.png"/>
-<link rel="stylesheet" href="/vx-pro.css?v=5"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/300.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/700.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css" media="print" onload="this.media='all'"><script src="/vx-pro.js?v=2" defer></script>
+<link rel="stylesheet" href="/vx-pro.css?v=5"><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/300.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo@5/700.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/300.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css" media="print" onload="this.media='all'"><script src="/vx-pro.js?v=2" defer></script>
 </head><body><main>
 <div class="tag" id="scn">AWARENESS SIMULATION</div>
 <section id="intro"><h1>Vexeom Scan.</h1><p class="sub">A 90-second awareness simulation. You monitor a traffic scope and three instruments while the workload rises. Your task is to notice what matters, respond fast, and ignore what does not.</p>
@@ -71,7 +70,7 @@ canvas{width:100%;max-width:72vh;aspect-ratio:1/1;margin:0 auto;background:#0919
 <button class="btn" id="again">RUN AGAIN</button><a class="btn g" href="games.html">ALL MINI GAMES</a><a class="btn g" href="survey.html">TAKE THE SURVEY</a>
 <p class="note">Vexeom Scan is a training-style awareness exercise. It is not an aptitude test, a selection tool, or a clinical, aeromedical or fitness-to-fly assessment. Results stay on this device.</p></section>
 </main>
-<link rel="stylesheet" href="/site.css?v=8"/><script src="/site.js?v=8" defer></script>
+<link rel="stylesheet" href="/site.css?v=9"/><script src="/site.js?v=9" defer></script>
 <script>
 (function(){
 function $(i){return document.getElementById(i);}
