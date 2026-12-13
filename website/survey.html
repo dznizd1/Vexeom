@@ -83,7 +83,7 @@ input[type=text]{background:#0C1B2E;border:1px solid var(--b);color:var(--t);fon
 <section id="sr" class="hide"><div class="tag" id="rt"></div><div id="res"></div>
 <div class="note"><div class="nr"><b>SCOPE</b><span>Self-reported indicators for awareness. Not a clinical, psychological, aeromedical or fitness-to-fly assessment, and not a substitute for professional advice.</span></div><div class="nr"><b>REPORTING</b><span>Safety concerns can be raised confidentially through CHIRP or your organisation's reporting system.</span></div><div class="nr"><b>SUPPORT</b><span>Peer support programme or employee assistance · Samaritans 116 123 (UK, 24 hours).</span></div></div></section>
 </main><div id="pdf"></div>
-<link rel="stylesheet" href="/site.css?v=10"/><script src="/site.js?v=10" defer></script>
+<link rel="stylesheet" href="/site.css?v=10"/><script src="/site.js?v=11" defer></script>
 <script>
 (function(){
 function $(i){return document.getElementById(i);}function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
@@ -122,7 +122,7 @@ var PAT=[[["fatigue","workload","balance"],"Recovery deficit","Fatigue is elevat
 function pattern(sc){for(var i=0;i<PAT.length;i++){var k=PAT[i][0];if(sc[k[0]]>55&&k.filter(function(x){return sc[x]>55;}).length>=2)return PAT[i];}return null;}
 function pdf(d,ref){var P=$("pdf");P.textContent="";var dt=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"}),rr=100-d.scores.overall,b=bd(rr),G=d.guidance||[],SG=d.strengths||[],pg=0,rm=d.role==="other"?"General aviation":"Pilot",keys=Object.keys(d.labels).filter(function(k){return d.scores[k]!=null;});
 function page(cls){var s=el("section","pp"+(cls?" "+cls:""));P.appendChild(s);pg++;if(!cls){var h=el("div","hd mono");h.appendChild(el("span",null,"Vexeom · Pressure Report"));h.appendChild(el("span",null,ref+" · Confidential"));s.appendChild(h);var f=el("div","ft mono");f.appendChild(el("span",null,"Vexeom · Confidential"));f.appendChild(el("span",null,String(pg)));s.appendChild(f);}return s;}
-var cv=page("cover"),top=el("div"),lg=el("div","logo");lg.innerHTML='VEX<b>E</b>OM';top.appendChild(lg);top.appendChild(el("div","mono cs","Career-risk intelligence for aviation"));cv.appendChild(top);
+var cv=page("cover"),top=el("div"),lg=el("div","logo");lg.innerHTML='VEX<b>E</b>OM';top.appendChild(lg);top.appendChild(el("div","mono cs","Pressure intelligence for aviation"));cv.appendChild(top);
 var mid=el("div");mid.appendChild(el("div","stamp mono","Confidential"));var h1=el("h1");h1.innerHTML="Pressure<br>Report";mid.appendChild(h1);mid.appendChild(el("p","cl","A private assessment of the pressures behind your aviation career: where they sit, how they connect, and where to focus first."));cv.appendChild(mid);
 var mt=el("div","meta mono");[["Report reference",ref],["Date",dt],["Scope","Aviation professionals"],["Instrument","Version "+(d.version||"3.0")+" · "+(d.items||20)+" items"]].forEach(function(x){var q=el("div");q.appendChild(el("span",null,x[0]));q.appendChild(document.createTextNode(x[1]));mt.appendChild(q);});cv.appendChild(mt);
 var s2=page();s2.appendChild(el("h2",null,"Executive summary"));var big=el("div","big"),sc=el("div","score");sc.style.borderTopColor=b[1];sc.appendChild(el("div","mono mut","Overall resilience"));sc.appendChild(el("b",null,String(rr)));var bn=el("div","mono",b[2]);bn.style.color=b[1];sc.appendChild(bn);sc.appendChild(el("div","sm mut","0–100 · higher means pressure is better contained"));big.appendChild(sc);

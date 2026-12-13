@@ -12,7 +12,7 @@ document.body.insertBefore(bar,document.body.firstChild);
 var overlays=[];
 function overlay(inner){var o=h("div","vx-ov"),x=h("button","vx-x","×");x.setAttribute("aria-label","Close");x.onclick=function(){o.classList.remove("on");};o.appendChild(x);o.appendChild(inner);document.body.appendChild(o);overlays.push(o);return o;}
 document.addEventListener("keydown",function(e){if(e.key==="Escape")overlays.forEach(function(o){o.classList.remove("on");});});
-var G=[["Platform",[["How it works","platform.html"],["The nine indicators","intelligence.html"],["Methodology","methodology.html"]]],["Individuals",[["Pressure survey","survey.html"],["Membership","access.html"]]],["Mini games",[["All mini games","games.html"],["Vexeom Scan","scan.html"],["Instrument Check","instruments.html"],["Master Caution","caution.html"]]],["Organisations",[["Command","command.html"],["Enquire","command-apply.html"]]],["Resources",[["Research","blog-pilot-dropout.html"],["Sources","sources.html"]]]];
+var G=[["Platform",[["How it works","platform.html"],["The nine indicators","intelligence.html"],["Methodology","methodology.html"]]],["Organisations",[["Command","command.html"],["Enquire","command-apply.html"]]],["Individuals",[["Pressure survey","survey.html"],["Membership","access.html"]]],["Mini games",[["All mini games","games.html"],["Vexeom Scan","scan.html"],["Instrument Check","instruments.html"],["Master Caution","caution.html"]]],["Resources",[["Research","blog-pilot-dropout.html"],["Sources","sources.html"]]]];
 var menu=h("div","vx-m vx-m2"),cols=h("div","vx-cols");
 G.forEach(function(g){var c=h("div","vx-col");c.appendChild(h("div","vx-lab",g[0]));g[1].forEach(function(l){var a=h("a",null,l[0]);a.href=l[1];if(l[1]===P+".html")a.className="cur";c.appendChild(a);});cols.appendChild(c);});menu.appendChild(cols);
 var cta=h("div","vx-cta"),a1=h("a","vx-p","Take the survey"),a2=h("a","vx-o","For organisations");a1.href="survey.html";a2.href="command.html";cta.appendChild(a1);cta.appendChild(a2);menu.appendChild(cta);
@@ -87,11 +87,12 @@ d.addEventListener("mousedown",function(){ring.classList.add("dn");});d.addEvent
 (function(){if(document.getElementById("vx-ft")||document.querySelector("footer"))return;
 var P=(location.pathname.split("/").pop()||"index").replace(".html","");if(["scan","instruments","caution","checkout","paid"].indexOf(P)>-1)return;
 var C=[["Platform",[["How it works","platform.html"],["The nine indicators","intelligence.html"],["Methodology","methodology.html"],["Sources","sources.html"]]],
+["Organisations",[["Command","command.html"],["Enquire","command-apply.html"]]],
 ["Individuals",[["Pressure survey","survey.html"],["Membership","access.html"],["Mini games","games.html"],["Account","account.html"]]],
 ["Organisations",[["Command","command.html"],["Enquire","command-apply.html"]]],
-["Company",[["Privacy","privacy.html"],["Terms","terms.html"],["Security","/.well-known/security.txt"],["Contact","mailto:info@vexeom.com"]]]];
+["Company",[["Privacy","privacy.html"],["Terms","terms.html"],["info@vexeom.com","mailto:info@vexeom.com"]]]];
 var f=document.createElement("footer");f.id="vx-ft";var g=document.createElement("div");g.className="vx-ftg";
-var b=document.createElement("div");b.className="vx-ftb";b.innerHTML='<a class="vx-logo" href="index.html">VEX<span>E</span>OM</a><p>Career-risk intelligence for aviation.</p>';g.appendChild(b);
+var b=document.createElement("div");b.className="vx-ftb";b.innerHTML='<a class="vx-logo" href="index.html">VEX<span>E</span>OM</a><p>Pressure intelligence for aviation.</p>';g.appendChild(b);
 C.forEach(function(c){var d=document.createElement("div");var h=document.createElement("div");h.className="vx-lab";h.textContent=c[0];d.appendChild(h);c[1].forEach(function(l){var a=document.createElement("a");a.textContent=l[0];a.href=l[1];d.appendChild(a);});g.appendChild(d);});
 f.appendChild(g);var z=document.createElement("div");z.className="vx-ftz";z.innerHTML="<span>© "+new Date().getFullYear()+" Vexeom</span><span>Not a clinical, psychological or aeromedical assessment.</span>";f.appendChild(z);
 document.body.appendChild(f);document.body.classList.add("vx-has-ft");})();
