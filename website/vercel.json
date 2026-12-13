@@ -1,14 +1,4 @@
 {
-  "crons": [
-    {
-      "path": "/api/news-cron",
-      "schedule": "0 6 * * *"
-    },
-    {
-      "path": "/api/digest",
-      "schedule": "0 7 * * *"
-    }
-  ],
   "rewrites": [
     {
       "source": "/api/unsubscribe",
@@ -62,6 +52,38 @@
           "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/news",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/news.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/daily-brief",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/daily-brief.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/get-started",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/get-started.html",
+      "destination": "/",
+      "permanent": true
     }
   ]
 }

@@ -33,7 +33,7 @@ out.forEach(function(p){sr.appendChild(row(p[0],p[3],p[1],false));});
 if(q.length){var n=0;(news||[]).forEach(function(i){if(n<5&&/^https:/.test(i.url||"")&&hit(q,(i.title||"")+" "+(i.summary||""))){sr.appendChild(row(i.title,i.source+" — news",i.url,true));n++;}});if(!out.length&&!n){sr.appendChild(h("p",null,"No results. Try survey, pricing, methodology or Command."));}}}
 si.oninput=render;
 si.onkeydown=function(e){if(e.key==="Enter"){var a=sr.querySelector("a");if(a)a.click();}};
-document.getElementById("vx-s").onclick=function(){so.classList.add("on");si.value="";render();si.focus();if(news===null){news=[];fetch("/api/news").then(function(r){return r.json();}).then(function(d){news=d.items||[];if(si.value)render();}).catch(function(){});}};
+document.getElementById("vx-s").onclick=function(){so.classList.add("on");si.value="";render();si.focus();news=[];};
 function cget(){try{return JSON.parse(localStorage.getItem("vx_consent"));}catch(e){return null;}}
 function cset(o){o.t=Date.now();try{localStorage.setItem("vx_consent",JSON.stringify(o));}catch(e){}var b=document.getElementById("vx-ck");if(b)b.remove();}
 function cookieModal(){var c=cget()||{a:false,m:false},m=h("div","vx-mod on"),b=h("div","vx-box");b.appendChild(h("h3",null,"Cookie settings"));
