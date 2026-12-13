@@ -62,21 +62,21 @@ canvas{width:100%;max-width:72vh;aspect-ratio:1/1;margin:0 auto;background:#0919
 <div class="phs"><div><b>PHASE 1 · 0–30 S</b><span>Settled. Events are spaced out.</span></div><div><b>PHASE 2 · 30–60 S</b><span>Busier, with shorter response windows.</span></div><div><b>PHASE 3 · 60–90 S</b><span>High workload. Events overlap.</span></div></div>
 <h3 class="h3">SCORING</h3>
 <p class="sub" style="font-size:15px;margin-bottom:24px">Your <b style="color:var(--t);font-weight:500">Awareness Index</b> (0–100) weights accuracy at 65% and reaction speed at 35%, minus 3 points per false alarm. You also see your mean reaction time and how your accuracy changed as workload rose. A new scenario runs each month.</p>
-<button class="btn" id="start">BEGIN SCAN</button><a class="btn g" href="games.html">ALL MINI GAMES</a><div class="hist" id="pb"></div></section>
+<button class="btn" id="start">BEGIN SCAN</button><a class="btn g" href="games.html">ALL DRILLS</a><div class="hist" id="pb"></div></section>
 <section id="game"><div class="hud"><span>PHASE <b id="ph">1</b> / 3</span><span>TIME <b id="tm">90</b></span><span>RESOLVED <b id="hh">0</b> · MISSED <b id="mm">0</b></span></div>
 <div class="wrap"><canvas id="cv" width="800" height="800"></canvas><div class="panel"><button class="ins" id="iA" type="button"><small>ALT</small><b id="vA">FL350</b></button><button class="ins" id="iF" type="button"><small>FUEL</small><b id="vF">BAL</b></button><button class="ins" id="iS" type="button"><small>SYS</small><b id="vS">NORM</b></button></div></div><div class="fb" id="fb"></div></section>
 <section id="res"><div class="tag">YOUR RESULT</div><div class="big" id="ri">0</div><div class="tag" id="rb" style="margin-top:10px"></div>
 <div class="grid"><div><small>MEAN REACTION</small><b id="rt">0</b></div><div><small>ACCURACY</small><b id="ra">0</b></div><div><small>FALSE ALARMS</small><b id="rf">0</b></div><div><small>PERSONAL BEST</small><b id="rp">0</b></div></div>
 <div class="ins2" id="rx"></div><div id="sh" class="shr"></div><p class="shn">LinkedIn shares the link. Copy your result first and paste it into your post.</p>
-<button class="btn" id="again">RUN AGAIN</button><a class="btn g" href="games.html">ALL MINI GAMES</a><a class="btn g" href="survey.html">TAKE THE SURVEY</a>
+<button class="btn" id="again">RUN AGAIN</button><a class="btn g" href="games.html">ALL DRILLS</a><a class="btn g" href="survey.html">TAKE THE SURVEY</a>
 <p class="note">Vexeom Scan is a training-style awareness exercise. It is not an aptitude test, a selection tool, or a clinical, aeromedical or fitness-to-fly assessment. Results stay on this device.</p></section>
 </main>
-<link rel="stylesheet" href="/site.css?v=11"/><script src="/site.js?v=13" defer></script>
+<link rel="stylesheet" href="/site.css?v=11"/><script src="/site.js?v=14" defer></script>
 <script>
 (function(){
 function $(i){return document.getElementById(i);}
 var now=new Date(),MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],seed=now.getFullYear()*100+now.getMonth()+1;
-$("scn").textContent="MINI GAMES · VEXEOM SCAN · SCENARIO "+MON[now.getMonth()]+" "+now.getFullYear();
+$("scn").textContent="DRILLS · VEXEOM SCAN · SCENARIO "+MON[now.getMonth()]+" "+now.getFullYear();
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
 var R,cv=$("cv"),x=cv.getContext("2d"),W=800,C=400,GAP=[2600,1900,1300],WIN=[3200,2700,2200],run=false,t0,last,next,blips,ev,stats,raf;
@@ -100,7 +100,7 @@ function miss(e){stats.m++;stats.ph[e.ph][1]++;clear(e);$("mm").textContent=stat
 function fa(){stats.f++;fb("FALSE ALARM","#F5C451");}
 function respond(k,n){for(var i=0;i<ev.length;i++){if(ev[i].k===k){hit(ev[i],n);return;}}fa();}
 function pos(b){return[C+Math.cos(b.a)*b.r,C+Math.sin(b.a)*b.r];}
-function cd(n){x.fillStyle="rgba(9,25,46,.62)";x.fillRect(0,0,W,W);x.textAlign="center";x.fillStyle="#EEF3F8";x.font="300 160px Space Grotesk, sans-serif";x.fillText(String(Math.ceil((t0-n)/1000)),C,C+55);x.fillStyle="#2BC4E8";x.font="20px IBM Plex Mono, monospace";x.fillText("SCAN THE SCOPE AND THE INSTRUMENTS",C,C+130);x.textAlign="left";}
+function cd(n){x.fillStyle="rgba(9,25,46,.62)";x.fillRect(0,0,W,W);x.textAlign="center";x.fillStyle="#EEF3F8";x.font="300 160px Archivo, IBM Plex Sans, sans-serif";x.fillText(String(Math.ceil((t0-n)/1000)),C,C+55);x.fillStyle="#2BC4E8";x.font="20px IBM Plex Mono, monospace";x.fillText("SCAN THE SCOPE AND THE INSTRUMENTS",C,C+130);x.textAlign="left";}
 function loop(n){if(!run)return;if(n<t0){draw(n,0);cd(n);raf=requestAnimationFrame(loop);return;}var s=(n-t0)/1000;if(s>=90){end();return;}var ph=phase(s),dt=n-last;last=n;$("ph").textContent=ph+1;$("tm").textContent=Math.ceil(90-s);
 if(n>=next){spawn(n,ph);next=n+GAP[ph]*(.75+R()*.5);}
 ev.slice().forEach(function(e){if(n-e.t>e.win)miss(e);});
@@ -122,7 +122,7 @@ document.addEventListener("keydown",function(e2){if(!run||performance.now()<t0||
 function end(){run=false;cancelAnimationFrame(raf);ev.slice().forEach(function(e){miss(e);});
 var tot=stats.h+stats.m,acc=tot?stats.h/tot:0,mrt=stats.rt.length?stats.rt.reduce(function(a,b){return a+b;},0)/stats.rt.length:0,spd=stats.rt.length?Math.max(0,Math.min(1,(2500-mrt)/1700)):0,idx=Math.max(0,Math.min(100,Math.round(100*(.65*acc+.35*spd)-3*stats.f)));
 var h=ls("vxscan")||[],pb=Math.max.apply(null,[idx].concat(h.map(function(z){return z.i;})));h.push({i:idx,d:Date.now()});ls("vxscan",h.slice(-20));
-var bd=idx>=85?["EXCEPTIONAL","#3DDC97"]:idx>=70?["SHARP","#9BD35A"]:idx>=55?["STEADY","#F5C451"]:idx>=40?["STRETCHED","#F59E42"]:["OVERLOADED","#EF5B5B"];
+var bd=idx>=85?["VERY HIGH","#3DDC97"]:idx>=70?["HIGH","#9BD35A"]:idx>=55?["TYPICAL","#F5C451"]:idx>=40?["LOWER","#F59E42"]:["LOW","#EF5B5B"];
 $("ri").textContent=idx;$("ri").style.color=bd[1];$("rb").textContent="AWARENESS INDEX · "+bd[0];$("rb").style.color=bd[1];
 $("rt").textContent=mrt?Math.round(mrt)+" ms":"—";$("ra").textContent=Math.round(acc*100)+"%";$("rf").textContent=stats.f;$("rp").textContent=pb;
 var pa=stats.ph.map(function(p){var t=p[0]+p[1];return t?Math.round(100*p[0]/t):null;}),msg;
