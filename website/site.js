@@ -95,3 +95,6 @@ var b=document.createElement("div");b.className="vx-ftb";b.innerHTML='<a class="
 C.forEach(function(c){var d=document.createElement("div");var h=document.createElement("div");h.className="vx-lab";h.textContent=c[0];d.appendChild(h);c[1].forEach(function(l){var a=document.createElement("a");a.textContent=l[0];a.href=l[1];d.appendChild(a);});g.appendChild(d);});
 f.appendChild(g);var z=document.createElement("div");z.className="vx-ftz";z.innerHTML="<span>© "+new Date().getFullYear()+" Vexeom</span><span>Not a clinical, psychological or aeromedical assessment.</span>";f.appendChild(z);
 document.body.appendChild(f);document.body.classList.add("vx-has-ft");})();
+
+/* vx-analytics */
+(function(){if(document.getElementById("vx-va"))return;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};var s=document.createElement("script");s.id="vx-va";s.defer=true;s.src="/_vercel/insights/script.js";document.head.appendChild(s);})();
