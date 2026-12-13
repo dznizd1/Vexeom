@@ -4,11 +4,11 @@ import { createClient } from '@supabase/supabase-js';
 // Vexeom Pilot Pressure Survey, instrument v2.0
 // [id, indicator, text, reversed]  reversed = resilience-keyed (scored 6 - x)
 const CORE = [
-  ['f1', 'fatigue', "I have felt too tired to perform at my best, even after a full night's rest.", 0],
+  ['f1', 'fatigue', "I have started a duty or training session already tired.", 0],
   ['f2', 'fatigue', 'I have felt alert and able to concentrate throughout my duties.', 1],
-  ['w1', 'workload', 'The demands of my duties have exceeded what I can sustain.', 0],
+  ['w1', 'workload', 'My workload or training schedule has been more than I can keep up with.', 0],
   ['w2', 'workload', 'I have had enough time to prepare and complete my work to the standard I expect.', 1],
-  ['m1', 'finance', 'Money worries have affected my sleep, focus or decisions.', 0],
+  ['m1', 'finance', 'Money worries have been on my mind during work or training.', 0],
   ['m6', 'finance', 'I have known how I will fund the next stage of my training or career.', 1],
   ['s1', 'security', 'I have worried that my role, contract or progression could be taken away.', 0],
   ['s2', 'security', 'I feel confident about my position in the industry over the next year.', 1],
@@ -18,7 +18,7 @@ const CORE = [
   ['v2', 'voice', 'I believe I could raise a safety concern without negative consequences.', 1],
   ['b1', 'balance', 'My schedule has stopped me being present for family, friends or commitments that matter to me.', 0],
   ['b2', 'balance', 'I have had enough time away from work to properly recover.', 1],
-  ['r1', 'retention', 'I have considered leaving the industry, or my current employer.', 0],
+  ['r1', 'retention', 'I have seriously thought about quitting my training, my job or aviation altogether.', 0],
   ['r2', 'retention', 'I can see myself still pursuing this career in three years.', 1],
 ];
 const PILOT = [
