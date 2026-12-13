@@ -1,3 +1,4 @@
 .vercel
 .env*
 .vx-backup/
+vx-audit.txt
