@@ -7,7 +7,7 @@ function ic(p){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="non
 var SI=ic('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'),UI=ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'),MI=ic('<path d="M3 7h18M3 12h18M3 17h18"/>');
 [].forEach.call(document.querySelectorAll("body>nav,body>header,.nav,.navbar,#nav"),function(n){n.style.display="none";});
 var bar=h("div");bar.id="vx-bar";
-bar.innerHTML='<a class="vx-logo" href="index.html">VEX<span>E</span>OM</a><div class="vx-r"><button id="vx-s" aria-label="Search">'+SI+'</button><a href="account.html" aria-label="Member sign in" title="Member sign in">'+UI+'</a><button id="vx-m" aria-label="Menu">'+MI+'</button></div>';
+bar.innerHTML='<a class="vx-logo" href="index.html">VEX<span>E</span>OM</a><div class="vx-r"><a href="account.html" aria-label="Member sign in" title="Member sign in">'+UI+'</a><button id="vx-m" aria-label="Menu">'+MI+'</button></div>';
 document.body.insertBefore(bar,document.body.firstChild);
 var overlays=[];
 function overlay(inner){var o=h("div","vx-ov"),x=h("button","vx-x","×");x.setAttribute("aria-label","Close");x.onclick=function(){o.classList.remove("on");};o.appendChild(x);o.appendChild(inner);document.body.appendChild(o);overlays.push(o);return o;}
@@ -33,7 +33,7 @@ out.forEach(function(p){sr.appendChild(row(p[0],p[3],p[1],false));});
 if(q.length){var n=0;(news||[]).forEach(function(i){if(n<5&&/^https:/.test(i.url||"")&&hit(q,(i.title||"")+" "+(i.summary||""))){sr.appendChild(row(i.title,i.source+" — news",i.url,true));n++;}});if(!out.length&&!n){sr.appendChild(h("p",null,"No results. Try survey, pricing, methodology or Command."));}}}
 si.oninput=render;
 si.onkeydown=function(e){if(e.key==="Enter"){var a=sr.querySelector("a");if(a)a.click();}};
-document.getElementById("vx-s").onclick=function(){so.classList.add("on");si.value="";render();si.focus();news=[];};
+var vxs=document.getElementById("vx-s");if(vxs)vxs.onclick=function(){so.classList.add("on");si.value="";render();si.focus();news=[];};
 function cget(){try{return JSON.parse(localStorage.getItem("vx_consent"));}catch(e){return null;}}
 function cset(o){o.t=Date.now();try{localStorage.setItem("vx_consent",JSON.stringify(o));}catch(e){}var b=document.getElementById("vx-ck");if(b)b.remove();}
 function cookieModal(){var c=cget()||{a:false,m:false},m=h("div","vx-mod on"),b=h("div","vx-box");b.appendChild(h("h3",null,"Cookie settings"));
