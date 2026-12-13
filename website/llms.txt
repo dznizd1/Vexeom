@@ -1,0 +1,28 @@
+# Vexeom
+
+> Career-risk intelligence for aviation. Vexeom measures the pressure behind an aviation career through a short, anonymous assessment, and gives aviation organisations anonymous group insight. Its purpose is awareness and safety, not judgement.
+
+Vexeom is open to anyone in aviation and aerospace: pilots, cadets, student pilots, cabin crew, engineers, controllers and other professionals.
+
+## Products
+- Snapshot (free): 4 questions, a quick read on pressure indicators.
+- Full assessment: 20 questions covering fatigue and sleep, workload, financial pressure, job security, morale, speaking up, work-life balance, intent to stay and operational pressure. Produces a confidential report with priority areas, strengths and a 90-day plan.
+- Atlas (£99.99 per month, cancel any time): full assessment, history and change tracking, guidance and the PDF report.
+- Citadel (£749.99 one-time): permanent access to everything in Atlas, plus priority support.
+- Command (for organisations): anonymous group results for airlines, flight schools and aviation firms. Results appear only for groups of 10 or more; individuals are never identified.
+- Mini games: Vexeom Scan, Instrument Check and Master Caution, short simulations that can be shared on LinkedIn.
+
+## Privacy
+Individual answers are scored for the person's own report. Organisations never see individual responses. Vexeom is not a clinical or diagnostic service.
+
+## Key pages
+- [Home](https://vexeom.com/)
+- [Pressure survey](https://vexeom.com/survey)
+- [Membership and pricing](https://vexeom.com/access)
+- [Command for organisations](https://vexeom.com/command)
+- [Methodology](https://vexeom.com/methodology)
+- [Sources](https://vexeom.com/sources)
+- [Mini games](https://vexeom.com/games)
+
+## Contact
+info@vexeom.com

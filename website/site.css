@@ -56,3 +56,7 @@ html,body,body *{cursor:auto!important}a,a *,button,button *,label,select,input[
 .vx-ut a{font:11px "IBM Plex Mono",monospace;letter-spacing:2px;text-transform:uppercase;color:#8296AB;text-decoration:none}.vx-ut a:hover{color:#2BC4E8}
 
 @media(min-width:861px){.vx-cols{grid-template-columns:repeat(5,1fr);gap:32px}}
+
+/* vx-a11y */
+:focus-visible{outline:2px solid #2BC4E8;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

@@ -81,7 +81,7 @@ input[type=text]{background:#050B14;border:1px solid var(--b);color:var(--t);fon
 <section id="sr" class="hide"><div class="tag" id="rt"></div><div id="res"></div>
 <div class="note"><div class="nr"><b>SCOPE</b><span>Self-reported indicators for awareness. Not a clinical, psychological, aeromedical or fitness-to-fly assessment, and not a substitute for professional advice.</span></div><div class="nr"><b>REPORTING</b><span>Safety concerns can be raised confidentially through CHIRP or your organisation's reporting system.</span></div><div class="nr"><b>SUPPORT</b><span>Peer support programme or employee assistance · Samaritans 116 123 (UK, 24 hours).</span></div></div></section>
 </main><div id="pdf"></div>
-<link rel="stylesheet" href="/site.css?v=4"/><script src="/site.js?v=4" defer></script>
+<link rel="stylesheet" href="/site.css?v=5"/><script src="/site.js?v=5" defer></script>
 <script>
 (function(){
 function $(i){return document.getElementById(i);}function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
@@ -182,4 +182,15 @@ var act=el("div","noprint");if(d.plan==="citadel"||d.plan==="firm"||d.plan==="at
 c.appendChild(act);if(d.saved)c.appendChild(el("p","msg","Saved to your account history."));if(d.shared)c.appendChild(el("p","msg","Your anonymous scores were added to your firm's group results."));}
 show("sr");}).catch(function(){$("go").disabled=false;$("qe").textContent="Something went wrong. Please try again.";});};
 })();
-</script></body></html>
+</script><script id="vxconsent">(function(){var q=document.getElementById("oq"),f=document.getElementById("of");if(!q||!f)return;
+var a=q.parentElement;while(a&&!a.contains(f))a=a.parentElement;if(!a)return;
+var d=document.createElement("div");d.className="vx-consent";d.innerHTML='<label><input type="checkbox" id="vxok"> <span>I agree that Vexeom will process my answers, which include information about my wellbeing and health, to produce my confidential report. I can withdraw at any time. <a href="/privacy">Privacy notice</a></span></label><p id="vxokm" role="alert"></p>';
+a.parentNode.insertBefore(d,a.nextSibling);var c=d.querySelector("#vxok"),m=d.querySelector("#vxokm");
+c.addEventListener("change",function(){if(c.checked){m.textContent="";d.classList.remove("vx-need")}});
+function gate(e){if(c.checked)return;var t=e.target.closest&&e.target.closest("#oq,#of");if(!t)return;if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;
+e.preventDefault();e.stopImmediatePropagation();m.textContent="Please confirm consent to begin.";d.classList.add("vx-need");c.focus()}
+["click","keydown","touchend"].forEach(function(ev){document.addEventListener(ev,gate,true)})})();</script>
+<style>.vx-consent{max-width:720px;margin:22px auto 0;font:13px/1.6 "IBM Plex Mono",Menlo,monospace;color:#8296AB;text-align:left}
+.vx-consent label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.vx-consent input{accent-color:#2BC4E8;width:16px;height:16px;margin-top:3px;flex:none}
+.vx-consent a{color:#2BC4E8}.vx-consent p{margin:8px 0 0 28px;color:#E8A23B;min-height:1em}.vx-consent.vx-need label{color:#E8EDF2}</style>
+</body></html>
