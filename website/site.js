@@ -88,8 +88,7 @@ d.addEventListener("mousedown",function(){ring.classList.add("dn");});d.addEvent
 var P=(location.pathname.split("/").pop()||"index").replace(".html","");if(["scan","instruments","caution","checkout","paid"].indexOf(P)>-1)return;
 var C=[["Platform",[["How it works","platform.html"],["The nine indicators","intelligence.html"],["Methodology","methodology.html"],["Sources","sources.html"]]],
 ["Organisations",[["Command","command.html"],["Enquire","command-apply.html"]]],
-["Individuals",[["Pressure survey","survey.html"],["Membership","access.html"],["Mini games","games.html"],["Account","account.html"]]],
-["Organisations",[["Command","command.html"],["Enquire","command-apply.html"]]],
+["Individuals",[["Pressure survey","survey.html"],["Membership","access.html"],["Member sign in","account.html"]]],
 ["Company",[["Privacy","privacy.html"],["Terms","terms.html"],["info@vexeom.com","mailto:info@vexeom.com"]]]];
 var f=document.createElement("footer");f.id="vx-ft";var g=document.createElement("div");g.className="vx-ftg";
 var b=document.createElement("div");b.className="vx-ftb";b.innerHTML='<a class="vx-logo" href="index.html">VEX<span>E</span>OM</a><p>Pressure intelligence for aviation.</p>';g.appendChild(b);
