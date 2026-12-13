@@ -41,7 +41,7 @@ p{color:var(--muted)}
   <div class="msg">
     <div class="tag">PAYMENT CONFIRMED</div>
     <h1><span id="tier">ATLAS</span> access activated.</h1>
-    <p>Your <span id="name">Atlas</span> membership is now active. We have emailed you a link to set your password and open your account.</p><ol class="nx"><li><b>Check your inbox</b> for the email from Vexeom, and your spam folder.</li><li><b>Set your password</b> using the link in that email.</li><li><b>Take your full assessment</b> and download your confidential report.</li></ol>
+    <p>Your <span id="name">Atlas</span> membership is now active. We have emailed you a link to set your password and open your account.</p><ol class="nx"><li><b>Check your inbox</b> for the email from Vexeom, and your spam folder.</li><li><b>Set your password</b> using the link in that email.</li><li><b>Take the full survey</b> and download your confidential report.</li></ol>
     <a class="btn" id="go" href="account.html">SIGN IN TO YOUR ACCOUNT →</a>
   </div>
 </div>
@@ -54,7 +54,7 @@ p{color:var(--muted)}
   document.getElementById("name").textContent=names[t];
   var q="tier="+t;
   if(s&&/^cs_[A-Za-z0-9_]+$/.test(s))q="session_id="+s+"&"+q;
-  document.getElementById("go").href="account.html";
+  document.getElementById("go").href="account.html";if(!(s&&/^cs_[A-Za-z0-9_]+$/.test(s))){document.querySelector(".tag").textContent="MEMBERSHIP";document.querySelector("h1").innerHTML="Welcome to Vexeom.";document.querySelector(".msg p").textContent="If you have just completed a payment, check your inbox for an email from Vexeom with a link to set your password.";}
 })();
 </script>
-<script src="/site.js?v=15" defer></script></body></html>
+<script src="/site.js?v=16" defer></script></body></html>

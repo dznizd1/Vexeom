@@ -4,7 +4,7 @@
 <meta name="description" content="Enquire about Command: anonymous group results from the Vexeom assessment for flight schools, airlines and aviation organisations."/>
 <link rel="canonical" href="https://vexeom.com/command-apply"/>
 <meta property="og:type" content="website"/><meta property="og:site_name" content="Vexeom"/><meta property="og:url" content="https://vexeom.com/command-apply"/>
-<meta property="og:title" content="Enquire about Command — Vexeom"/><meta property="og:description" content="Anonymous group results for flight schools, airlines and aviation organisations. Start with a paid pilot on one group."/>
+<meta property="og:title" content="Enquire about Command — Vexeom"/><meta property="og:description" content="Anonymous group results for flight schools, airlines and aviation organisations. Start with a paid trial on one group."/>
 <meta property="og:image" content="https://vexeom.com/og-image.png"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:image" content="https://vexeom.com/og-image.png"/>
 <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml"/><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3"/><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=3"/><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3"/><link rel="shortcut icon" href="/favicon.ico?v=3"/>
 <style>
@@ -72,13 +72,13 @@ input,select,textarea{background:#0D1B2D!important;border-color:#2A3A4E!importan
 <p class="lead">A few details and we will come back to you within two business days to arrange a short call. No commitment, and nothing is shared with anyone else.</p>
 <div class="wrap">
 <div>
-<div class="form" id="form">
+<div class="form" id="form"><input id="caWeb" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <div class="lab">YOU AND YOUR ORGANISATION</div>
 <div class="row"><div class="f"><label for="caName">FULL NAME <i>*</i></label><input id="caName" autocomplete="name"/><div class="e"></div></div>
 <div class="f"><label for="caRole">ROLE / TITLE <i>*</i></label><input id="caRole" autocomplete="organization-title" placeholder="e.g. Head of Training"/><div class="e"></div></div></div>
 <div class="row"><div class="f"><label for="caOrg">ORGANISATION <i>*</i></label><input id="caOrg" autocomplete="organization"/><div class="e"></div></div>
 <div class="f"><label for="caEmail">WORK EMAIL <i>*</i></label><input id="caEmail" type="email" autocomplete="email" placeholder="name@organisation.com"/><div class="e"></div></div></div>
-<div class="row"><div class="f"><label for="caType">ORGANISATION TYPE <i>*</i></label><select id="caType"><option value="">Select</option><option>Flight School / ATO</option><option>Airline / Commercial Operator</option><option>Defence Contractor / Prime</option><option>Government / Institutional Body</option><option>Other</option></select><div class="e"></div></div>
+<div class="row"><div class="f"><label for="caType">ORGANISATION TYPE <i>*</i></label><select id="caType"><option value="">Select</option><option>Flight School / ATO</option><option>Airline / Commercial Operator</option><option>Maintenance / MRO</option><option>Air Navigation Service Provider</option><option>Defence Contractor / Prime</option><option>Government / Institutional Body</option><option>Other</option></select><div class="e"></div></div>
 <div class="f"><label for="caSize">PEOPLE IN SCOPE</label><select id="caSize"><option value="">Select</option><option>Under 50</option><option>50 – 250</option><option>250 – 1,000</option><option>1,000 – 5,000</option><option>5,000+</option></select><div class="e"></div></div></div>
 <div class="lab" style="margin-top:6px">WHAT YOU HAVE IN MIND</div>
 <div class="f"><label for="caMessage">THE GROUP AND WHAT YOU WANT TO LEARN <i>*</i></label><textarea id="caMessage" placeholder="For example: one integrated cohort of 30 cadets, starting in February. We want to see where pressure builds during ground school."></textarea><div class="e"></div></div>
@@ -91,7 +91,7 @@ input,select,textarea{background:#0D1B2D!important;border-color:#2A3A4E!importan
 <aside class="side"><h2>WHAT HAPPENS NEXT</h2><ol>
 <li><b>A short call</b>Within two business days, to understand the group you have in mind.</li>
 <li><b>Scope in writing</b>Group, number of people and price agreed before you commit.</li>
-<li><b>Your organisation code</b>Your people take the assessment free and each receives a private report.</li>
+<li><b>Your organisation code</b>Your people take the survey free and each receives a private report.</li>
 <li><b>Group results</b>Anonymous averages appear once ten or more have taken part.</li></ol>
 <p>Individuals are never identified. <a href="command.html">How Command works</a></p></aside>
 </div>
@@ -100,7 +100,7 @@ input,select,textarea{background:#0D1B2D!important;border-color:#2A3A4E!importan
 (function(){
 function $(i){return document.getElementById(i);}
 function err(id,m){var f=$(id).parentElement;f.classList.toggle("bad",!!m);f.querySelector(".e").textContent=m||"";}
-$("send").onclick=function(){
+$("send").onclick=function(){if($("caWeb")&&$("caWeb").value){$("form").style.display="none";$("done").style.display="block";return;}
 var v={name:$("caName").value.trim(),role:$("caRole").value.trim(),org:$("caOrg").value.trim(),email:$("caEmail").value.trim(),type:$("caType").value,size:$("caSize").value||"Not specified",message:$("caMessage").value.trim()},bad=false;
 [["caName",v.name,"Please add your name."],["caRole",v.role,"Please add your role."],["caOrg",v.org,"Please add your organisation."],["caType",v.type,"Please choose a type."]].forEach(function(x){err(x[0],x[1]?"":x[2]);if(!x[1])bad=true;});
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){err("caEmail","Please add a valid work email.");bad=true;}else err("caEmail","");
@@ -115,4 +115,4 @@ fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},bod
 };
 })();
 </script>
-<script src="/site.js?v=15" defer></script></body></html>
+<script src="/site.js?v=16" defer></script></body></html>
