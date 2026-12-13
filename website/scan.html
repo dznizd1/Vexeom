@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Vexeom Scan — Awareness Simulation</title><meta name="description" content="A 90-second flight awareness simulation. Scan the scope and instruments, respond to events as workload rises, and get your Awareness Index and reaction time."/><link rel="canonical" href="https://vexeom.com/scan"/><link rel="icon" href="favicon.svg?v=3" type="image/svg+xml"/>
+<title>Vexeom Scan — Awareness Simulation</title><meta name="description" content="A 60-second flight awareness simulation. Scan the scope and instruments, respond to events as workload rises, and get your Awareness Index and reaction time."/><link rel="canonical" href="https://vexeom.com/scan"/><link rel="icon" href="favicon.svg?v=3" type="image/svg+xml"/>
 <style>
 :root{--b:#1F3854;--s:#11243B;--t:#EEF3F8;--m:#9AB0C6;--c:#2BC4E8;--a:#F5C451}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -41,7 +41,7 @@ canvas{width:100%;max-width:72vh;aspect-ratio:1/1;margin:0 auto;background:#0919
 <meta property="og:site_name" content="Vexeom"/>
 <meta property="og:url" content="https://vexeom.com/scan"/>
 <meta property="og:title" content="Vexeom Scan — Awareness Simulation"/>
-<meta property="og:description" content="A 90-second flight awareness simulation. Scan the scope and instruments, respond to events as workload rises, and get your Awareness Index and reaction time."/>
+<meta property="og:description" content="A 60-second flight awareness simulation. Scan the scope and instruments, respond to events as workload rises, and get your Awareness Index and reaction time."/>
 <meta property="og:image" content="https://vexeom.com/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://vexeom.com/og-image.png"/>
@@ -49,7 +49,7 @@ canvas{width:100%;max-width:72vh;aspect-ratio:1/1;margin:0 auto;background:#0919
 <style id="vx-mtable">@media (max-width:720px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}</style>
 </head><body><main>
 <div class="tag" id="scn">AWARENESS SIMULATION</div>
-<section id="intro"><h1>Vexeom Scan.</h1><p class="sub">A 90-second awareness simulation. You monitor a traffic scope and three instruments while the workload rises. Your task is to notice what matters, respond fast, and ignore what does not.</p>
+<section id="intro"><h1>Vexeom Scan.</h1><p class="sub">A 60-second awareness simulation. You monitor a traffic scope and three instruments while the workload rises. Your task is to notice what matters, respond fast, and ignore what does not.</p>
 <h3 class="h3">BRIEFING</h3>
 <div class="brief"><div><span class="n">01</span><b>Scan</b><p>Keep your eyes moving between the scope and the instruments. Events can appear anywhere, sometimes at the same time.</p></div><div><span class="n">02</span><b>Respond</b><p>Act on alerts only. Each alert has a few seconds before it times out and counts as missed.</p></div><div><span class="n">03</span><b>Hold discipline</b><p>Responding when there is no alert is a false alarm and costs points.</p></div></div>
 <h3 class="h3">WHAT TO RESPOND TO</h3>
@@ -59,11 +59,11 @@ canvas{width:100%;max-width:72vh;aspect-ratio:1/1;margin:0 auto;background:#0919
 <tr><td><i class="sq"></i></td><td><b>Fuel imbalance</b><span>FUEL flashes amber and reads IMBAL.</span></td><td class="ky"><span class="k">F</span> or tap FUEL</td></tr>
 <tr><td><i class="sq"></i></td><td><b>System caution</b><span>SYS flashes amber and reads CAUTION.</span></td><td class="ky"><span class="k">S</span> or tap SYS</td></tr></table>
 <h3 class="h3">THREE PHASES</h3>
-<div class="phs"><div><b>PHASE 1 · 0–30 S</b><span>Settled. Events are spaced out.</span></div><div><b>PHASE 2 · 30–60 S</b><span>Busier, with shorter response windows.</span></div><div><b>PHASE 3 · 60–90 S</b><span>High workload. Events overlap.</span></div></div>
+<div class="phs"><div><b>PHASE 1 · 0–20 S</b><span>Settled. Events are spaced out.</span></div><div><b>PHASE 2 · 20–40 S</b><span>Busier, with shorter response windows.</span></div><div><b>PHASE 3 · 40–60 S</b><span>Busiest. Events come closer together.</span></div></div>
 <h3 class="h3">SCORING</h3>
 <p class="sub" style="font-size:15px;margin-bottom:24px">Your <b style="color:var(--t);font-weight:500">Awareness Index</b> (0–100) weights accuracy at 65% and reaction speed at 35%, minus 3 points per false alarm. You also see your mean reaction time and how your accuracy changed as workload rose. A new scenario runs each month.</p>
 <button class="btn" id="start">BEGIN SCAN</button><a class="btn g" href="games.html">ALL DRILLS</a><div class="hist" id="pb"></div></section>
-<section id="game"><div class="hud"><span>PHASE <b id="ph">1</b> / 3</span><span>TIME <b id="tm">90</b></span><span>RESOLVED <b id="hh">0</b> · MISSED <b id="mm">0</b></span></div>
+<section id="game"><div class="hud"><span>PHASE <b id="ph">1</b> / 3</span><span>TIME <b id="tm">60</b></span><span>RESOLVED <b id="hh">0</b> · MISSED <b id="mm">0</b></span></div>
 <div class="wrap"><canvas id="cv" width="800" height="800"></canvas><div class="panel"><button class="ins" id="iA" type="button"><small>ALT</small><b id="vA">FL350</b></button><button class="ins" id="iF" type="button"><small>FUEL</small><b id="vF">BAL</b></button><button class="ins" id="iS" type="button"><small>SYS</small><b id="vS">NORM</b></button></div></div><div class="fb" id="fb"></div></section>
 <section id="res"><div class="tag">YOUR RESULT</div><div class="big" id="ri">0</div><div class="tag" id="rb" style="margin-top:10px"></div>
 <div class="grid"><div><small>MEAN REACTION</small><b id="rt">0</b></div><div><small>ACCURACY</small><b id="ra">0</b></div><div><small>FALSE ALARMS</small><b id="rf">0</b></div><div><small>PERSONAL BEST</small><b id="rp">0</b></div></div>
@@ -79,17 +79,17 @@ var now=new Date(),MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","O
 $("scn").textContent="DRILLS · VEXEOM SCAN · SCENARIO "+MON[now.getMonth()]+" "+now.getFullYear();
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v));}catch(e){return null;}}
-var R,cv=$("cv"),x=cv.getContext("2d"),W=800,C=400,GAP=[2600,1900,1300],WIN=[3200,2700,2200],run=false,t0,last,next,blips,ev,stats,raf;
+var R,cv=$("cv"),x=cv.getContext("2d"),W=800,C=400,GAP=[3000,2400,1900],WIN=[4000,3500,3000],run=false,t0,last,next,blips,ev,stats,raf;
 function showPB(){var h=ls("vxscan")||[];if(h.length){var b=Math.max.apply(null,h.map(function(z){return z.i;}));$("pb").textContent="PERSONAL BEST "+b+" · LAST RUNS "+h.slice(-5).map(function(z){return z.i;}).join(" · ");}}
 showPB();
-function phase(s){return s<30?0:s<60?1:2;}
+function phase(s){return s<20?0:s<40?1:2;}
 function newBlip(){return{a:R()*Math.PI*2,r:180+R()*170,va:(R()-.5)*.0006,vr:0,conf:false};}
 function fb(t,c){var f=$("fb");f.textContent=t;f.style.color=c;clearTimeout(fb.t);fb.t=setTimeout(function(){f.textContent="";},900);}
 function start(){var n=ls("vxscanN")||0;ls("vxscanN",n+1);R=rng(seed*1000+n);blips=[];for(var i=0;i<6;i++)blips.push(newBlip());ev=[];stats={h:0,m:0,f:0,rt:[],ph:[[0,0],[0,0],[0,0]]};
 $("intro").style.display="none";$("res").style.display="none";$("game").style.display="block";$("fb").textContent="";window.scrollTo(0,0);$("hh").textContent="0";$("mm").textContent="0";
 ["A","F","S"].forEach(function(k){$("i"+k).classList.remove("alert");});$("vA").textContent="FL350";$("vF").textContent="BAL";$("vS").textContent="NORM";
 t0=performance.now()+3000;last=t0;next=t0+1500;run=true;raf=requestAnimationFrame(loop);}
-function spawn(n,ph){var act={};ev.forEach(function(e){act[e.k]=(act[e.k]||0)+1;});var opts=["T","A","F","S"].filter(function(k){return k==="T"?(act.T||0)<2:!act[k];});if(!opts.length)return;
+function spawn(n,ph){var act={};ev.forEach(function(e){act[e.k]=(act[e.k]||0)+1;});var opts=["T","A","F","S"].filter(function(k){return k==="T"?(act.T||0)<1:!act[k];});if(!opts.length)return;
 var k=opts[Math.floor(R()*opts.length)],e={k:k,t:n,win:WIN[ph],ph:ph};
 if(k==="T"){var b=newBlip();b.r=330;b.conf=true;b.va=0;b.vr=-(330-70)/WIN[ph];blips.push(b);e.b=b;}
 else{$("i"+k).classList.add("alert");if(k==="A")$("vA").textContent=R()<.5?"FL343 ▼":"FL357 ▲";if(k==="F")$("vF").textContent="IMBAL";if(k==="S")$("vS").textContent="CAUTION";}
@@ -101,7 +101,7 @@ function fa(){stats.f++;fb("FALSE ALARM","#F5C451");}
 function respond(k,n){for(var i=0;i<ev.length;i++){if(ev[i].k===k){hit(ev[i],n);return;}}fa();}
 function pos(b){return[C+Math.cos(b.a)*b.r,C+Math.sin(b.a)*b.r];}
 function cd(n){x.fillStyle="rgba(9,25,46,.62)";x.fillRect(0,0,W,W);x.textAlign="center";x.fillStyle="#EEF3F8";x.font="300 160px Archivo, IBM Plex Sans, sans-serif";x.fillText(String(Math.ceil((t0-n)/1000)),C,C+55);x.fillStyle="#2BC4E8";x.font="20px IBM Plex Mono, monospace";x.fillText("SCAN THE SCOPE AND THE INSTRUMENTS",C,C+130);x.textAlign="left";}
-function loop(n){if(!run)return;if(n<t0){draw(n,0);cd(n);raf=requestAnimationFrame(loop);return;}var s=(n-t0)/1000;if(s>=90){end();return;}var ph=phase(s),dt=n-last;last=n;$("ph").textContent=ph+1;$("tm").textContent=Math.ceil(90-s);
+function loop(n){if(!run)return;if(n<t0){draw(n,0);cd(n);raf=requestAnimationFrame(loop);return;}var s=(n-t0)/1000;if(s>=60){end();return;}var ph=phase(s),dt=n-last;last=n;$("ph").textContent=ph+1;$("tm").textContent=Math.ceil(60-s);
 if(n>=next){spawn(n,ph);next=n+GAP[ph]*(.75+R()*.5);}
 ev.slice().forEach(function(e){if(n-e.t>e.win)miss(e);});
 blips.forEach(function(b){b.a+=b.va*dt;b.r+=b.vr*dt;});draw(n,ph);raf=requestAnimationFrame(loop);}
