@@ -4,3 +4,6 @@
 vx-audit.txt
 .DS_Store
 node_modules/
+
+docs/favicon-options.html
+docs/sample-report.html
