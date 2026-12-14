@@ -24,3 +24,9 @@ button,input,select,textarea,.btn,[class*="card"],[class*="tile"],[class*="panel
 a{text-underline-offset:.22em;text-decoration-thickness:1px}
 ::selection{background:#38CBEF;color:#0C1B2E}
 }
+
+/* vx-section-labels: section labels in the left column stay small */
+@media screen{
+.r>h2{font:500 12px/1.6 "IBM Plex Mono",Menlo,monospace!important;letter-spacing:.2em!important;color:var(--c)!important;max-width:none!important;margin-top:6px!important;overflow-wrap:anywhere}
+@media(min-width:761px) and (max-width:1100px){.r{grid-template-columns:190px minmax(0,1fr)!important;gap:12px 32px!important}}
+}
