@@ -1,4 +1,5 @@
 import Stripe from 'stripe';
+import crypto from 'crypto';
 import { createClient } from '@supabase/supabase-js';
 
 // Vexeom Aviation Pressure Survey: role-specific wording, same item IDs and scoring
@@ -286,7 +287,22 @@ async function access(req, sb) {
   let org = null;
   if (code) {
     const { data } = await sb.from('organisations').select('id,active,seats').eq('join_code', code).maybeSingle();
-    if (!data) return { error: 'That organisation code was not recognised.' };
+    if (!data) { // vx-test-codes: one-time codes, used up the moment they are entered
+      const now = new Date();
+      if (code.startsWith('TK-')) { // private session key handed to the page that redeemed the code
+        const { data: ss } = await sb.from('test_codes').select('code,session_expires,submitted_at').eq('session_key', code).maybeSingle();
+        if (!ss || ss.submitted_at || new Date(ss.session_expires) < now) return { error: 'This test session has ended. Ask Vexeom for a new code.' };
+        return { org: null, member: await member(req, sb), test: ss.code, unlocked: true };
+      }
+      const { data: tc } = await sb.from('test_codes').select('code,expires_at,used_at').eq('code', code).maybeSingle();
+      if (!tc) return { error: 'That code was not recognised.' };
+      if (tc.used_at) return { error: 'This code has already been used. Ask Vexeom for a new one.' };
+      if (tc.expires_at && new Date(tc.expires_at) < now) return { error: 'This code has expired. Ask Vexeom for a new one.' };
+      const key = 'TK-' + crypto.randomBytes(12).toString('hex').toUpperCase();
+      const { data: red } = await sb.from('test_codes').update({ used_at: now.toISOString(), session_key: key, session_expires: new Date(now.getTime() + 3 * 3600000).toISOString() }).eq('code', code).is('used_at', null).select('code');
+      if (!red || !red.length) return { error: 'This code has already been used. Ask Vexeom for a new one.' };
+      return { org: null, member: await member(req, sb), test: code, testKey: key, unlocked: true };
+    }
     org = data;
   }
   const m = await member(req, sb);
@@ -321,7 +337,7 @@ export default async function handler(req, res) {
       const a = await access(req, sb);
       if (a.error) return res.status(400).json({ error: a.error });
       if (!a.unlocked) return res.status(402).json({ error: 'The full survey is for members and for people whose organisation has given them a code.' });
-      return res.status(200).json({ mode: 'full', version: VERSION, questions: fullQ(role), labels: roleLabels(role), role });
+      return res.status(200).json({ mode: 'full', version: VERSION, questions: fullQ(role), labels: roleLabels(role), role, test_key: a.testKey || undefined });
     }
     if (req.method !== 'POST') return res.status(405).end();
     const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'x';
@@ -340,6 +356,10 @@ export default async function handler(req, res) {
     if (a.error) return res.status(400).json({ error: a.error });
     if (!a.unlocked) return res.status(402).json({ error: 'The full survey is for members and for people whose organisation has given them a code.' });
     if (!valid(fullQ(role), answers)) return res.status(400).json({ error: 'Please answer every question' });
+    if (a.test) { // vx-test-submit: one completed survey per code
+      const { data: done } = await sb.from('test_codes').update({ submitted_at: new Date().toISOString() }).eq('code', a.test).is('submitted_at', null).select('code');
+      if (!done || !done.length) return res.status(400).json({ error: 'This test session has ended. Ask Vexeom for a new code.' });
+    }
     const scores = score(answers, role);
     let previous = null;
     if (a.member) {
@@ -357,7 +377,7 @@ export default async function handler(req, res) {
       if (error) { console.error(error); return res.status(500).json({ error: 'Could not save' }); }
       shared = true;
     }
-    const b = await bench(sb, 'full', scores, ip, contribute);
+    const b = await bench(sb, 'full', scores, ip, contribute && !a.test);
     const ranked = Object.keys(scores).filter(k => k !== 'overall').sort((x, y) => scores[y] - scores[x]);
     const guidance = ranked.filter(k => scores[k] >= 35).slice(0, 3).map(k => {
       const lv = scores[k] >= 65 ? 2 : scores[k] >= 50 ? 1 : 0;
