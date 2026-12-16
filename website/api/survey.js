@@ -289,19 +289,23 @@ async function access(req, sb) {
     const { data } = await sb.from('organisations').select('id,active,seats').eq('join_code', code).maybeSingle();
     if (!data) { // vx-test-codes: one-time codes, used up the moment they are entered
       const now = new Date();
-      if (code.startsWith('TK-')) { // private session key handed to the page that redeemed the code
-        const { data: ss } = await sb.from('test_codes').select('code,session_expires,submitted_at').eq('session_key', code).maybeSingle();
-        if (!ss || ss.submitted_at || new Date(ss.session_expires) < now) return { error: 'This test session has ended. Ask Vexeom for a new code.' };
-        return { org: null, member: await member(req, sb), test: ss.code, unlocked: true };
+      // vx-multi-use: each code allows several people (max_uses), each with a private 24-hour session
+      if (code.startsWith('TK-')) {
+        const { data: ss } = await sb.from('test_sessions').select('key,code,expires_at,submitted_at').eq('key', code).maybeSingle();
+        if (!ss || ss.submitted_at || new Date(ss.expires_at) < now) return { error: 'This preview session has finished. Email info@vexeom.com if you would like another.' };
+        return { org: null, member: await member(req, sb), test: ss.code, testSession: ss.key, unlocked: true };
       }
-      const { data: tc } = await sb.from('test_codes').select('code,expires_at,used_at').eq('code', code).maybeSingle();
-      if (!tc) return { error: 'That code was not recognised.' };
-      if (tc.used_at) return { error: 'This code has already been used. Ask Vexeom for a new one.' };
-      if (tc.expires_at && new Date(tc.expires_at) < now) return { error: 'This code has expired. Ask Vexeom for a new one.' };
+      const { data: tc } = await sb.from('test_codes').select('code,expires_at,used_at,uses,max_uses').eq('code', code).maybeSingle();
+      if (!tc) return { error: 'That code was not recognised. Check it and try again, or email info@vexeom.com.' };
+      if (tc.expires_at && new Date(tc.expires_at) < now) return { error: 'This preview code has expired. Email info@vexeom.com and we will send you a fresh one straight away.' };
+      const used = tc.uses || 0;
+      if (used >= (tc.max_uses || 5)) return { error: 'This preview code has reached its limit. Email info@vexeom.com and we will send you a fresh one straight away.' };
+      const { data: red } = await sb.from('test_codes').update({ uses: used + 1, used_at: tc.used_at || now.toISOString() }).eq('code', code).eq('uses', used).select('code');
+      if (!red || !red.length) return { error: 'Please try again in a moment.' };
       const key = 'TK-' + crypto.randomBytes(12).toString('hex').toUpperCase();
-      const { data: red } = await sb.from('test_codes').update({ used_at: now.toISOString(), session_key: key, session_expires: new Date(now.getTime() + 3 * 3600000).toISOString() }).eq('code', code).is('used_at', null).select('code');
-      if (!red || !red.length) return { error: 'This code has already been used. Ask Vexeom for a new one.' };
-      return { org: null, member: await member(req, sb), test: code, testKey: key, unlocked: true };
+      const { error: se } = await sb.from('test_sessions').insert({ key, code, expires_at: new Date(now.getTime() + 24 * 3600000).toISOString() });
+      if (se) { console.error('test session error:', se.message); return { error: 'Please try again in a moment.' }; }
+      return { org: null, member: await member(req, sb), test: code, testKey: key, testSession: key, unlocked: true };
     }
     org = data;
   }
@@ -356,9 +360,10 @@ export default async function handler(req, res) {
     if (a.error) return res.status(400).json({ error: a.error });
     if (!a.unlocked) return res.status(402).json({ error: 'The full survey is for members and for people whose organisation has given them a code.' });
     if (!valid(fullQ(role), answers)) return res.status(400).json({ error: 'Please answer every question' });
-    if (a.test) { // vx-test-submit: one completed survey per code
-      const { data: done } = await sb.from('test_codes').update({ submitted_at: new Date().toISOString() }).eq('code', a.test).is('submitted_at', null).select('code');
-      if (!done || !done.length) return res.status(400).json({ error: 'This test session has ended. Ask Vexeom for a new code.' });
+    if (a.test) { // vx-test-submit: one completed survey per person (session)
+      const { data: done } = await sb.from('test_sessions').update({ submitted_at: new Date().toISOString() }).eq('key', a.testSession || '').is('submitted_at', null).select('key');
+      if (!done || !done.length) return res.status(400).json({ error: 'This preview session has finished. Email info@vexeom.com if you would like another.' });
+      await sb.from('test_codes').update({ submitted_at: new Date().toISOString() }).eq('code', a.test).is('submitted_at', null);
     }
     const scores = score(answers, role);
     let previous = null;
